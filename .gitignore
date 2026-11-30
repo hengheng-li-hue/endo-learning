@@ -1,0 +1,102 @@
+# ============================================================
+# endo-learning · .gitignore
+# 原则：只提交「代码 + 笔记 + 小图」，数据与产物一律不进仓库
+# ============================================================
+
+# ---------- 1. 数据：单细胞矩阵动辄 GB，绝不入库 ----------
+data/
+!data/.gitkeep
+!data/README.md
+
+# 生物信息常见数据格式（即使漏放到 data/ 外也挡住）
+*.h5ad
+*.h5
+*.hdf5
+*.loom
+*.mtx
+*.mtx.gz
+*.zarr/
+*.rds
+*.RData
+*.Rdata
+
+# 表格类（小样本模拟表可以本地留着，但不入库）
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.pkl
+*.pickle
+
+# 压缩包 / 序列文件
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.fa
+*.fasta
+*.fastq
+
+# ---------- 2. Python 环境与缓存 ----------
+.venv/
+venv/
+env/
+ENV/
+.python-version
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ---------- 3. Jupyter ----------
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+.nbconvert*
+jupyter_execute/
+*/.virtual_documents/
+
+# ---------- 4. 运行产物 ----------
+output/
+!output/.gitkeep
+*.log
+logs/
+
+# ---------- 5. 编辑器 / 操作系统 ----------
+.vscode/
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# ---------- 6. 凭据与密钥（重要） ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+token.json
+.ssh/
+
+# ---------- 7. 临时与备份 ----------
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+*~
+.cache/
