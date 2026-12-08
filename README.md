@@ -1,21 +1,20 @@
 # endo-learning
 
-内异症（Endometriosis）单细胞 + AI 课题的**编程学习仓库**。
+内异症（Endometriosis）单细胞 + AI 课题的**编程学习与分析仓库**。  
 配套计划：Obsidian `课题和职业规划/周计划.md`、`[[内异症AI课题与职业发展规划（2026-2030）]]`。
 
-定位：从 R / Seurat 迁移到 Python / Scanpy，第 1 周打地基，第 2 周起进入 HECA 数据实战。
+定位：第 1 周从 R / Seurat 迁移到 Python / Scanpy 并打通双端算力与数据库 API；第 2 周起进入 HECA 全量与双隔室保生育靶点实战。
 
 ---
 
-## 环境
+## 双端运行环境与分工规范
 
-| 项 | 值 |
-|---|---|
-| Python | 3.11.18（`uv` 创建，位于 `.venv/`） |
-| 包管理 | `uv` |
-| 编辑器 | VS Code + Jupyter 扩展 |
+| 运行端 | 计算资源 / 内核 | 数据存储路径 | 适用任务 |
+|---|---|---|---|
+| **本地 Mac** | `.venv`（`Python 3.11.18`，16 GB 内存） | 本机 `endo-learning/data/`（仅存小数据，**不入 Git**） | 写代码、跑 `mini_heca_10k.h5ad`（1 万细胞，185.5 MB）、调生物 API、Git 提交 |
+| **Google Colab Pro** | **51 GB High-RAM**（CPU 运行时，用完即断） | **5 TB Google Drive**：`/content/drive/MyDrive/endo-learning/{data,outputs,checkpoints}` | 存完整 HECA（`16.01 GB`，313,527 细胞）、跑全量去混杂与整合分析 |
 
-### 首次使用（换机器 / 重装）
+### 1. 本地环境安装与开工（`uv`）
 
 ```bash
 cd endo-learning
@@ -26,30 +25,30 @@ uv pip install jupyter ipykernel pandas numpy matplotlib seaborn \
                scanpy anndata leidenalg requests
 ```
 
-### 每次开工
+日常打开 IDE 后，在 Notebook 右上角选择 **`.venv (Python 3.11.18)`** 内核；不确定环境是否正常时可先跑 `notebooks/00_env_check.ipynb`。
 
-```bash
-cd endo-learning
-source .venv/bin/activate      # 激活后命令行前面会出现 (.venv)
-code .                          # 打开 VS Code，notebook 右上角内核选 .venv (3.11.18)
-```
+### 2. Colab ↔ 本地双向协作流
 
-> **内核选错是 `ModuleNotFoundError` 的头号原因**。不确定时先跑 `notebooks/00_env_check.ipynb`，它会打印 `sys.executable` 并判定是否指向本项目 `.venv`。
+- **代码自动切换路径**：需要上 Colab 的 Notebook 顶部统一使用 `IN_COLAB = os.path.exists("/content")` 自动识别运行环境并指向 `Google Drive` 或本地目录。
+- **涉及 `drive.mount("/content/drive")` 时去 Colab 网页端运行**：IDE 插件暂不支持网盘 OAuth 弹窗。
+- **Colab 回传 Git 标准流（已固化进 [AGENTS.md](AGENTS.md)）**：因 Colab 网页端直推 GitHub 易受浏览器 OAuth 拦截，跑完后点 `File → Download → Download .ipynb` 下载到本地 `~/Downloads/`，向 Agent 发送 **「下好了」** / **「同步 Colab」**，即可自动校对输出、覆盖归档、清理大文件并 `commit & push`。
+- **算力成本卫生**：Colab 跑完及时执行 `Runtime → Disconnect and delete runtime`。
 
 ---
 
 ## 目录结构
 
-```
+```text
 endo-learning/
-├── data/            # 数据（不入 Git）
-│   ├── raw/         #   原始文件，只读，不回写
-│   └── processed/   #   清洗 / 抽样后的中间文件
-├── notebooks/       # Jupyter 笔记本，按序号排列
-├── src/             # 可复用代码（从 notebook 沉淀下来的函数/模块）
-├── scripts/         # 一次性脚本（下载、批量转换等）
-├── notes/           # 阅读笔记与图表输出
-├── figs/            # 正式图件
+├── AGENTS.md        # 项目级 Agent 自动协作规则（「下好了」一键同步等）
+├── data/            # 数据目录（.gitignore 拦截，绝不入 Git）
+│   ├── raw/         #   只读原始测试数据（如 pbmc3k）
+│   └── processed/   #   本机小样本（endo_clinical_mock.csv、mini_heca_10k.h5ad）
+├── notebooks/       # 第 1 周核心学习与实战 Notebook（00–06）
+├── src/             # 可复用 Python 模块（paths.py 等）
+├── scripts/         # 辅助脚本
+├── notes/           # 论文精读笔记（heca_reading_notes.md）与输出小图
+├── figs/            # 正式科研图件
 ├── output/          # 运行产物（不入 Git）
 ├── .gitignore
 └── README.md
@@ -57,34 +56,37 @@ endo-learning/
 
 ---
 
-## Notebook 索引
+## Notebook 与笔记索引（第 1 周已全部闭合 ✅）
 
-| 文件 | 内容 | 状态 |
-|---|---|---|
-| `00_env_check.ipynb` | 环境自检：内核 / 核心库 / 目录 / scanpy 冒烟测试 | ✅ 6/6 PASS |
-| `01_python_basics.ipynb` | R → Python 语法速通（索引、容器、控制流、函数） | 周三 |
-| `02_pandas_plotting.ipynb` | pandas 表格清洗 + matplotlib / seaborn 绘图 | 周四 |
-| `03_scanpy_quickstart.ipynb` | AnnData 结构 + pbmc3k 最小单细胞全流程 | 周五 |
-| `04_api_warmup.ipynb` | Open Targets / PubMed API 热身（余力加餐） | 周日 |
+| 文件 | 核心内容 | 运行端 | 状态 |
+|---|---|---|---|
+| `notebooks/00_env_check.ipynb` | 本机环境自检（解释器、核心库、目录、Scanpy 冒烟） | 本地 `.venv` | ✅ 6/6 PASS |
+| `notebooks/01_python_basics.ipynb` | R → Python 基础语法与内异症基因逻辑练习 | 本地 `.venv` | ✅ 已完成 |
+| `notebooks/02_pandas_plotting.ipynb` | Excel 思维上手 `pandas` 表格与 `seaborn` 统计图 | 本地 `.venv` | ✅ 已完成 |
+| `notebooks/03_scanpy_quickstart.ipynb` | `AnnData` 结构与 `pbmc3k` 标准单细胞全流程 | 本地 `.venv` | ✅ 已完成 |
+| `notebooks/04_colab_setup_check.ipynb` | Colab 51G 三件套、Drive 防丢演练、下载完整 HECA & `backed="r"` 摸底 | Colab 网页端 | ✅ 已完成 |
+| `notebooks/05_make_mini_heca.ipynb` | 按 `Group × Binary Stage` 分层抽 1 万细胞回本机并出 UMAP 图 | 云端抽样 + 本地出图 | ✅ 已完成 |
+| `notebooks/06_api_warmup.ipynb` | Open Targets GraphQL（`drugAndClinicalCandidates`/`safetyLiabilities`）+ PubMed API 查询 `PGR` | 本地 `.venv` | ✅ 已完成 |
+| `notes/heca_reading_notes.md` | HECA 主论文精读 4 问、官方仓库代码入口与 313,527 细胞实测轮廓 | Markdown 笔记 | ✅ 已完成 |
 
 ---
 
 ## 工作约定
 
-1. **数据不进仓库。** `.gitignore` 已屏蔽 `data/`、`*.h5ad`、`*.csv`、`.venv/`、`__pycache__/`、`.ipynb_checkpoints/`。提交前跑 `git status` 看一眼。
-2. **每次有效工作后提交一次。** 提交信息写清楚「做了什么」，不写 `update`。
-3. **`data/raw/` 只读。** 所有清洗结果写到 `data/processed/`。
-4. **notebook 大输出清理后再提交。** 图片存 `figs/` 或 `notes/`，不要在 ipynb 里留几 MB 的 base64。
+1. **严禁大数据入库**：`.gitignore` 屏蔽 `data/`、`*.h5ad`、`*.csv`、`output/`、`.venv/`。每次提交前用 `git status` 检查，定期用 `git log --stat` 复核。
+2. **明确提交记录**：每次有效工作后及时提交，提交信息写清改了什么。
+3. **重计算在云端、调试在本地**：全量 HECA（`16.01 GB`）永久存 Google Drive `/content/drive/MyDrive/endo-learning/data/raw/endometriumAtlasV2_cells_with_counts.h5ad`，本机仅加载 `mini_heca_10k.h5ad` 调试代码。
 
 ---
 
-## 参考
+## 参考资源
 
-- HECA 论文：Marečková et al., *Nature Genetics* 2024 —— Human Endometrial Cell Atlas
-- HECA 代码：<https://github.com/ventolab/Human-Endometrial-Cell-Atlas_HECA>
-- 图谱门户：<https://www.reproductivecellatlas.org/>
-- Scanpy 文档：<https://scanpy.readthedocs.io/>
+- **HECA 主论文**：Marečková et al., *Nature Genetics* 56, 1925–1937 (2024)
+- **HECA 官方代码库**：<https://github.com/ventolab/Human-Endometrial-Cell-Atlas_HECA>
+- **Reproductive Cell Atlas 门户**：<https://www.reproductivecellatlas.org/endometrium_reference.html>
+- **Open Targets Platform**：<https://platform.opentargets.org/>
+- **Scanpy 官方文档**：<https://scanpy.readthedocs.io/>
 
 ---
 
-_首次建立：2026-12-01（第 1 周 周二）_
+_首次建立：2026-12-01 ｜ 第 1 周收口更新：2026-12-08_
