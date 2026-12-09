@@ -3,7 +3,7 @@
 内异症（Endometriosis）单细胞 + AI 课题的**编程学习与分析仓库**。  
 配套计划：Obsidian `课题和职业规划/周计划.md`、`[[内异症AI课题与职业发展规划（2026-2030）]]`。
 
-定位：第 1 周从 R / Seurat 迁移到 Python / Scanpy 并打通双端算力与数据库 API；第 2 周起进入 HECA 全量与双隔室保生育靶点实战。
+定位：第 1 周零基础入门 Python / Scanpy 并打通双端算力与数据库 API；第 2 周起进入 HECA 全量去混杂、伪重复校正与双隔室保生育靶点实战。
 
 ---
 
@@ -61,7 +61,7 @@ endo-learning/
 | 文件 | 核心内容 | 运行端 | 状态 |
 |---|---|---|---|
 | `notebooks/00_env_check.ipynb` | 本机环境自检（解释器、核心库、目录、Scanpy 冒烟） | 本地 `.venv` | ✅ 6/6 PASS |
-| `notebooks/01_python_basics.ipynb` | R → Python 基础语法与内异症基因逻辑练习 | 本地 `.venv` | ✅ 已完成 |
+| `notebooks/01_python_basics.ipynb` | 零基础 Python 核心语法与内异症基因逻辑练习 | 本地 `.venv` | ✅ 已完成 |
 | `notebooks/02_pandas_plotting.ipynb` | Excel 思维上手 `pandas` 表格与 `seaborn` 统计图 | 本地 `.venv` | ✅ 已完成 |
 | `notebooks/03_scanpy_quickstart.ipynb` | `AnnData` 结构与 `pbmc3k` 标准单细胞全流程 | 本地 `.venv` | ✅ 已完成 |
 | `notebooks/04_colab_setup_check.ipynb` | Colab 51G 三件套、Drive 防丢演练、下载完整 HECA & `backed="r"` 摸底 | Colab 网页端 | ✅ 已完成 |
