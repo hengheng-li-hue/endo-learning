@@ -22,7 +22,7 @@ uv venv --python 3.11
 source .venv/bin/activate
 
 uv pip install jupyter ipykernel pandas numpy matplotlib seaborn \
-               scanpy anndata leidenalg requests
+               scanpy anndata leidenalg requests pydeseq2 gseapy liana
 ```
 
 日常打开 IDE 后，在 Notebook 右上角选择 **`.venv (Python 3.11.18)`** 内核；不确定环境是否正常时可先跑 `notebooks/00_env_check.ipynb`。
@@ -43,12 +43,12 @@ endo-learning/
 ├── AGENTS.md        # 项目级 Agent 自动协作规则（「下好了」一键同步等）
 ├── data/            # 数据目录（.gitignore 拦截，绝不入 Git）
 │   ├── raw/         #   只读原始测试数据（如 pbmc3k）
-│   └── processed/   #   本机小样本（endo_clinical_mock.csv、mini_heca_10k.h5ad）
-├── notebooks/       # 第 1 周核心学习与实战 Notebook（00–06）
-├── src/             # 可复用 Python 模块（paths.py 等）
+│   └── processed/   #   本机小样本与轻量结果（mini_heca_10k.h5ad、heca_secretory_degs/、woi_protective_genes.csv、heca_secretory_ccc_top.csv）
+├── notebooks/       # 第 1–2 周学习与实战 Notebook（00–10）
+├── src/             # 可复用 Python 模块（paths.py、heca_preprocess.py 等）
 ├── scripts/         # 辅助脚本
-├── notes/           # 论文精读笔记（heca_reading_notes.md）与输出小图
-├── figs/            # 正式科研图件
+├── notes/           # 论文精读、HECA 复现总结与异位病灶/药物重定位调研笔记
+├── figs/            # 正式科研图件（Marker、Pseudobulk 火山图/敏感性、GSEA 通路、LIANA 通讯）
 ├── output/          # 运行产物（不入 Git）
 ├── .gitignore
 └── README.md
@@ -56,7 +56,9 @@ endo-learning/
 
 ---
 
-## Notebook 与笔记索引（第 1 周已全部闭合 ✅）
+## Notebook、模块与笔记索引
+
+### 第 1 周：环境搭建、Python/Scanpy 起步与双端闭环 ✅
 
 | 文件 | 核心内容 | 运行端 | 状态 |
 |---|---|---|---|
@@ -68,6 +70,19 @@ endo-learning/
 | `notebooks/05_make_mini_heca.ipynb` | 按 `Group × Binary Stage` 分层抽 1 万细胞回本机并出 UMAP 图 | 云端抽样 + 本地出图 | ✅ 已完成 |
 | `notebooks/06_api_warmup.ipynb` | Open Targets GraphQL（`drugAndClinicalCandidates`/`safetyLiabilities`）+ PubMed API 查询 `PGR` | 本地 `.venv` | ✅ 已完成 |
 | `notes/heca_reading_notes.md` | HECA 主论文精读 4 问、官方仓库代码入口与 313,527 细胞实测轮廓 | Markdown 笔记 | ✅ 已完成 |
+
+### 第 2 周：HECA 去混杂、供体级 DEG、通路富集与细胞间通讯 ✅
+
+| 文件 | 核心内容 | 运行端 | 状态 |
+|---|---|---|---|
+| `src/heca_preprocess.py` | 模块 A 去混杂过滤（`main` / 纯 `C` vs `E` 敏感性口径）与供体层混杂体检可复用模块 | 本地 + Colab 通用 | ✅ 已完成 |
+| `notebooks/07_heca_markers_and_qc.ipynb` | HECA Fig. 2–3 核心谱系/周期 Marker 验真与模块 A 去混杂清洗（输出 `figs/heca_mini_markers_dotplot.png`） | 本地 `.venv` | ✅ 已完成 |
+| `notebooks/08_pseudobulk_deg_prototype.ipynb` | 供体级 Pseudobulk + `PyDESeq2`（`~ dataset + Group`）本地小样本原型与共线性体检 | 本地 `.venv` | ✅ 已完成 |
+| `notebooks/08_pseudobulk_deg_full.ipynb` | 全量自然分泌期 4 亚群供体级 DEG、论文 `DKK1/GREB1/IGF1/IGF2` 验真与纯 `C` vs `E` 敏感性分析（输出 2 张图 + 4 份全量 DEG） | Colab 51G | ✅ 已完成 |
+| `notebooks/09_pathway_and_woi_baseline.ipynb` | 全量分泌期 DEG Pre-ranked GSEA/ORA 通路富集（`figs/heca_secretory_pathways.png`）与第一版着床窗保护红线 `woi_protective_genes.csv` | 本地 `.venv` | ✅ 已完成 |
+| `notebooks/10_cell_communication_liana.ipynb` | 双端自适应 `LIANA+` 细胞通讯分析：全量 72,843 细胞分泌期基质–上皮–髓系 Ctrl vs Endo 对比（`figs/heca_secretory_ccc_dotplot.png`） | 本地练手 + Colab 51G | ✅ 已完成 |
+| `notes/heca_reproduction_summary.md` | 串联本周 5 张核心图的 1 页结构化 HECA 复现总结、纯 `C` vs `E` 稳健信号与着床窗避坑红线 | Markdown 笔记 | ✅ 已完成 |
+| `notes/ectopic_datasets_scout.md` | UCSF Sirota 药物重定位仓库接口与 `Tan 2022 (GSE179640)` / `Fonseca 2023 (GSE213216)` 异位病灶数据集踩点 | Markdown 笔记 | ✅ 已完成 |
 
 ---
 
@@ -84,9 +99,10 @@ endo-learning/
 - **HECA 主论文**：Marečková et al., *Nature Genetics* 56, 1925–1937 (2024)
 - **HECA 官方代码库**：<https://github.com/ventolab/Human-Endometrial-Cell-Atlas_HECA>
 - **Reproductive Cell Atlas 门户**：<https://www.reproductivecellatlas.org/endometrium_reference.html>
+- **UCSF Sirota Lab 药物重定位参考仓库**：<https://github.com/dtm2451/EndometriosisDrugRepurposing>
 - **Open Targets Platform**：<https://platform.opentargets.org/>
 - **Scanpy 官方文档**：<https://scanpy.readthedocs.io/>
 
 ---
 
-_首次建立：2026-12-01 ｜ 第 1 周收口更新：2026-12-08_
+_首次建立：2026-12-01 ｜ 第 1 周收口：2026-12-08 ｜ 第 2 周收口：2026-12-14_
