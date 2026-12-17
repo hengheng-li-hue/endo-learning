@@ -5,6 +5,7 @@
 
 # ---------- 1. 数据：单细胞矩阵动辄 GB，绝不入库 ----------
 data/
+data/cache/
 !data/.gitkeep
 !data/README.md
 
