@@ -10,7 +10,7 @@ URL = "https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=LINC
 SHA256 = "bf0cd48341a75ad708f644af827b7aa779b3930563934963f3540209e732a103"
 
 
-def load_lincs(path):
+def load_lincs(path: str | Path) -> dict[str, dict[str, set[str]]]:
     """优先使用本地快照。上游版本变化时停止，避免混用不同批次。"""
     path = Path(path)
     if path.exists():
@@ -38,7 +38,11 @@ def load_lincs(path):
     return drugs
 
 
-def build_disease_signature(deg_csv, top_k=100, drop_ribo_mito=True):
+def build_disease_signature(
+    deg_csv: str | Path,
+    top_k: int = 100,
+    drop_ribo_mito: bool = True,
+) -> dict[str, list[str]]:
     """复用周一的清洗规则，按正负 Wald 统计量分别取前 K 个基因。"""
     if top_k < 1:
         raise ValueError("top_k 必须为正整数")
@@ -133,14 +137,17 @@ def compute_reversal_score(
     }
 
 
-def directional_counts(signature, pair):
+def directional_counts(signature: dict[str, list[str]], pair: dict[str, set[str]]) -> dict[str, int]:
     """按疾病方向在前、化合物方向在后，返回四类交集大小。"""
     up, down = set(signature["up_genes"]), set(signature["down_genes"])
     return {"uu": len(up & pair["Up"]), "dd": len(down & pair["Down"]),
             "ud": len(up & pair["Down"]), "du": len(down & pair["Up"])}
 
 
-def consensus_scores(signatures, drugs):
+def consensus_scores(
+    signatures: dict[str, dict[str, list[str]]],
+    drugs: dict[str, dict[str, set[str]]],
+) -> pd.DataFrame:
     """同长度特征等权平均。负分表示反向重叠较多，零命中单独标识。"""
     sizes = {len(s[k]) for s in signatures.values() for k in ("up_genes", "down_genes")}
     if len(sizes) != 1 or 0 in sizes:
@@ -163,7 +170,12 @@ def consensus_scores(signatures, drugs):
     return pd.DataFrame(rows).sort_values(["reversal_score", "drug"], ignore_index=True)
 
 
-def apply_woi_safety_penalty(candidates_df, woi_csv, core_weight=1., other_weight=.05):
+def apply_woi_safety_penalty(
+    candidates_df: pd.DataFrame,
+    woi_csv: str | Path,
+    core_weight: float = 1.0,
+    other_weight: float = 0.05,
+) -> pd.DataFrame:
     """对下调集合中的核心及其余 WOI 基因分别计分，按唯一基因去重。"""
     if min(core_weight, other_weight) < 0:
         raise ValueError("惩罚权重不可为负")
@@ -187,7 +199,7 @@ def apply_woi_safety_penalty(candidates_df, woi_csv, core_weight=1., other_weigh
     return out.sort_values(["adjusted_score", "drug"], ignore_index=True)
 
 
-def plot_top20(results):
+def plot_top20(results: pd.DataFrame):
     """同一横轴展示两套分数，每侧独立排序，标签显示并列名次。"""
     import matplotlib.pyplot as plt
     fig, axes = plt.subplots(1, 2, figsize=(13, 8), sharex=True, layout="constrained")

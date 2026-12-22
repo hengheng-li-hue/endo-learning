@@ -49,6 +49,7 @@ env/
 ENV/
 .python-version
 __pycache__/
+.pytest_cache/
 *.py[cod]
 *$py.class
 *.so

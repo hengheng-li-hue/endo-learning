@@ -86,7 +86,7 @@ def resolve_target(gene_symbol: str, refresh: bool = False) -> dict:
         return _error(gene_symbol, exc)
 
 
-def mouse_hits(rows):
+def mouse_hits(rows: list[dict]) -> list[dict]:
     """提取命中证据与匹配层级，不推断基因型、人体风险或特定数据提供者。"""
     hits = []
     for row in rows:
