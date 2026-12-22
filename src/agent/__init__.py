@@ -1,4 +1,11 @@
-"""EndoSafe-Agent 核心工程包：模型无关 LLM 客户端、强类型 Schema 与 LangGraph 4 步状态机。"""
+"""EndoSafe-Agent 核心工程包：模型无关 LLM 客户端、强类型 Schema、LangGraph 状态机、引用硬护栏与双入口调度器。"""
+from .citation_guardrail import (
+    make_verify_citations_node,
+    route_after_verification,
+    sanitize_report,
+    scan_prose_citations,
+    verify_audit_report,
+)
 from .graph import (
     GRAPH_REPORT_SYSTEM_PROMPT,
     build_audit_graph,
@@ -16,6 +23,7 @@ from .llm_client import (
     load_llm_config,
     merge_usage,
 )
+from .runner import render_audit_markdown, run_audit_mode, run_discovery_mode
 from .schemas import AuditReport, CitationWhitelist, LLMUsageStats, ToolTraceEntry
 from .state import AuditState, make_initial_state
 
@@ -37,6 +45,14 @@ __all__ = [
     "infer_entity_type",
     "load_llm_config",
     "make_initial_state",
+    "make_verify_citations_node",
     "merge_usage",
+    "render_audit_markdown",
+    "route_after_verification",
     "run_audit_graph",
+    "run_audit_mode",
+    "run_discovery_mode",
+    "sanitize_report",
+    "scan_prose_citations",
+    "verify_audit_report",
 ]

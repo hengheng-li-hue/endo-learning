@@ -94,7 +94,7 @@ def test_langgraph_drug_pipeline_fenoprofen_red_line_and_step_order():
 
     final_state = run_audit_graph("fenoprofen", entity_type="drug", llm_client=mock_llm)
 
-    # 校验 4 个阶段全部按严格顺序出现在 trace 中，无跳过
+    # 校验 4 个核心审计阶段 + 出口引用护栏全部按严格顺序出现在 trace 中，无跳过
     seen_steps = []
     for entry in final_state["trace"]:
         if not seen_steps or seen_steps[-1] != entry["step_name"]:
@@ -104,7 +104,10 @@ def test_langgraph_drug_pipeline_fenoprofen_red_line_and_step_order():
         "step2_clinical_history",
         "step3_repro_safety_gate",
         "step4_wetlab_and_report",
+        "step5_citation_guardrail",
     ]
+    assert final_state["verification_passed"] is True
+    assert final_state["verification_report"]["hallucinated_ids"] == []
 
     assert final_state["locked_fs3_grade"] == "RED_LINE_BLOCK"
     assert "FDA_HIGH_RISK" in final_state["tier1_triggers"]

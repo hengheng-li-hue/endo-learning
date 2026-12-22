@@ -20,6 +20,8 @@ from langgraph.graph import END, START, StateGraph
 from .. import evidence_aggregator as agg
 from .. import heca_query as hq
 from ..clients import chembl, clinicaltrials, fda_label, opentargets, pubmed
+from ..mcp_server.client_bridge import call_mcp_tool_sync
+from .citation_guardrail import make_verify_citations_node, route_after_verification
 from .llm_client import LLMClient, create_llm_client, merge_usage
 from .schemas import AuditReport, ToolTraceEntry
 from .state import AuditState, make_initial_state
@@ -246,18 +248,33 @@ def _determine_drug_modality(
 def build_audit_graph(
     *,
     llm_client: LLMClient | None = None,
+    enable_guardrail: bool = True,
+    max_verification_retries: int = 2,
     post_report_node: Callable[[AuditState], dict[str, Any]] | None = None,
     post_report_router: Callable[[AuditState], str] | None = None,
 ):
-    """构建并编译 EndoSafe-Agent LangGraph 4 步不可跳过确定性安全审计状态机。
+    """构建并编译 EndoSafe-Agent LangGraph 4 步不可跳过确定性安全审计状态机（默认挂载程序级引用硬核验自愈出口）。
 
     参数：
       - llm_client：可选注入自定义或 Mock LLMClient（用于 0 费用离线 pytest 测试）；默认按需从 .env 创建。
-      - post_report_node / post_report_router：为周六 citation_guardrail 自愈回环预留的洁净扩展钩子。
+      - enable_guardrail：是否挂载程序级引用硬核验 + 条件自愈回环（默认 True；设为 False 供论文 Fig. 5a 消融实验对比）。
+      - max_verification_retries：引用核验失败后允许回跳重写的最大次数（默认 2，超限触发 sanitize_report 兜底归零）。
+      - post_report_node / post_report_router：可选自定义出口护栏覆盖钩子。
     """
 
     def _get_llm() -> LLMClient:
         return llm_client if llm_client is not None else create_llm_client()
+
+    def _call_backend(
+        use_mcp: bool,
+        mcp_tool_name: str,
+        mcp_args: dict[str, Any],
+        local_fn: Callable[[], Any],
+    ) -> Any:
+        """按 use_mcp 开关统一路由：默认进程内直调高速运行，use_mcp=True 经 FastMCP stdio 协议解耦调用。"""
+        if use_mcp:
+            return call_mcp_tool_sync(mcp_tool_name, mcp_args)
+        return local_fn()
 
     # -----------------------------------------------------------------------
     # 节点 1：机制、人源靶点、HECA 单细胞/WOI/LIANA+ 与 LINCS 溯源
@@ -266,6 +283,7 @@ def build_audit_graph(
         step_name = "step1_mechanism_trace"
         entity = state["entity_name"].strip()
         etype = state["entity_type"]
+        use_mcp = bool(state.get("use_mcp", False))
         refresh = bool(state.get("refresh", False))
         max_pubmed = int(state.get("max_pubmed", 5))
         max_targets = int(state.get("max_targets_to_audit", 3))
@@ -281,9 +299,14 @@ def build_audit_graph(
                 traces,
                 warnings,
                 step_name=step_name,
-                tool_name="opentargets.get_target_profile",
+                tool_name="mcp:get_target_profile" if use_mcp else "opentargets.get_target_profile",
                 arguments={"gene_symbol": sym},
-                fn=lambda: opentargets.get_target_profile(sym, refresh=refresh),
+                fn=lambda: _call_backend(
+                    use_mcp,
+                    "get_target_profile",
+                    {"gene_symbol": sym, "compact": True, "refresh": refresh},
+                    lambda: opentargets.get_target_profile(sym, refresh=refresh),
+                ),
                 fallback={"status": "error", "query": sym},
                 summary_fn=lambda r: f"symbol={r.get('approvedSymbol')} ensembl={r.get('id')} status={r.get('status')}",
             )
@@ -294,9 +317,14 @@ def build_audit_graph(
                 traces,
                 warnings,
                 step_name=step_name,
-                tool_name="heca_query.query_heca_gene_profile",
+                tool_name="mcp:query_heca_gene_profile" if use_mcp else "heca_query.query_heca_gene_profile",
                 arguments={"gene_symbol": sym},
-                fn=lambda: hq.query_heca_gene_profile(sym),
+                fn=lambda: _call_backend(
+                    use_mcp,
+                    "query_heca_gene_profile",
+                    {"gene_symbol": sym},
+                    lambda: hq.query_heca_gene_profile(sym),
+                ),
                 fallback={"status": "not_found", "gene_symbol": sym},
                 summary_fn=lambda r: (
                     f"status={r.get('status')} woi_core={((r.get('woi_protection') or {}).get('is_tier1_core'))} "
@@ -308,9 +336,14 @@ def build_audit_graph(
                 traces,
                 warnings,
                 step_name=step_name,
-                tool_name="pubmed.search_endo_literature",
+                tool_name="mcp:search_endo_literature" if use_mcp else "pubmed.search_endo_literature",
                 arguments={"term": sym, "max_results": max_pubmed},
-                fn=lambda: pubmed.search_endo_literature(sym, max_results=max_pubmed, refresh=refresh),
+                fn=lambda: _call_backend(
+                    use_mcp,
+                    "search_endo_literature",
+                    {"term": sym, "max_results": max_pubmed, "refresh": refresh},
+                    lambda: pubmed.search_endo_literature(sym, max_results=max_pubmed, refresh=refresh),
+                ),
                 fallback=[],
                 summary_fn=lambda r: f"endo_articles={len([x for x in (r or []) if isinstance(x, dict) and x.get('status') == 'ok'])}",
             )
@@ -340,9 +373,14 @@ def build_audit_graph(
                     traces,
                     warnings,
                     step_name=step_name,
-                    tool_name="heca_query.lookup_lincs_drug",
+                    tool_name="mcp:lookup_lincs_drug" if use_mcp else "heca_query.lookup_lincs_drug",
                     arguments={"drug_name": entity},
-                    fn=lambda: hq.lookup_lincs_drug(entity),
+                    fn=lambda: _call_backend(
+                        use_mcp,
+                        "lookup_lincs_drug",
+                        {"drug_name": entity},
+                        lambda: hq.lookup_lincs_drug(entity),
+                    ),
                     fallback={"status": "not_found", "query": entity},
                     summary_fn=lambda r: (
                         f"status={r.get('status')} adj_rank={r.get('adjusted_rank')} woi_flag={r.get('woi_risk_flag')}"
@@ -355,9 +393,14 @@ def build_audit_graph(
                 traces,
                 warnings,
                 step_name=step_name,
-                tool_name="chembl.resolve_molecule",
+                tool_name="mcp:resolve_molecule" if use_mcp else "chembl.resolve_molecule",
                 arguments={"drug_name": entity},
-                fn=lambda: chembl.resolve_molecule(entity, refresh=refresh),
+                fn=lambda: _call_backend(
+                    use_mcp,
+                    "resolve_molecule",
+                    {"drug_name": entity, "refresh": refresh},
+                    lambda: chembl.resolve_molecule(entity, refresh=refresh),
+                ),
                 fallback={"status": "not_found", "query": entity},
                 summary_fn=lambda r: (
                     f"status={r.get('status')} id={r.get('molecule_chembl_id')} max_phase={r.get('max_phase')}"
@@ -372,9 +415,14 @@ def build_audit_graph(
                     traces,
                     warnings,
                     step_name=step_name,
-                    tool_name="chembl.get_drug_mechanisms",
+                    tool_name="mcp:get_drug_mechanisms" if use_mcp else "chembl.get_drug_mechanisms",
                     arguments={"chembl_id": cid},
-                    fn=lambda: chembl.get_drug_mechanisms(cid, refresh=refresh),
+                    fn=lambda: _call_backend(
+                        use_mcp,
+                        "get_drug_mechanisms",
+                        {"chembl_id": cid, "refresh": refresh},
+                        lambda: chembl.get_drug_mechanisms(cid, refresh=refresh),
+                    ),
                     fallback=[],
                     summary_fn=lambda r: f"mechanisms={len([x for x in (r or []) if isinstance(x, dict) and x.get('status') == 'ok'])}",
                 )
@@ -429,9 +477,14 @@ def build_audit_graph(
                     traces,
                     warnings,
                     step_name=step_name,
-                    tool_name="opentargets.get_target_profile",
+                    tool_name="mcp:get_target_profile" if use_mcp else "opentargets.get_target_profile",
                     arguments={"gene_symbol": sym},
-                    fn=lambda s=sym: opentargets.get_target_profile(s, refresh=refresh),
+                    fn=lambda s=sym: _call_backend(
+                        use_mcp,
+                        "get_target_profile",
+                        {"gene_symbol": s, "compact": True, "refresh": refresh},
+                        lambda: opentargets.get_target_profile(s, refresh=refresh),
+                    ),
                     fallback={"status": "error", "query": sym},
                     summary_fn=lambda r, s=sym: f"{s} status={r.get('status')} mgi_hits={len(r.get('mouse_repro_hits') or [])}",
                 )
@@ -443,9 +496,14 @@ def build_audit_graph(
                     traces,
                     warnings,
                     step_name=step_name,
-                    tool_name="heca_query.query_heca_gene_profile",
+                    tool_name="mcp:query_heca_gene_profile" if use_mcp else "heca_query.query_heca_gene_profile",
                     arguments={"gene_symbol": sym},
-                    fn=lambda s=sym: hq.query_heca_gene_profile(s),
+                    fn=lambda s=sym: _call_backend(
+                        use_mcp,
+                        "query_heca_gene_profile",
+                        {"gene_symbol": s},
+                        lambda: hq.query_heca_gene_profile(s),
+                    ),
                     fallback={"status": "not_found", "gene_symbol": sym},
                     summary_fn=lambda r, s=sym: f"{s} status={r.get('status')} woi_core={((r.get('woi_protection') or {}).get('is_tier1_core'))}",
                 )
@@ -455,9 +513,14 @@ def build_audit_graph(
                 traces,
                 warnings,
                 step_name=step_name,
-                tool_name="pubmed.search_endo_literature",
+                tool_name="mcp:search_endo_literature" if use_mcp else "pubmed.search_endo_literature",
                 arguments={"term": entity, "max_results": max_pubmed},
-                fn=lambda: pubmed.search_endo_literature(entity, max_results=max_pubmed, refresh=refresh),
+                fn=lambda: _call_backend(
+                    use_mcp,
+                    "search_endo_literature",
+                    {"term": entity, "max_results": max_pubmed, "refresh": refresh},
+                    lambda: pubmed.search_endo_literature(entity, max_results=max_pubmed, refresh=refresh),
+                ),
                 fallback=[],
                 summary_fn=lambda r: f"endo_articles={len([x for x in (r or []) if isinstance(x, dict) and x.get('status') == 'ok'])}",
             )
@@ -515,6 +578,7 @@ def build_audit_graph(
         step_name = "step2_clinical_history"
         entity = state["entity_name"].strip()
         etype = state["entity_type"]
+        use_mcp = bool(state.get("use_mcp", False))
         refresh = bool(state.get("refresh", False))
         max_trials = int(state.get("max_trials", 10))
         step1 = state.get("step1_mechanism") or {}
@@ -528,10 +592,15 @@ def build_audit_graph(
             traces,
             warnings,
             step_name=step_name,
-            tool_name="clinicaltrials.search_trials",
+            tool_name="mcp:search_trials" if use_mcp else "clinicaltrials.search_trials",
             arguments={"intervention": query_term, "condition": "endometriosis", "max_results": max_trials},
-            fn=lambda: clinicaltrials.search_trials(
-                query_term, condition="endometriosis", max_results=max_trials, refresh=refresh
+            fn=lambda: _call_backend(
+                use_mcp,
+                "search_trials",
+                {"intervention": query_term, "condition": "endometriosis", "max_results": max_trials, "refresh": refresh},
+                lambda: clinicaltrials.search_trials(
+                    query_term, condition="endometriosis", max_results=max_trials, refresh=refresh
+                ),
             ),
             fallback=[],
             summary_fn=lambda r: f"endo_trials={len([x for x in (r or []) if isinstance(x, dict) and x.get('status') == 'ok'])}",
@@ -597,6 +666,7 @@ def build_audit_graph(
         step_name = "step3_repro_safety_gate"
         entity = state["entity_name"].strip()
         etype = state["entity_type"]
+        use_mcp = bool(state.get("use_mcp", False))
         refresh = bool(state.get("refresh", False))
         max_pubmed = int(state.get("max_pubmed", 5))
         step1 = state.get("step1_mechanism") or {}
@@ -613,9 +683,14 @@ def build_audit_graph(
                 traces,
                 warnings,
                 step_name=step_name,
-                tool_name="fda_label.get_fda_repro_safety",
+                tool_name="mcp:get_fda_repro_safety" if use_mcp else "fda_label.get_fda_repro_safety",
                 arguments={"drug_name": entity},
-                fn=lambda: fda_label.get_fda_repro_safety(entity, refresh=refresh),
+                fn=lambda: _call_backend(
+                    use_mcp,
+                    "get_fda_repro_safety",
+                    {"drug_name": entity, "refresh": refresh},
+                    lambda: fda_label.get_fda_repro_safety(entity, refresh=refresh),
+                ),
                 fallback={"status": "not_found", "fda_repro_flag": "NOT_IN_FDA", "query": entity},
                 summary_fn=lambda r: f"flag={r.get('fda_repro_flag')} set_id={r.get('set_id')}",
             )
@@ -627,10 +702,15 @@ def build_audit_graph(
             traces,
             warnings,
             step_name=step_name,
-            tool_name="pubmed.search_repro_safety_literature",
+            tool_name="mcp:search_repro_safety_literature" if use_mcp else "pubmed.search_repro_safety_literature",
             arguments={"term": repro_term, "max_results": max_pubmed},
-            fn=lambda: pubmed.search_repro_safety_literature(
-                repro_term, max_results=max_pubmed, refresh=refresh
+            fn=lambda: _call_backend(
+                use_mcp,
+                "search_repro_safety_literature",
+                {"term": repro_term, "max_results": max_pubmed, "refresh": refresh},
+                lambda: pubmed.search_repro_safety_literature(
+                    repro_term, max_results=max_pubmed, refresh=refresh
+                ),
             ),
             fallback=[],
             summary_fn=lambda r: f"repro_articles={len([x for x in (r or []) if isinstance(x, dict) and x.get('status') == 'ok'])}",
@@ -848,7 +928,7 @@ def build_audit_graph(
         }
 
     # -----------------------------------------------------------------------
-    # 编排 StateGraph：4 个不可跳过顺序节点（周六可零重构挂载出口护栏节点）
+    # 编排 StateGraph：4 个不可跳过顺序节点 + 默认出口程序级引用硬核验自愈回环
     # -----------------------------------------------------------------------
     builder = StateGraph(AuditState)
     builder.add_node("node_mechanism_trace", node_mechanism_trace)
@@ -861,12 +941,18 @@ def build_audit_graph(
     builder.add_edge("node_clinical_history", "node_repro_safety_gate")
     builder.add_edge("node_repro_safety_gate", "node_wetlab_and_report")
 
-    if post_report_node is not None and post_report_router is not None:
-        builder.add_node("node_verify_citations", post_report_node)
+    guard_node = post_report_node
+    guard_router = post_report_router
+    if guard_node is None and enable_guardrail:
+        guard_node = make_verify_citations_node(max_retries=max_verification_retries)
+        guard_router = route_after_verification
+
+    if guard_node is not None and guard_router is not None:
+        builder.add_node("node_verify_citations", guard_node)
         builder.add_edge("node_wetlab_and_report", "node_verify_citations")
         builder.add_conditional_edges(
             "node_verify_citations",
-            post_report_router,
+            guard_router,
             {
                 "retry": "node_wetlab_and_report",
                 "end": END,
@@ -884,13 +970,16 @@ def run_audit_graph(
     *,
     mode: Literal["audit", "discovery"] = "audit",
     lincs_row: dict[str, Any] | None = None,
+    use_mcp: bool = False,
     llm_client: LLMClient | None = None,
+    enable_guardrail: bool = True,
+    max_verification_retries: int = 2,
     refresh: bool = False,
     max_pubmed: int = 5,
     max_trials: int = 10,
     max_targets_to_audit: int = 3,
 ) -> AuditState:
-    """一键运行 4 步确定性 LangGraph 安全审计状态机并返回完整终态 AuditState。"""
+    """一键运行 4 步确定性 LangGraph 安全审计状态机（默认含程序级引用硬核验）并返回完整终态 AuditState。"""
     resolved_type: Literal["drug", "target"] = (
         infer_entity_type(entity_name, refresh=refresh)
         if entity_type == "auto"
@@ -901,10 +990,15 @@ def run_audit_graph(
         entity_type=resolved_type,
         mode=mode,
         lincs_row=lincs_row,
+        use_mcp=use_mcp,
         refresh=refresh,
         max_pubmed=max_pubmed,
         max_trials=max_trials,
         max_targets_to_audit=max_targets_to_audit,
     )
-    graph = build_audit_graph(llm_client=llm_client)
+    graph = build_audit_graph(
+        llm_client=llm_client,
+        enable_guardrail=enable_guardrail,
+        max_verification_retries=max_verification_retries,
+    )
     return graph.invoke(init_state)

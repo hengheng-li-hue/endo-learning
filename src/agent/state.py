@@ -40,6 +40,7 @@ class AuditState(TypedDict, total=False):
     draft_report: dict[str, Any] | None
     verification_passed: bool
     verification_errors: list[str]
+    verification_report: dict[str, Any]
     retry_count: int
     guardrail_sanitized: bool
     trace: list[dict[str, Any]]
@@ -85,6 +86,7 @@ def make_initial_state(
         draft_report=None,
         verification_passed=False,
         verification_errors=[],
+        verification_report={},
         retry_count=0,
         guardrail_sanitized=False,
         trace=[],
