@@ -1,7 +1,8 @@
 ---
-title: 顶刊标杆模板预读笔记：Ferber (Nature Cancer 2025) & OriGene (2025/2026)
+title: 顶刊标杆模板预读笔记：Ferber (Nature Cancer 2025)、OriGene & TxAgent
 created: 2026-12-20
-stage: 第 3 周周日精读沉淀（直接指导第 4–6 周 Agent 架构与论文 1 Fig. 1 / Fig. 4 / Fig. 5 / Fig. 6 设计）
+updated: 2026-12-22
+stage: 第 3–4 周三大架构标杆精读闭环（Ferber + OriGene + TxAgent，直接指导 LangGraph 状态机与论文 1 Fig. 1/4/5/6）
 tags:
   - 顶刊模板
   - AI-Agent
@@ -9,7 +10,7 @@ tags:
   - Benchmark
 ---
 
-# 顶刊标杆模板预读：Ferber (*Nature Cancer* 2025) & OriGene
+# 顶刊标杆模板预读：Ferber (*Nature Cancer* 2025)、OriGene & TxAgent
 
 > **精读目的**：在进入第 4 周 `FastMCP` + `LangGraph` 工程冲刺前，先吃透论文 1 最核心的两篇顶刊/标杆模板——**① 不重训大模型如何发 *Nature* 子刊（Ferber 2025）**，**② MCP 靶点发现架构与 Benchmark 如何设计（OriGene 2025/2026）**，把它们最值钱的“骨架招式”直接映射到 `EndoSafe-Agent`。
 
@@ -51,6 +52,22 @@ tags:
 
 ---
 
-## 三、两篇模板对第 4 周开工的直接动作映射
-1. **架构极简先行（不盲目堆 5 个 Agent）**：第 4 周先跑通 **单主推理 Agent + `FastMCP` 5 库工具 + `Pydantic` 结构化报告**，第 5 周再升级为 **`LangGraph` 4 步确定性安全状态机（含 Critic/引用核验节点）**；
-2. **评测从第 1 天就绑定冻结快照**：借鉴 Ferber 的模块化可验证思想，本周 `data/cache/` 的 `fetched_at` 快照机制就是论文 1 复现 Table 2 的核心基石。
+## 三、TxAgent — Gao, Zitnik et al. (arXiv:2503.10970, Harvard Medical School 2025)
+- **标题与出处**：*TxAgent: An AI Agent for Therapeutic Reasoning Across a Universe of Tools*，预印本 `arXiv:2503.10970`（Shanghua Gao, Richard Zhu, Zhenglun Kong, Ayush Noori, Marinka Zitnik 等，哈佛医学院）。
+- **核心架构（ToolUniverse 211 工具生态 + ToolRAG 动态检索 + 多步治疗安全推理）**：
+  - **ToolUniverse**：整合 **211 个专家设计的生物医药工具**，涵盖自 1939 年以来全部美国 FDA 获批药物说明书（openFDA）、药代动力学（PK）指标、Open Targets 靶点知识与临床循证资源；
+  - **ToolRAG**：用专门的检索模型根据当前临床推理步骤动态筛选并调用结构化工具，避免把上百个工具 Schema 一次性塞爆上下文；
+  - **多步治疗安全与禁忌推理**：显式拆解**分子/药代/临床级药物相互作用（DDI）**、**共病与妊娠/年龄/遗传驱动的禁忌证（Contraindications）**及个体化治疗权衡，拒绝大模型靠静态参数“一步盲答”。
+- **评测设计亮点**：
+  - 构建 5 套分层基准（`DrugPC`、`BrandPC`、`GenericPC`、`TreatmentPC`、`DescriptionPC`），专门检验 Agent 在**商品名、通用名、盐型与长段临床描述**之间的泛化稳定性，而非只刷标准药名题。
+- **直接映射到 `EndoSafe-Agent`（第 4 周周五 `LangGraph` 状态机与论文 1）的 4 招**：
+  1. **高风险垂直场景用「不可跳过确定性状态机」取代纯自由 ToolRAG**：面对 211 个广谱工具时 ToolRAG 很合适，但在育龄期内异症保生育审计（聚焦 12 个 `EndoSafe-MCP` 工具）中，自由 ReAct/ToolRAG 仍可能偷懒漏查 FDA 标签或 MGI 敲除表型；因此我们用 **`LangGraph` 4 步强顺序状态机**（机制溯源 → 临床排查 → 生殖红线过滤 → 模态分流与报告生成）确保每道安全安检口 100% 强制打卡；
+  2. **把 TxAgent 的“FDA 上市药禁忌推理”升级为“跨库补盲 + 组织特异性着床窗保护”**：TxAgent 强于 1939 年以来的美国 FDA 获批老药，但面对未在美上市的在研/海外老药（如 `Brequinar`、`SC-12267`、`Tranilast`）会遇到 `NOT_IN_FDA` 盲区；`EndoSafe-Agent` 通过 **Tier 1B MGI 小鼠基因敲除直接表型 + Tier 2 HECA 分泌期着床窗（WOI）保护基线** 实现跨库补盲，精准切入 TxAgent 未覆盖的“未上市重定位 + 妇科保生育”空白带；
+  3. **吸纳 `BrandPC`/`GenericPC` 名称鲁棒性教训**：我们的 `ChEMBL` 去盐/母核回退与 `openFDA` 多字段检索（`generic_name` → `substance_name`）已从底层解决盐型与别名对齐问题，后续扩充 `EndoDrug-Bench` 时也可纳入研究代号（如 `SC-12267`）检验泛化；
+  4. **确定性工具事实与 LLM 推理文案显式解耦**：在 `AuditState` 中把工具证据、确定性锁死评级（`locked_fs3_grade` / `locked_modality`）和真实白名单 ID 与 LLM 生成报告严格隔离，既复刻 TxAgent 的多步可追溯优势，又为周六 **0 假引用硬核验护栏** 打牢底座。
+
+---
+
+## 四、三大标杆（Ferber + OriGene + TxAgent）对第 4–6 周的架构总映射
+1. **架构演进路径清晰闭环**：第 4 周周三原生 50 行 Tool Loop 吃透底层 → 周四 `FastMCP` 12 工具标准封装（对标 OriGene/TxAgent 工具解耦）→ 周五 **`LangGraph` 4 步不可跳过确定性安全状态机**（把 OriGene `Critic` + TxAgent 禁忌排查硬化为确定性关卡）→ 周六 **程序级引用白名单 0 幻觉护栏 + `Discovery`/`Audit` 双入口**；
+2. **评测从第 1 天就绑定冻结快照**：借鉴 Ferber 的模块化可验证思想，第 3 周 `data/cache/` 的 `fetched_at` 快照机制就是论文 1 复现 Table 2 与第 5 周 3 层 Eval Harness 的核心基石。
