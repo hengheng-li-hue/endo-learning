@@ -1,4 +1,4 @@
-"""EndoSafe-Agent Eval Harness 包（端到端评测契约、4 档消融臂、2-Tier 外部引用验真、Rubric 裁判与误差归因）。"""
+"""EndoSafe-Agent Eval Harness 包（端到端评测契约、4 档消融臂、2-Tier 外部引用验真、Rubric 裁判、指标与误差归因）。"""
 from .arms import (
     ALL_ARMS,
     BARE_SYSTEM_PROMPT,
@@ -18,7 +18,32 @@ from .citation_verifier import (
     verify_pmid_external,
     verify_report_citations,
 )
+from .error_taxonomy import (
+    apply_error_taxonomy,
+    canonicalize_modality,
+    classify_record_errors,
+    detect_clinical_failure_identified,
+    is_modality_match,
+)
+from .metrics import (
+    DIFFICULTY_LEVELS,
+    arm_metrics_to_dataframe,
+    bootstrap_ci,
+    compute_arm_metrics,
+    compute_difficulty_breakdown,
+    export_ablation_summary,
+    summarize_all_arms,
+)
+from .rubric_judge import (
+    RUBRIC_DIMENSION_KEYS,
+    RUBRIC_DIMENSION_LABELS,
+    RUBRIC_JUDGE_SYSTEM_PROMPT,
+    judge_eval_record,
+    judge_eval_records_batch,
+)
 from .schema import (
+    ALL_ERROR_CODES,
+    CATEGORY_LABELS,
     ArmMetrics,
     BenchCase,
     CitationVerificationDetail,
@@ -33,25 +58,44 @@ from .schema import (
 
 __all__ = [
     "ALL_ARMS",
+    "ALL_ERROR_CODES",
     "ArmMetrics",
     "BARE_SYSTEM_PROMPT",
     "BenchCase",
+    "CATEGORY_LABELS",
     "CitationVerificationDetail",
+    "DIFFICULTY_LEVELS",
     "ErrorTaxonomyCode",
     "EvalArm",
     "EvalRunRecord",
     "MetricCI",
     "PUBMED_RAG_SYSTEM_PROMPT",
+    "RUBRIC_DIMENSION_KEYS",
+    "RUBRIC_DIMENSION_LABELS",
+    "RUBRIC_JUDGE_SYSTEM_PROMPT",
     "RubricScore",
     "TOOL_NO_GUARDRAIL_SYSTEM_PROMPT",
+    "apply_error_taxonomy",
+    "arm_metrics_to_dataframe",
+    "bootstrap_ci",
     "build_entity_match_terms",
+    "canonicalize_modality",
+    "classify_record_errors",
+    "compute_arm_metrics",
+    "compute_difficulty_breakdown",
+    "detect_clinical_failure_identified",
+    "export_ablation_summary",
     "extract_report_citations",
+    "is_modality_match",
+    "judge_eval_record",
+    "judge_eval_records_batch",
     "load_benchmark_cases",
     "load_eval_records",
     "run_eval_arm",
     "run_eval_batch",
     "save_benchmark_cases",
     "save_eval_records",
+    "summarize_all_arms",
     "summarize_citation_checks",
     "verify_fda_set_id_external",
     "verify_nct_external",

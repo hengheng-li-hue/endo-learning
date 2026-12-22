@@ -67,11 +67,124 @@ def _read_env_merged(env_path: Path | str = DEFAULT_ENV_PATH) -> dict[str, str]:
         for k, v in dotenv_values(path).items():
             if v is not None:
                 merged[k] = str(v)
-    for key in ("LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL"):
+    for key in (
+        "LLM_API_KEY",
+        "LLM_BASE_URL",
+        "LLM_MODEL",
+        "JUDGE_API_KEY",
+        "JUDGE_BASE_URL",
+        "JUDGE_MODEL",
+    ):
         env_val = os.getenv(key)
         if env_val is not None and env_val.strip():
             merged[key] = env_val
     return merged
+
+
+_MODEL_FAMILY_PREFIXES: tuple[tuple[str, str], ...] = (
+    ("deepseek", "deepseek"),
+    ("gpt-", "openai"),
+    ("o1", "openai"),
+    ("o3", "openai"),
+    ("o4", "openai"),
+    ("claude", "anthropic"),
+    ("gemini", "google"),
+    ("qwen", "qwen"),
+    ("llama", "meta"),
+    ("grok", "xai"),
+    ("mistral", "mistral"),
+    ("glm", "zhipu"),
+    ("kimi", "moonshot"),
+    ("moonshot", "moonshot"),
+)
+
+
+def infer_model_family(model_name: str | None) -> str:
+    """提取模型所属家族标识，用于判定 LLM-as-a-Judge 是否与被测模型同源（防自评偏倚透明披露）。"""
+    low = (model_name or "").strip().lower()
+    if not low:
+        return "unknown"
+    # 兼容带 provider/ 前缀的模型名（如 openai/gpt-4o-mini、deepseek/deepseek-chat）
+    tail = low.split("/")[-1]
+    for candidate in (tail, low):
+        for prefix, family in _MODEL_FAMILY_PREFIXES:
+            if candidate.startswith(prefix):
+                return family
+    return tail.split("-")[0]
+
+
+def is_same_model_family(tested_model: str | None, judge_model: str | None) -> bool:
+    """判断裁判模型与被测模型是否同源（完全同名或属于同一模型家族返回 True）。"""
+    t = (tested_model or "").strip().lower()
+    j = (judge_model or "").strip().lower()
+    if not t or not j:
+        return True
+    if t == j:
+        return True
+    return infer_model_family(t) == infer_model_family(j)
+
+
+def has_valid_judge_config(env_path: Path | str = DEFAULT_ENV_PATH) -> bool:
+    """安全检测是否显式配置了独立的 JUDGE_MODEL / JUDGE_API_KEY（不打印、不返回密钥内容）。"""
+    env_map = _read_env_merged(env_path)
+    judge_model = (env_map.get("JUDGE_MODEL") or "").strip()
+    judge_key = (env_map.get("JUDGE_API_KEY") or "").strip()
+    fallback_key = (env_map.get("LLM_API_KEY") or "").strip()
+    has_key = (not _is_placeholder_key(judge_key)) or (not _is_placeholder_key(fallback_key))
+    return bool(judge_model) and has_key
+
+
+def load_judge_llm_config(
+    *,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model: str | None = None,
+    tested_model: str | None = None,
+    timeout: float = 60.0,
+    env_path: Path | str = DEFAULT_ENV_PATH,
+) -> tuple[LLMConfig, bool]:
+    """加载独立裁判模型配置；未配置 JUDGE_* 时自动回退主力模型并标记 same_family_judge=True。
+
+    返回 `(LLMConfig, same_family_judge)`：
+      - 支持独立网关（同时设 JUDGE_API_KEY / JUDGE_BASE_URL / JUDGE_MODEL）；
+      - 也支持同网关异模型（仅设 JUDGE_MODEL，复用 LLM_API_KEY / LLM_BASE_URL）；
+      - 若均未设置 JUDGE_*，则自动回退主力模型并将 same_family_judge 设为 True 以便论文透明披露。
+    """
+    env_map = _read_env_merged(env_path)
+    ref_tested = (tested_model or env_map.get("LLM_MODEL") or DEFAULT_MODEL).strip()
+
+    raw_judge_key = (
+        api_key
+        if api_key is not None
+        else (env_map.get("JUDGE_API_KEY") or "")
+    ).strip()
+    if _is_placeholder_key(raw_judge_key):
+        raw_judge_key = (env_map.get("LLM_API_KEY") or "").strip()
+    if _is_placeholder_key(raw_judge_key):
+        raise ValueError(
+            "未检测到有效的 JUDGE_API_KEY 或回退 LLM_API_KEY。"
+            "请在本地 .env 中配置 JUDGE_API_KEY/JUDGE_MODEL 或主模型 LLM_API_KEY。"
+        )
+
+    resolved_base = (
+        base_url
+        if base_url is not None
+        else (env_map.get("JUDGE_BASE_URL") or env_map.get("LLM_BASE_URL") or DEFAULT_BASE_URL)
+    ).strip()
+    resolved_model = (
+        model
+        if model is not None
+        else (env_map.get("JUDGE_MODEL") or env_map.get("LLM_MODEL") or DEFAULT_MODEL)
+    ).strip()
+
+    cfg = LLMConfig(
+        api_key=raw_judge_key,
+        base_url=resolved_base or DEFAULT_BASE_URL,
+        model=resolved_model or DEFAULT_MODEL,
+        timeout=float(timeout),
+    )
+    same_family = is_same_model_family(ref_tested, cfg.model)
+    return cfg, same_family
 
 
 def has_valid_llm_api_key(env_path: Path | str = DEFAULT_ENV_PATH) -> bool:
@@ -411,3 +524,30 @@ def create_llm_client(
         timeout=timeout,
         env_path=env_path,
     )
+
+
+def create_judge_llm_client(
+    *,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model: str | None = None,
+    tested_model: str | None = None,
+    timeout: float = 60.0,
+    env_path: Path | str = DEFAULT_ENV_PATH,
+) -> tuple[LLMClient, bool]:
+    """工厂函数：创建 Rubric 裁判 LLMClient，并返回 `(client, same_family_judge)`。"""
+    cfg, same_family = load_judge_llm_config(
+        api_key=api_key,
+        base_url=base_url,
+        model=model,
+        tested_model=tested_model,
+        timeout=timeout,
+        env_path=env_path,
+    )
+    client = LLMClient(
+        api_key=cfg.api_key,
+        base_url=cfg.base_url,
+        model=cfg.model,
+        timeout=cfg.timeout,
+    )
+    return client, same_family
