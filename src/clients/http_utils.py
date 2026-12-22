@@ -32,6 +32,18 @@ class SnapshotClient:
         """返回包含 fetched_at、source、payload 的快照。验证失败或错误响应不写缓存。"""
         method = method.upper()
         spec = dict(method=method, url=url, params=params, body=body)
+        return self._request_cached(method, url, spec, params=params, body=body,
+                                    refresh=refresh, validate=validate, as_json=True)
+
+    def request_text(self, method, url, *, params=None, body=None, refresh=False,
+                     validate=None):
+        """返回纯文本/XML 响应的冻结快照，结构与 request_json 一致。"""
+        method = method.upper()
+        spec = dict(method=method, url=url, params=params, body=body, response_format="text")
+        return self._request_cached(method, url, spec, params=params, body=body,
+                                    refresh=refresh, validate=validate, as_json=False)
+
+    def _request_cached(self, method, url, spec, *, params, body, refresh, validate, as_json):
         key = hashlib.sha256(json.dumps(spec, sort_keys=True, allow_nan=False).encode()).hexdigest()
         path = self.cache_dir / (key + ".json")
         with self._lock:
@@ -45,7 +57,7 @@ class SnapshotClient:
                         return record
                 except (KeyError, TypeError, ValueError):
                     pass
-            payload = self._fetch(method, url, params, body)
+            payload = self._fetch(method, url, params, body, as_json=as_json)
             if validate:
                 validate(payload)
             record = dict(fetched_at=datetime.now(timezone.utc).isoformat(),
@@ -58,7 +70,7 @@ class SnapshotClient:
             os.replace(f.name, path)
             return record
 
-    def _fetch(self, method, url, params, body):
+    def _fetch(self, method, url, params, body, as_json=True):
         for i in range(self.retries + 1):
             if self._last is not None:
                 time.sleep(max(0, self.min_interval_sec - (time.monotonic() - self._last)))
@@ -74,7 +86,7 @@ class SnapshotClient:
             else:
                 if response.status_code != 429 and not 500 <= response.status_code < 600:
                     response.raise_for_status()
-                    return response.json()
+                    return response.json() if as_json else response.text
                 if i == self.retries:
                     response.raise_for_status()
                 retry_after = response.headers.get("Retry-After", "")
