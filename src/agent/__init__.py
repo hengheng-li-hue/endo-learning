@@ -9,6 +9,8 @@ from .citation_guardrail import (
 from .graph import (
     GRAPH_REPORT_SYSTEM_PROMPT,
     build_audit_graph,
+    build_evidence_collection_graph,
+    collect_deterministic_evidence,
     infer_entity_type,
     run_audit_graph,
 )
@@ -38,7 +40,9 @@ __all__ = [
     "MODEL_PRICING_USD_PER_1M",
     "ToolTraceEntry",
     "build_audit_graph",
+    "build_evidence_collection_graph",
     "build_schema_instruction",
+    "collect_deterministic_evidence",
     "create_llm_client",
     "estimate_cost_usd",
     "has_valid_llm_api_key",

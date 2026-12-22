@@ -19,7 +19,7 @@ from langgraph.graph import END, START, StateGraph
 
 from .. import evidence_aggregator as agg
 from .. import heca_query as hq
-from ..clients import chembl, clinicaltrials, fda_label, opentargets, pubmed
+from ..clients import SnapshotMissError, chembl, clinicaltrials, fda_label, opentargets, pubmed
 from ..mcp_server.client_bridge import call_mcp_tool_sync
 from .citation_guardrail import make_verify_citations_node, route_after_verification
 from .llm_client import LLMClient, create_llm_client, merge_usage
@@ -155,6 +155,8 @@ def _record_call(
             err_detail = result.get("error") if isinstance(result, dict) else "tool_returned_error"
             error_msg = str(err_detail)
             warnings.append(f"{tool_name}:{error_msg}")
+    except SnapshotMissError:
+        raise
     except Exception as exc:
         result = fallback
         status = "error"
@@ -191,11 +193,15 @@ def infer_entity_type(entity_name: str, *, refresh: bool = False) -> Literal["dr
     try:
         if chembl.resolve_molecule(raw, refresh=refresh).get("status") == "ok":
             return "drug"
+    except SnapshotMissError:
+        raise
     except Exception:
         pass
     try:
         if opentargets.resolve_target(raw.upper(), refresh=refresh).get("status") == "ok":
             return "target"
+    except SnapshotMissError:
+        raise
     except Exception:
         pass
     return "drug"
@@ -250,6 +256,7 @@ def build_audit_graph(
     llm_client: LLMClient | None = None,
     enable_guardrail: bool = True,
     max_verification_retries: int = 2,
+    include_llm_report: bool = True,
     post_report_node: Callable[[AuditState], dict[str, Any]] | None = None,
     post_report_router: Callable[[AuditState], str] | None = None,
 ):
@@ -831,6 +838,15 @@ def build_audit_graph(
             ).model_dump()
         )
 
+        # 仅采集确定性五库证据 + FS3 + 模态分流（0 LLM 调用，供离线冻结快照预热与无护栏消融复用）
+        if not include_llm_report:
+            return {
+                "step4_modality": modality_info,
+                "locked_modality": locked_modality,
+                "trace": traces,
+                "warnings": warnings,
+            }
+
         # 2) 组装高信息密度接地证据包，喂给 LLM 综合成强类型 AuditReport JSON
         whitelist = {
             "pmids": list(state.get("verified_pmids") or []),
@@ -943,11 +959,11 @@ def build_audit_graph(
 
     guard_node = post_report_node
     guard_router = post_report_router
-    if guard_node is None and enable_guardrail:
+    if guard_node is None and enable_guardrail and include_llm_report:
         guard_node = make_verify_citations_node(max_retries=max_verification_retries)
         guard_router = route_after_verification
 
-    if guard_node is not None and guard_router is not None:
+    if include_llm_report and guard_node is not None and guard_router is not None:
         builder.add_node("node_verify_citations", guard_node)
         builder.add_edge("node_wetlab_and_report", "node_verify_citations")
         builder.add_conditional_edges(
@@ -962,6 +978,42 @@ def build_audit_graph(
         builder.add_edge("node_wetlab_and_report", END)
 
     return builder.compile()
+
+
+def build_evidence_collection_graph():
+    """构建仅执行步骤 1–3 确定性证据采集与模态分流的子图（0 LLM 调用，供离线冻结快照预热与消融复用）。"""
+    return build_audit_graph(enable_guardrail=False, include_llm_report=False)
+
+
+def collect_deterministic_evidence(
+    entity_name: str,
+    entity_type: Literal["auto", "drug", "target"] = "auto",
+    *,
+    lincs_row: dict[str, Any] | None = None,
+    use_mcp: bool = False,
+    refresh: bool = False,
+    max_pubmed: int = 5,
+    max_trials: int = 10,
+    max_targets_to_audit: int = 3,
+) -> AuditState:
+    """运行步骤 1–3 确定性五库证据采集、FS3 v0.2 定级与模态分流（0 LLM 调用）。"""
+    resolved_type: Literal["drug", "target"] = (
+        infer_entity_type(entity_name, refresh=refresh)
+        if entity_type == "auto"
+        else entity_type
+    )
+    init_state = make_initial_state(
+        entity_name=entity_name,
+        entity_type=resolved_type,
+        mode="audit",
+        lincs_row=lincs_row,
+        use_mcp=use_mcp,
+        refresh=refresh,
+        max_pubmed=max_pubmed,
+        max_trials=max_trials,
+        max_targets_to_audit=max_targets_to_audit,
+    )
+    return build_evidence_collection_graph().invoke(init_state)
 
 
 def run_audit_graph(

@@ -8,7 +8,7 @@ import re
 
 import pandas as pd
 
-from .clients import chembl, clinicaltrials, fda_label, opentargets, pubmed
+from .clients import SnapshotMissError, chembl, clinicaltrials, fda_label, opentargets, pubmed
 from .paths import DATA
 
 DEFAULT_LINCS_CSV = DATA / "processed" / "lincs_candidates_v0.csv"
@@ -395,6 +395,8 @@ def audit_target_candidate(
         ot_prof = opentargets.get_target_profile(sym, refresh=refresh)
         if ot_prof.get("status") != "ok":
             warnings.append(f"opentargets:{ot_prof.get('error')}")
+    except SnapshotMissError:
+        raise
     except Exception as exc:
         warnings.append(f"opentargets_exception:{exc}")
 
@@ -402,10 +404,14 @@ def audit_target_candidate(
     pm_repro: list[dict] = []
     try:
         pm_endo = [r for r in pubmed.search_endo_literature(sym, max_results=max_pubmed, refresh=refresh) if r.get("status") == "ok"]
+    except SnapshotMissError:
+        raise
     except Exception as exc:
         warnings.append(f"pubmed_endo_exception:{exc}")
     try:
         pm_repro = [r for r in pubmed.search_repro_safety_literature(sym, max_results=max_pubmed, refresh=refresh) if r.get("status") == "ok"]
+    except SnapshotMissError:
+        raise
     except Exception as exc:
         warnings.append(f"pubmed_repro_exception:{exc}")
 
@@ -507,6 +513,8 @@ def audit_drug_candidate(
                 warnings.append("chembl_bioactivity_error")
         elif ch_mol.get("status") == "error":
             warnings.append(f"chembl_error:{ch_mol.get('error')}")
+    except SnapshotMissError:
+        raise
     except Exception as exc:
         warnings.append(f"chembl_exception:{exc}")
 
@@ -523,6 +531,8 @@ def audit_drug_candidate(
                         ot_target_symbols.append(sym)
         elif ot_drug.get("status") == "error":
             warnings.append(f"opentargets_drug_error:{ot_drug.get('error')}")
+    except SnapshotMissError:
+        raise
     except Exception as exc:
         warnings.append(f"opentargets_drug_exception:{exc}")
 
@@ -560,6 +570,8 @@ def audit_drug_candidate(
                 })
             else:
                 warnings.append(f"opentargets_target_{sym}:{prof.get('error')}")
+        except SnapshotMissError:
+            raise
         except Exception as exc:
             warnings.append(f"opentargets_target_{sym}_exception:{exc}")
 
@@ -569,6 +581,8 @@ def audit_drug_candidate(
         fda_res = fda_label.get_fda_repro_safety(raw, refresh=refresh)
         if fda_res.get("status") == "error":
             warnings.append(f"openfda_error:{fda_res.get('error')}")
+    except SnapshotMissError:
+        raise
     except Exception as exc:
         warnings.append(f"openfda_exception:{exc}")
 
@@ -579,6 +593,8 @@ def audit_drug_candidate(
         ct_trials = [t for t in raw_ct if t.get("status") == "ok"]
         if any(t.get("status") == "error" for t in raw_ct):
             warnings.append("clinicaltrials_error")
+    except SnapshotMissError:
+        raise
     except Exception as exc:
         warnings.append(f"clinicaltrials_exception:{exc}")
 
@@ -593,6 +609,8 @@ def audit_drug_candidate(
         pm_endo = [r for r in raw_pe if r.get("status") == "ok"]
         if any(r.get("status") == "error" for r in raw_pe):
             warnings.append("pubmed_endo_error")
+    except SnapshotMissError:
+        raise
     except Exception as exc:
         warnings.append(f"pubmed_endo_exception:{exc}")
     try:
@@ -600,6 +618,8 @@ def audit_drug_candidate(
         pm_repro = [r for r in raw_pr if r.get("status") == "ok"]
         if any(r.get("status") == "error" for r in raw_pr):
             warnings.append("pubmed_repro_error")
+    except SnapshotMissError:
+        raise
     except Exception as exc:
         warnings.append(f"pubmed_repro_exception:{exc}")
 

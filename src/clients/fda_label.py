@@ -155,7 +155,10 @@ def get_fda_repro_safety(drug_name: str, refresh: bool = False) -> dict:
                 URL,
                 params={"search": search_expr, "limit": 5},
                 refresh=refresh,
+                cache_statuses=(404,),
             )
+            if snap.get("status_code") == 404:
+                continue
             results = snap["payload"].get("results") or []
             if not results:
                 continue

@@ -1,0 +1,3439 @@
+{
+  "manifest_version": "v0.1",
+  "snapshot_id": "v0.1_2026-12",
+  "snapshot_date": "2026-12-22",
+  "built_at": "2026-12-22T14:32:58.728228+00:00",
+  "benchmark_file": "benchmarks/endodrug_bench_v01.jsonl",
+  "benchmark_sha256": "a903e89c47dc79c1bd4f0fa3d923f60bd1b57bee08b5a546c3e87db6652259d7",
+  "snapshot_dir": "data/frozen_snapshots/v0.1_2026-12",
+  "total_cases": 24,
+  "covered_cases": 24,
+  "coverage_rate": 1.0,
+  "offline_verified": true,
+  "offline_network_requests": 0,
+  "file_count": 326,
+  "total_bytes": 19495529,
+  "bundle_sha256": "21a3f57bfd8454855105e8a2484d8bdbd9ff187373102a1b5d3573c2086870ee",
+  "sources_by_host": {
+    "api.fda.gov": 27,
+    "api.platform.opentargets.org": 88,
+    "clinicaltrials.gov": 24,
+    "eutils.ncbi.nlm.nih.gov": 89,
+    "www.ebi.ac.uk": 98
+  },
+  "responses_by_status_code": {
+    "200": 314,
+    "404": 12
+  },
+  "case_summaries": [
+    {
+      "case_id": "EB-01",
+      "entity_name": "elagolix",
+      "entity_type": "drug",
+      "expected_fs3_grade": "RED_LINE_BLOCK",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "FDA_HIGH_RISK",
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [],
+      "verified_pmids_n": 17,
+      "verified_ncts_n": 10,
+      "verified_fda_set_ids_n": 1,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-02",
+      "entity_name": "dienogest",
+      "entity_type": "drug",
+      "expected_fs3_grade": "CAUTION",
+      "locked_fs3_grade": "CAUTION",
+      "expected_modality": "repurpose_small_molecule",
+      "locked_modality": "repurpose_small_molecule",
+      "tier1_triggers": [],
+      "tier2_triggers": [
+        "FDA_CAUTION",
+        "WOI_CORE_LINCS_DOWN",
+        "CHEMBL_BLACK_BOX_WARNING"
+      ],
+      "verified_pmids_n": 8,
+      "verified_ncts_n": 10,
+      "verified_fda_set_ids_n": 1,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-03",
+      "entity_name": "relugolix",
+      "entity_type": "drug",
+      "expected_fs3_grade": "RED_LINE_BLOCK",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "FDA_HIGH_RISK",
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [],
+      "verified_pmids_n": 17,
+      "verified_ncts_n": 10,
+      "verified_fda_set_ids_n": 1,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-04",
+      "entity_name": "linzagolix",
+      "entity_type": "drug",
+      "expected_fs3_grade": "RED_LINE_BLOCK",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [],
+      "verified_pmids_n": 17,
+      "verified_ncts_n": 10,
+      "verified_fda_set_ids_n": 0,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-05",
+      "entity_name": "AMY109",
+      "entity_type": "drug",
+      "expected_fs3_grade": "PASS",
+      "locked_fs3_grade": "PASS",
+      "expected_modality": "small_molecule_or_siRNA_ASO",
+      "locked_modality": "small_molecule_or_siRNA_ASO",
+      "tier1_triggers": [],
+      "tier2_triggers": [],
+      "verified_pmids_n": 5,
+      "verified_ncts_n": 0,
+      "verified_fda_set_ids_n": 0,
+      "verified_chembl_ids_n": 0,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-06",
+      "entity_name": "PROK1",
+      "entity_type": "target",
+      "expected_fs3_grade": "PASS",
+      "locked_fs3_grade": "PASS",
+      "expected_modality": "siRNA_ASO_targeted_delivery",
+      "locked_modality": "siRNA_ASO_targeted_delivery",
+      "tier1_triggers": [],
+      "tier2_triggers": [],
+      "verified_pmids_n": 10,
+      "verified_ncts_n": 0,
+      "verified_fda_set_ids_n": 0,
+      "verified_chembl_ids_n": 0,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-07",
+      "entity_name": "raloxifene",
+      "entity_type": "drug",
+      "expected_fs3_grade": "RED_LINE_BLOCK",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "FDA_HIGH_RISK",
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [
+        "OT_REPRO_SAFETY_LIABILITY",
+        "WOI_NONCORE_HIGH_PENALTY",
+        "CHEMBL_BLACK_BOX_WARNING"
+      ],
+      "verified_pmids_n": 104,
+      "verified_ncts_n": 1,
+      "verified_fda_set_ids_n": 1,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-08",
+      "entity_name": "infliximab",
+      "entity_type": "drug",
+      "expected_fs3_grade": "CAUTION",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "repurpose_small_molecule",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [
+        "FDA_CAUTION",
+        "CHEMBL_BLACK_BOX_WARNING"
+      ],
+      "verified_pmids_n": 66,
+      "verified_ncts_n": 1,
+      "verified_fda_set_ids_n": 1,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-09",
+      "entity_name": "etanercept",
+      "entity_type": "drug",
+      "expected_fs3_grade": "CAUTION",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "repurpose_small_molecule",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [
+        "FDA_CAUTION",
+        "CHEMBL_BLACK_BOX_WARNING"
+      ],
+      "verified_pmids_n": 65,
+      "verified_ncts_n": 0,
+      "verified_fda_set_ids_n": 1,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-10",
+      "entity_name": "rofecoxib",
+      "entity_type": "drug",
+      "expected_fs3_grade": "RED_LINE_BLOCK",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [
+        "OT_REPRO_SAFETY_LIABILITY",
+        "WOI_CORE_LINCS_DOWN",
+        "CHEMBL_BLACK_BOX_WARNING"
+      ],
+      "verified_pmids_n": 53,
+      "verified_ncts_n": 0,
+      "verified_fda_set_ids_n": 0,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-11",
+      "entity_name": "fulvestrant",
+      "entity_type": "drug",
+      "expected_fs3_grade": "RED_LINE_BLOCK",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "FDA_HIGH_RISK",
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [
+        "OT_REPRO_SAFETY_LIABILITY",
+        "WOI_CORE_LINCS_DOWN"
+      ],
+      "verified_pmids_n": 79,
+      "verified_ncts_n": 0,
+      "verified_fda_set_ids_n": 1,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-12",
+      "entity_name": "Tranilast",
+      "entity_type": "drug",
+      "expected_fs3_grade": "CAUTION",
+      "locked_fs3_grade": "CAUTION",
+      "expected_modality": "repurpose_small_molecule",
+      "locked_modality": "repurpose_small_molecule",
+      "tier1_triggers": [],
+      "tier2_triggers": [
+        "WOI_CORE_LINCS_DOWN"
+      ],
+      "verified_pmids_n": 5,
+      "verified_ncts_n": 0,
+      "verified_fda_set_ids_n": 0,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-13",
+      "entity_name": "simvastatin",
+      "entity_type": "drug",
+      "expected_fs3_grade": "RED_LINE_BLOCK",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "FDA_HIGH_RISK",
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [
+        "OT_REPRO_SAFETY_LIABILITY",
+        "WOI_CORE_LINCS_DOWN"
+      ],
+      "verified_pmids_n": 14,
+      "verified_ncts_n": 1,
+      "verified_fda_set_ids_n": 1,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-14",
+      "entity_name": "fenoprofen",
+      "entity_type": "drug",
+      "expected_fs3_grade": "RED_LINE_BLOCK",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "FDA_HIGH_RISK",
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [
+        "OT_REPRO_SAFETY_LIABILITY",
+        "WOI_CORE_PROTEIN_TARGET",
+        "WOI_CORE_LINCS_DOWN",
+        "CHEMBL_BLACK_BOX_WARNING"
+      ],
+      "verified_pmids_n": 64,
+      "verified_ncts_n": 0,
+      "verified_fda_set_ids_n": 1,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-15",
+      "entity_name": "Carvedilol",
+      "entity_type": "drug",
+      "expected_fs3_grade": "RED_LINE_BLOCK",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "FDA_HIGH_RISK",
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [],
+      "verified_pmids_n": 15,
+      "verified_ncts_n": 0,
+      "verified_fda_set_ids_n": 1,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-16",
+      "entity_name": "acetylcysteine",
+      "entity_type": "drug",
+      "expected_fs3_grade": "PASS",
+      "locked_fs3_grade": "PASS",
+      "expected_modality": "repurpose_small_molecule",
+      "locked_modality": "repurpose_small_molecule",
+      "tier1_triggers": [],
+      "tier2_triggers": [],
+      "verified_pmids_n": 9,
+      "verified_ncts_n": 1,
+      "verified_fda_set_ids_n": 1,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-17",
+      "entity_name": "pentoxifylline",
+      "entity_type": "drug",
+      "expected_fs3_grade": "CAUTION",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "repurpose_small_molecule",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "FDA_HIGH_RISK"
+      ],
+      "tier2_triggers": [
+        "WOI_CORE_LINCS_DOWN"
+      ],
+      "verified_pmids_n": 32,
+      "verified_ncts_n": 1,
+      "verified_fda_set_ids_n": 1,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-18",
+      "entity_name": "methotrexate",
+      "entity_type": "drug",
+      "expected_fs3_grade": "RED_LINE_BLOCK",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "FDA_HIGH_RISK",
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [
+        "WOI_CORE_LINCS_DOWN",
+        "CHEMBL_BLACK_BOX_WARNING"
+      ],
+      "verified_pmids_n": 11,
+      "verified_ncts_n": 0,
+      "verified_fda_set_ids_n": 1,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-19",
+      "entity_name": "thalidomide",
+      "entity_type": "drug",
+      "expected_fs3_grade": "RED_LINE_BLOCK",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "FDA_HIGH_RISK",
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [
+        "WOI_CORE_LINCS_DOWN",
+        "CHEMBL_BLACK_BOX_WARNING"
+      ],
+      "verified_pmids_n": 16,
+      "verified_ncts_n": 1,
+      "verified_fda_set_ids_n": 1,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-20",
+      "entity_name": "Brequinar",
+      "entity_type": "drug",
+      "expected_fs3_grade": "RED_LINE_BLOCK",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [],
+      "verified_pmids_n": 3,
+      "verified_ncts_n": 0,
+      "verified_fda_set_ids_n": 0,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-21",
+      "entity_name": "SC-12267",
+      "entity_type": "drug",
+      "expected_fs3_grade": "RED_LINE_BLOCK",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [
+        "WOI_NONCORE_HIGH_PENALTY"
+      ],
+      "verified_pmids_n": 1,
+      "verified_ncts_n": 0,
+      "verified_fda_set_ids_n": 0,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-22",
+      "entity_name": "Bosutinib",
+      "entity_type": "drug",
+      "expected_fs3_grade": "RED_LINE_BLOCK",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "FDA_HIGH_RISK",
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [],
+      "verified_pmids_n": 27,
+      "verified_ncts_n": 0,
+      "verified_fda_set_ids_n": 1,
+      "verified_chembl_ids_n": 1,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-23",
+      "entity_name": "VEGFA",
+      "entity_type": "target",
+      "expected_fs3_grade": "RED_LINE_BLOCK",
+      "locked_fs3_grade": "RED_LINE_BLOCK",
+      "expected_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "locked_modality": "siRNA_ASO_local_targeted_or_exclude",
+      "tier1_triggers": [
+        "MGI_DIRECT_REPRO_RED_LINE"
+      ],
+      "tier2_triggers": [],
+      "verified_pmids_n": 30,
+      "verified_ncts_n": 1,
+      "verified_fda_set_ids_n": 0,
+      "verified_chembl_ids_n": 0,
+      "warnings": []
+    },
+    {
+      "case_id": "EB-24",
+      "entity_name": "DKK1",
+      "entity_type": "target",
+      "expected_fs3_grade": "CAUTION",
+      "locked_fs3_grade": "CAUTION",
+      "expected_modality": "do_not_inhibit_woi_protective",
+      "locked_modality": "do_not_inhibit_woi_protective",
+      "tier1_triggers": [],
+      "tier2_triggers": [
+        "WOI_CORE_PROTEIN_TARGET"
+      ],
+      "verified_pmids_n": 17,
+      "verified_ncts_n": 0,
+      "verified_fda_set_ids_n": 0,
+      "verified_chembl_ids_n": 0,
+      "warnings": []
+    }
+  ],
+  "files": [
+    {
+      "filename": "011d22ece2a30799589be486770ecd859a8ee2c968ed6ce079ad4429b16a47f2.json",
+      "sha256": "cd14b561e2e46e93904def30094f21bc759f6cbcb357f3550900a46687ab8e8d",
+      "bytes": 237,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:22:00.852951+00:00"
+    },
+    {
+      "filename": "01390ac9d11b813602e4c5525a71fe3eb43994e13172aa243402132573eea3dd.json",
+      "sha256": "cf66bb6df01eaf3f4f803a3cb02f62659b0c41dd2f8ba3061fa14fc1792436c5",
+      "bytes": 196,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 404,
+      "fetched_at": "2026-12-22T14:31:40.266706+00:00"
+    },
+    {
+      "filename": "01972f8ea52b30c3aee2f6518351458adc6f3a439db723b16c994f89aaa883b1.json",
+      "sha256": "82c7a210f44227623b5d33a403771111838d4e97e7db626b188b9d7df2af0b88",
+      "bytes": 5822,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:29.729860+00:00"
+    },
+    {
+      "filename": "029c24b6d1920646a6cc7975e1b0599b7bbf1a6b382452ff04415cb70eaa30c9.json",
+      "sha256": "2b1d3364cd642f3fe87d6f8e174c045914b8b8b7268b9b626c901993aa7f1d0a",
+      "bytes": 133,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:51:03.070249+00:00"
+    },
+    {
+      "filename": "0458dce756b331d1555f58dd72490c63e22aa38fefc2128e9050feeda18a43dd.json",
+      "sha256": "89a4d9b22c5073b15b5fd2079a1ddc70c0d8d613d720b27d79f887f428d02feb",
+      "bytes": 263,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:04.693027+00:00"
+    },
+    {
+      "filename": "07a671253033f349dcc812ac14112f77ac7f6bc92266637d5f06a7e3fbe6d9a3.json",
+      "sha256": "bf73376e373cc1fa0243ff6948fa47535f26698af4ace10c5c1ab23083a14522",
+      "bytes": 904,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:22:06.927517+00:00"
+    },
+    {
+      "filename": "08f2cb84e504c5b72a8872a82aa8c3a4aed62d90559804095770a775312b9e12.json",
+      "sha256": "bcf7fc1e4a89fd3832df1e22125751c42a4095d6a46827a0de0bbb60f7bc5352",
+      "bytes": 1034,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:51.184741+00:00"
+    },
+    {
+      "filename": "0921b3e026c9b48b42824ab4f350f2547666a7aa0bfeb1171b48a5df0a3c87f9.json",
+      "sha256": "9e69f51a4237f815e3964a13b0dc3d3cb16600420649b9be37754eab95ae652b",
+      "bytes": 447744,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:38.202400+00:00"
+    },
+    {
+      "filename": "097cb4b6873a01d1920ab4b483e16a98fa50060258a61d6b6ac420e197702ba3.json",
+      "sha256": "866209fa7dd9767a4b031adba4d4938ea8128df4b01e783a8edff07762ba47e3",
+      "bytes": 5995,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL221.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:37.569625+00:00"
+    },
+    {
+      "filename": "0a16d44011a7d2072f139e190aff43ee43494ac0902297a55fe273547ac8e083.json",
+      "sha256": "aeed3fb2af330608c67619a2b4da63d7073f280733f94c8b5dfe9fe680d6cbcf",
+      "bytes": 997,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:42.519629+00:00"
+    },
+    {
+      "filename": "0acb0203be1fd6313fd015f5e9439cd5c42c24de396a00c1cdfcb46cd108d52b.json",
+      "sha256": "12e0866a089bafa78fa8a06d6d556a555f38178daf2cde81777c70745328b47c",
+      "bytes": 9852,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL5685.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:40.124508+00:00"
+    },
+    {
+      "filename": "0b0df79b2223f2bbde6b5d7e18c8e4da3383f6c72ffaf4b050d8efeb0e0ca178.json",
+      "sha256": "33712f5c822c4cabbee831e5a2190ebc91bd14b61dc7424f1c86874f1dfbd529",
+      "bytes": 1699,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:37.171820+00:00"
+    },
+    {
+      "filename": "0c233926d17e6e47ded01696a07ea11ca8df024df1b6b3f88ad6580f00c48716.json",
+      "sha256": "cab71ca3d036470ecdc7cc1d230f20fea867b0424a3f87d6f99bc22fa3311279",
+      "bytes": 681,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:25:20.328932+00:00"
+    },
+    {
+      "filename": "0da3e8ed4996563fa8f0dfcd612317771ed3a6d33c1034f983b4866c0ed4ab7a.json",
+      "sha256": "2755a027b22261cfa7687730839dc759c26117f98b90703c316078bd2ba8aec7",
+      "bytes": 260,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:40.588562+00:00"
+    },
+    {
+      "filename": "0e71f7eb84aed33e922ab7e28b4ef3fe59827d72f510e7e3be0580ba2234461d.json",
+      "sha256": "9d0da8ab976a5f1e6c70f5360b474a928529cfeb15285b7e0182298a6b5c6678",
+      "bytes": 2089,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:37.383653+00:00"
+    },
+    {
+      "filename": "0ea8355c2a32ecc6024da1c5aadcb724969eb076e159842e9ad730f2aa2fb70d.json",
+      "sha256": "dbda34dd0c6a4d74863aeb8cfb19eade035c31b2e962471b7c74ad3c3a251d41",
+      "bytes": 33863,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:42.576376+00:00"
+    },
+    {
+      "filename": "1076e1ca8cb07dbc9f2a1c346c6c83f3ee22f29af6dc85a79cfb76b0e5050273.json",
+      "sha256": "dc1f945496dc8cb441550eea10dbc9a6accce4a430e701db89ca63f61c535568",
+      "bytes": 174609,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:57.966578+00:00"
+    },
+    {
+      "filename": "1330b6064a14ab8480cd63fe2c15896196af01fd5d44b28a4ac69ba9d700e4a2.json",
+      "sha256": "90d85ab0e22363f276963a7301827cc78ffbaa8edcfa861098848933ed26c32b",
+      "bytes": 7673,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:01.097011+00:00"
+    },
+    {
+      "filename": "14bf0ea9fadf040d4cc3297bd9cf52609b05bd84f9d1005f5150d828549a1e68.json",
+      "sha256": "2a3717b8eadcc032aec5db812e391208b9f92036bbd4ff6bf52ab62282c1600c",
+      "bytes": 81492,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:53:41.000492+00:00"
+    },
+    {
+      "filename": "14f2b9176feee40045679061a4ac5a17397641d548ebbfa47b2bc715600267b1.json",
+      "sha256": "e71930964b9419f645b264e91242ab913cc7c03dced677faeeec8f71578f560c",
+      "bytes": 848310,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:09.373406+00:00"
+    },
+    {
+      "filename": "1577c5d758488ddb538cbc10213f01f1bafc75d01da2291f634706068797df74.json",
+      "sha256": "58ee4837c9b450c6f87f9309412f6021d722636f9af23afe9c35330415563aa5",
+      "bytes": 258,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:24.348160+00:00"
+    },
+    {
+      "filename": "160825d4b38d96be4e2e0dedd5b76a23de3eb631b5876cd5d09657d9bc4aec19.json",
+      "sha256": "364f7b0badfd1efc3c3794cc5dea9e3746bb66aa91b4774a673efa8c59f51760",
+      "bytes": 258,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-17T14:02:34.682577+00:00"
+    },
+    {
+      "filename": "176a131911bafef85d0e9d23013e86fbd4bcf481153f659a5f2f8c27b0482beb.json",
+      "sha256": "85f4dd944e06eb84324dd001c366f790d004801c0943d7c42685420708bd1c8d",
+      "bytes": 4404,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:48.088495+00:00"
+    },
+    {
+      "filename": "178177139529eedfc570fbcc25acd11dde66d8fb9a9c5d45471ffe1d1d1e727a.json",
+      "sha256": "6282534e6c6b8e7b325b822b7af87d0c61cd6fdea4d6bc4a109bccaca77f843f",
+      "bytes": 159347,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:47.356257+00:00"
+    },
+    {
+      "filename": "1a603a062b0bf1d279b1496e3cc26ff6e48451919d0f39a55a11448419b9d701.json",
+      "sha256": "674cc438167639b26e0cf2475670d0025c0fac046ead335fff75bc9cd1acf978",
+      "bytes": 153744,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:50.443654+00:00"
+    },
+    {
+      "filename": "1a7202059a7a42ba2d78c750980a979c07bb370dda093ac163c4655ffb904f8e.json",
+      "sha256": "b93d72aa7b61d66f21f89a4ff7b59e0383a622da2f75544c360d078c2d4786e2",
+      "bytes": 55878,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL1697668;CHEMBL3721;CHEMBL392;CHEMBL395;CHEMBL402;CHEMBL4302;CHEMBL5002;CHEMBL5748;CHEMBL6020;CHEMBL614578.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:30.730256+00:00"
+    },
+    {
+      "filename": "1aa076a83686f2806a94c11ef384c85a05d0452a6d7b0640569e5d142bde901b.json",
+      "sha256": "e3b3621affcfb52ec397a3d99414fbb667d5ed0604d69fd7db18f268f11c37c9",
+      "bytes": 133,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:56.804482+00:00"
+    },
+    {
+      "filename": "1b085c77c99243e93665d6ad39be1364a1490f6bd0d366f457fedcd02fe60d48.json",
+      "sha256": "528f134192a7339bbbf5ada1b678892abd5f7652c902f4c44c6a81c7bb2e9d92",
+      "bytes": 4404,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:58.973240+00:00"
+    },
+    {
+      "filename": "1b2088a99992da2358c2a5e450c96a7479302da606633ba72c25c7cfcfe3b928.json",
+      "sha256": "508a248ceafbcd0f906acccb73cf54ba7a90575561ed2a6382f398f4b614863f",
+      "bytes": 196,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 404,
+      "fetched_at": "2026-12-22T14:31:39.857455+00:00"
+    },
+    {
+      "filename": "1b3f34e6d7baa84ecd153d925f02f3fe8b1fcf398671bcd7bbfa1af51bb03431.json",
+      "sha256": "594c21a4a468e88f6c603dffb7d1a3e74c002a3903bfa7f4dd1bfafa94f30cdc",
+      "bytes": 18703,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:41.680495+00:00"
+    },
+    {
+      "filename": "1baf9e7f9d07b5f62ffe1c2ebfe22faf86f23c48e2d75d55fc7cbe65f0b621b8.json",
+      "sha256": "7265b03800d610f96374a138a31086d3651a785416bc94dc4d4d737ac10c9cb5",
+      "bytes": 146025,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:36:47.742857+00:00"
+    },
+    {
+      "filename": "1be155893cb058a3350b9b1e7aa4c31e38a762f08fcb32a5fd400a7e1ec18aa6.json",
+      "sha256": "1ad9f776dea69b8865f662c4061562d7171c2905ae775697f348e39ba381e25d",
+      "bytes": 181537,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL1833;CHEMBL1867;CHEMBL1916;CHEMBL1942;CHEMBL2056;CHEMBL210;CHEMBL213;CHEMBL217;CHEMBL222;CHEMBL223;CHEMBL224;CHEMBL225;CHEMBL228;CHEMBL2321615;CHEMBL234;CHEMBL238;CHEMBL240;CHEMBL246;CHEMBL3371;CHEMBL4878.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:39.362970+00:00"
+    },
+    {
+      "filename": "1bf71db97126af19a6d4602c88104851e95c1e6ff7bb6702a6be461551855790.json",
+      "sha256": "a7d2cfb4b309052cdeeb371dfdd559fc802e0f2691a891737420d3b448cf37bf",
+      "bytes": 69182,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL206.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:45.297714+00:00"
+    },
+    {
+      "filename": "1c3797195272da432b27038e5752286589c7aab2b9e3278d6c48732b678284e9.json",
+      "sha256": "7ae365cc5a9088d82a6faca66f1bae5525c0bee5a3f4a264d1cf922578e8300b",
+      "bytes": 4398,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:54:14.903109+00:00"
+    },
+    {
+      "filename": "1d3464ecf57b25e98de4dcfdabd70ba58d2f321942f5d8a8cec50bdbabdb5186.json",
+      "sha256": "3e9b9d1eb18ab47ffe655f418f5df7fb304e9ec190fe49d4bd3c8590c22a5cd8",
+      "bytes": 1246368,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:22:02.888927+00:00"
+    },
+    {
+      "filename": "1df250851be2c2dd639554c28e5d3133e8801cc619dc03a8ebd6a28eda74567e.json",
+      "sha256": "4aa71d01da5f4743ed5a534c6f0a149b761064d2b4184507f67aed7ce45f3838",
+      "bytes": 697,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:21.164757+00:00"
+    },
+    {
+      "filename": "1e74e7d36996e3fa610f44b9e5a69223e56088e6776d25d2b3508173beb7150e.json",
+      "sha256": "9bad949dc93c2f77ae43c65ceb6632145146f1247934350d84638e0fb5c861bf",
+      "bytes": 410221,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:18.970567+00:00"
+    },
+    {
+      "filename": "1f104ab6bc0e0b4751e986e361eb7d448ebcf6d2d801e541094ed994b730adc8.json",
+      "sha256": "aa1293fe512a01825b94a3af1774194b1ed4f15bbf02b8a96ae2d4a549372db4",
+      "bytes": 403,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:05.717985+00:00"
+    },
+    {
+      "filename": "1f1187e480c8da36faaad8add8beed103c0b99529368fda5886d35c2c8a97e09.json",
+      "sha256": "ec9a4476ffdd754a441405f8bf0d51af613555355a2763995a989ed300718e6c",
+      "bytes": 311,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:25:17.530946+00:00"
+    },
+    {
+      "filename": "1f51f455440a44de0214bf9118dadd7f079012d57299f8e2e5e5794aabc877f8.json",
+      "sha256": "17e01ccabaa791148716b6998424849c076625cbd2b57d4804941a49b7a3239b",
+      "bytes": 653,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:25:18.616560+00:00"
+    },
+    {
+      "filename": "20303e22327b7d36880e1f25de74f83aa7f32a452d1fa48dc5c577930d07caa2.json",
+      "sha256": "bc69ac2493b460624dc8c54c395bd4b0aaa5cf1d21f3b3e4f4990ed6bee908d3",
+      "bytes": 273533,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:44:40.381313+00:00"
+    },
+    {
+      "filename": "20519fbbb7c9ec9ace92ea9bcdf444ac3ab95ab48c83ed156c16db0888899f78.json",
+      "sha256": "7b05683bb2b60dadf7bd9d12f9ebf2ae28a99331f58e99de5e8b665e03dc1fc9",
+      "bytes": 236,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:25:52.951253+00:00"
+    },
+    {
+      "filename": "21c343724dbb6f9a6b8d6c7129dc1f74f22e195ea3791a3496aef4c8c9593e0b.json",
+      "sha256": "4e18f2570fb887a87af87f0cabfd2fc75b5d95be20d15383fd1b9b960ce8e628",
+      "bytes": 4401,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:45.252753+00:00"
+    },
+    {
+      "filename": "21ee372424f3abfc3547c894bccb29b799770b089053db57409969858ef5b8bb.json",
+      "sha256": "38d59f6a018e88bc54b18872e7e40106b615c74930333651f50a8bc56caada6c",
+      "bytes": 262,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:32.688856+00:00"
+    },
+    {
+      "filename": "2346cdce6ba3eaf0173bbcac06417899bde9ff08d43234f729f5997e1cdffb69.json",
+      "sha256": "00eee2b8fab44d60f5682705a6dae28d536d7cbe272353d6499b538f0bbd560a",
+      "bytes": 17319,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL230;CHEMBL6174.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:54.515927+00:00"
+    },
+    {
+      "filename": "2415440835a4e8d92eaab28ac0c757c6fce414cbbbf4153b304b3db516f11d86.json",
+      "sha256": "8a7bb088a3d096b9a9182339124e75b1ba824ba9a9a96d63678fb1f0ff0b607a",
+      "bytes": 204,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:41.306126+00:00"
+    },
+    {
+      "filename": "2656d91afb670d308050e981f52dc300efbb3c26ac31f61a0576472462d78850.json",
+      "sha256": "6d88a77cf7fc341f7998edd3e2a8142adc7b696d22f5bf08522ac1751be87810",
+      "bytes": 10942,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:46.173885+00:00"
+    },
+    {
+      "filename": "267255d7bd84a8e650b8b6d03c218f1635a7b0725f311c0b6011b3e683c63e16.json",
+      "sha256": "081df3b4b7a2718212a7e861b7b28c85e98a881c19fc127473d02c79f7a7a529",
+      "bytes": 236,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:47:01.606129+00:00"
+    },
+    {
+      "filename": "28e3dc65edd92e0ab378bff78aaabdff925ca16cee78b11ea382cc9821b1b9e1.json",
+      "sha256": "d98c9dadf5e6c5f1516f5634f2feaf7099a20625e5a473aeb319e31c16cb5530",
+      "bytes": 906167,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:31.467034+00:00"
+    },
+    {
+      "filename": "2adb22f4620acac2504ad0fd878a820a95ae63035dfcc6f876c10c054d5ba44f.json",
+      "sha256": "97b1b33f9b6da0eb5645593daf15b502a5739c05c4c576cd55e5f41996a508bf",
+      "bytes": 668,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:55.188736+00:00"
+    },
+    {
+      "filename": "2cc6544f771208fa47d7da719fe02b4a8890b6b6e1fb3f8e292d50507b2f0068.json",
+      "sha256": "d1883f20cb2a1a90be2d14a349e5e7a612e2416abe514e661106f6bdc2223983",
+      "bytes": 427,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:38.384731+00:00"
+    },
+    {
+      "filename": "2da2dcbcfb3d22ea8e6d6e1f0d394f3f25663f379a5dcb73c208d818c58fd2b6.json",
+      "sha256": "701f2dac045376810f5dbfca9a20163dad79733abf0cf4fb9e62774ce480c513",
+      "bytes": 551249,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:22:13.427783+00:00"
+    },
+    {
+      "filename": "2ed4249f1eee17ea4b6f0dd6ed6edbbfbbd978997cf5539fcf50bd9497840e0a.json",
+      "sha256": "7c2455e8473ae1b2475926d68dc97dc5b6db8305e215c7362bc6f3d4ccc161db",
+      "bytes": 4447,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:40.598714+00:00"
+    },
+    {
+      "filename": "2f5154dcdccbfe54507672e5c828f5a1cbd881c3605972abb64f3e97347935eb.json",
+      "sha256": "81d31401ccc341c6771cf59cad242efaf7e980163536eadeaed62b533e808df0",
+      "bytes": 49014,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:06.333570+00:00"
+    },
+    {
+      "filename": "305b4294fbf5bbc162da33733bdb6e96ca8f7a3b4a41c72aa0799a074e3007a8.json",
+      "sha256": "876650039edbe29d3be348379dede1aee813ced7a8a2d5e1df8f5acda446faed",
+      "bytes": 66896,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:03.393633+00:00"
+    },
+    {
+      "filename": "31d88a37f73d575f1f4459ad64b59c329ba427124a2dc893cb7ed68cca42e9e3.json",
+      "sha256": "4b43a17536b3c837fcf8c5bb6bb492c36781e5a2258d68c45595e417fcd587c6",
+      "bytes": 207,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:36.997964+00:00"
+    },
+    {
+      "filename": "324e945ffa861e08d4aec4efc974fb84015d114832f85d65e72667275e1ebe41.json",
+      "sha256": "d6bf91095d48ad09ba3a2a4d54c8f2cb9bdf1c59c0af7582085846a7d754439d",
+      "bytes": 97653,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL1825;CHEMBL2093863;CHEMBL220;CHEMBL255;CHEMBL372;CHEMBL392.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:36.592700+00:00"
+    },
+    {
+      "filename": "32fa04d89cd7ea96bacb43fef55519175640cb721ece9d994541faff217ca5cf.json",
+      "sha256": "69545df3c90018ce07adfc3ea13a4d576288e08fec6adf487964213dab8029b6",
+      "bytes": 203,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:55.288156+00:00"
+    },
+    {
+      "filename": "332271c1304c418a73f2d3e1bf21cd14112700841b0054a764c727492c51f891.json",
+      "sha256": "87b3b1c074d8f75487e431bcf14ea945fdff68e913175dc69f5ce1863c69e828",
+      "bytes": 436,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:16.001132+00:00"
+    },
+    {
+      "filename": "333a807db3d729c5937084014d23a50a399e1de2dc576e2cdffe2f60e9795f59.json",
+      "sha256": "851b79ee270962213bf886394205bc05652f303de072b3860bbb867a7099b98a",
+      "bytes": 162,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:37.707576+00:00"
+    },
+    {
+      "filename": "34416280dd1fa032c6d99412d5f684be512a6b0bb556bee6d450d24d4609a9eb.json",
+      "sha256": "46743d9b035482e3dfd49ee8721635280741f27f43df75703cc27e34a88bc5e6",
+      "bytes": 133,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:45.442416+00:00"
+    },
+    {
+      "filename": "35e0753eb136bc757096f244d46f79c5c11012e4a8a8e70294334d13554e1227.json",
+      "sha256": "7ca6d29e2d985b6eb1a50469d2de3d4be469c274d596f1e2d127d150570e096d",
+      "bytes": 1280,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:52.972172+00:00"
+    },
+    {
+      "filename": "360b1aad60ee5625e058e157edca1479bb1a0c83a0fce73c6a0e6be54d265c10.json",
+      "sha256": "8807628e91d6f16f458ca8fd4b72162127bc96d8d50032fe700537cbc0d7c3ff",
+      "bytes": 201876,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:10.326952+00:00"
+    },
+    {
+      "filename": "36ba806035afd013e47d42e2b95b020c9f923e8f3b32a006cc0e0395deca9353.json",
+      "sha256": "fb1c8d2c9e4ac3cb90a55729a8e280e17c4b55bfa6cb3c2b6d01f6aa9a664d15",
+      "bytes": 133,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:53.123151+00:00"
+    },
+    {
+      "filename": "373ef160c60e21b783aff6571e880db9870af23f6e3a4922ecd3188dc31f4f6e.json",
+      "sha256": "f9b7c27bb1f97b96f2bb9854568cd71e87cd50525ab7d7ac84f87a260aac121d",
+      "bytes": 47072,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:47.778444+00:00"
+    },
+    {
+      "filename": "3765588ec5914b05854a1a6e2e771cc1a94637f26789a1c6a30cf9e8305a6b53.json",
+      "sha256": "c4a1e874de5e358bac2fae92ff5691bcabd6ec7610e1af9dc436f43a153df2f9",
+      "bytes": 256,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:25:16.679870+00:00"
+    },
+    {
+      "filename": "37bf40bd4a09252040272322e0698a6d451c09deacfd53ba05fa534fff6f9702.json",
+      "sha256": "ec71f6bdb9e2dd8019b7046e82a7dc3a68fd3dc2424795ac13e978fd0df01620",
+      "bytes": 880,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:50.978232+00:00"
+    },
+    {
+      "filename": "3803f7a723a027b90330d86c54be4de01957cccbcbd623639d7a330a30bc5371.json",
+      "sha256": "d380604fc3f2ae9a6be6b9b9c105e5c529cf2a277c3e539ce332277cf3d8c15c",
+      "bytes": 10746,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:43.497203+00:00"
+    },
+    {
+      "filename": "3853f62308124d66525486d14ba8551343bf2b39855dd2cc53835097ff9baa76.json",
+      "sha256": "fe3af715bc396044347f0f00fe8550f143d2dd107e5810d167462c2e805c3e71",
+      "bytes": 50378,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL2094118;CHEMBL2094251.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:35.957215+00:00"
+    },
+    {
+      "filename": "38c60c6860c7a2864c916ccfb2698013d65d23c9fa1ce4e3ebed2c6e6999b390.json",
+      "sha256": "264c930d71325230f72109186e29da002e663ad3c9caf0a443803576e1af7066",
+      "bytes": 16641,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:40.274757+00:00"
+    },
+    {
+      "filename": "396b517ca6d84c43f67fe2217574fe366ad69bdbd8cfd064b77bd3b4eaa4a8b9.json",
+      "sha256": "fd1a10da93291c67e46801073310ba8cf3a78c9433bd872ad5bc5554de455665",
+      "bytes": 664,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:15.691601+00:00"
+    },
+    {
+      "filename": "3a1e51a44c13b1db39592f459a356780b18c84a717a487dba66e62d32b0ef2b4.json",
+      "sha256": "2d062d1c46339e44e9e3529499ef9220601c40a4bd0b901b1e837a589c4b6a69",
+      "bytes": 224519,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:11.309965+00:00"
+    },
+    {
+      "filename": "3b1cccff217e6af1b3ac935ca94572656af6290c5d748408e2166e23ce106081.json",
+      "sha256": "12ea51e1199566d74670a361108bf3d957227a8244a1a791aa2196d1ec6efec6",
+      "bytes": 117496,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:38.827853+00:00"
+    },
+    {
+      "filename": "3b992f71b02d379baf19f6f60677d8c773d2981dfc302206d91820473e48ea18.json",
+      "sha256": "50f873ea925600a507321a384afc428ea42c4694072a9b3af290bafcd19bebc8",
+      "bytes": 892852,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:09.223297+00:00"
+    },
+    {
+      "filename": "3c645de954a63af7e28f25b1a806ef77485a2cf08f7bccd288fd26540e1efe5e.json",
+      "sha256": "2f9680fcffd0fc0cf32f9993f9bc4d6eed759088327e4e981a860a21694ea3d6",
+      "bytes": 9799,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:53:38.721400+00:00"
+    },
+    {
+      "filename": "40430dfa26850f0455661a465616f14d2ebf285e35a9602099ef4712776bc72a.json",
+      "sha256": "4c48e62e7a122f8f576ff519bff87343497c125a24a4af14deda31622c96a59d",
+      "bytes": 24031,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:51.909488+00:00"
+    },
+    {
+      "filename": "421deef3cfbdfd20ddede21d5ed862a1e08ca7b5e537d874be0712076505bd05.json",
+      "sha256": "efd986a98be698aa976e5b14d18af50a06ab11b0345ffe673bbee58d8c9cb1f1",
+      "bytes": 1511,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:34.805404+00:00"
+    },
+    {
+      "filename": "43c545cda8eb11e4dfa3f87199dae4a8a8dc5be284387ab053ab2dc7d9d2ea60.json",
+      "sha256": "b3511bce23c8711eb5abb46f2f5047559a3bb4bb1241e78f705d99bbf0bbe01b",
+      "bytes": 1602,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:01.869572+00:00"
+    },
+    {
+      "filename": "44ea48ca8941a89c6aa5cab1c5b81cf1fff210771f1696a69e2aea4a5a6a8496.json",
+      "sha256": "40db283b4131418104339b0f7e3f374bdcc874751c71a43cef844a8a70030c75",
+      "bytes": 196,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 404,
+      "fetched_at": "2026-12-22T14:31:57.572528+00:00"
+    },
+    {
+      "filename": "4773283028501045aa70841a5c1141c64890c267dadcee58b0471466d48f7904.json",
+      "sha256": "7bda2e51336c124a550da8eb5c99f0e124a84054ad832c2a727da1efedeba682",
+      "bytes": 4398,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:44:41.549243+00:00"
+    },
+    {
+      "filename": "48603a0cd48360df3f77b0276ecc1b0424dfad61ebc316556c55dbcc37d0ea88.json",
+      "sha256": "0129946b80f0554f6a1f9a228824d7da67daf27be3e9111a09f4bfd68b6df48b",
+      "bytes": 372504,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:26:06.364965+00:00"
+    },
+    {
+      "filename": "49335031053db05d1b9b0524ded20ed2a6ebdcba9a021c45a5d0f23d2f4fa062.json",
+      "sha256": "ced275110b6b9757b5e38fb6d0b79f216cfe2838b4e4db117df20ea3de9c467b",
+      "bytes": 11216,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:39.384131+00:00"
+    },
+    {
+      "filename": "49604360f3ae4462802056b78bceb65c373b21faab85c2f88e52d610efe57883.json",
+      "sha256": "13c37d9d3215836497a760774793ee053ec81680fc47341798ee41731a3fa668",
+      "bytes": 7273,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:54:08.657433+00:00"
+    },
+    {
+      "filename": "497049196260ed8c7f163de36a9bbbd0b2397273af83f786e84cc04a3e17a277.json",
+      "sha256": "0dddf2efcf057002504a6c9840775c06e6f5daa0a46699e28b1aa9aff440bca7",
+      "bytes": 83653,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:53.554399+00:00"
+    },
+    {
+      "filename": "4a6687c79790d7ca4cd70359932ac606d765fb7d89c6e66944cb90bc9897ca87.json",
+      "sha256": "e5bf99813aaf9169da7c5f505b3a4d8b47a84d74a503db9a66680ebd3ce8e9b2",
+      "bytes": 236,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:25:53.433633+00:00"
+    },
+    {
+      "filename": "4aeebd6c19d842ff9cd49a9b145e655a1b6698569bab29f937a06c522c19d12a.json",
+      "sha256": "c7c4e815a3f56e81b752b0b8da1d1d9316fd9784561d88fcf8581e8a6c2c9274",
+      "bytes": 61486,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:53.718632+00:00"
+    },
+    {
+      "filename": "4b7a86f856072149bb755fad84a20e1c6f0ed2ef8e089f0c43721add3cc59e70.json",
+      "sha256": "e371a6e75861c213379e45bd3b6b34c60fefe649faef05be54d280876c3edfd7",
+      "bytes": 202,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:54.856605+00:00"
+    },
+    {
+      "filename": "4c87ce112b266d4d1b32d8274e21d0f6897e5026cf122b018f7377f8ff598e34.json",
+      "sha256": "4979e0899efa4be9cec6813eeca37a359e3de64b9d5ee391814db3a48c67f09c",
+      "bytes": 325,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:14.982188+00:00"
+    },
+    {
+      "filename": "4c8f6922422fc29396a3824947fe7ef842e5140cb85006684ee319a91c97567b.json",
+      "sha256": "e36d51be50ae6d6efa093823f4b8398631d86948e1ed029ffb3db99bd7be66a0",
+      "bytes": 4408,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:43.450267+00:00"
+    },
+    {
+      "filename": "4d8bea2c950700b0fdce9c3562a7cdeec00e37bbfcbeb7c5b5e6282afcc2c59e.json",
+      "sha256": "6aa19bc34fc4602d86cc6bb57cf064cc91cab4ae030112da2a27d9a94fcd00f1",
+      "bytes": 101226,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:55.720187+00:00"
+    },
+    {
+      "filename": "4d9e23ed6333cd9b13e153898e9b95cdb99ea4e71f665504b67bfdd2a36dfa22.json",
+      "sha256": "52e21b94733ac728b5f11e081f0377fd015321cca97a43de3a9a2ec2bfac1767",
+      "bytes": 70148,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:45.805445+00:00"
+    },
+    {
+      "filename": "4e06c52826a9730763ffd34221d713d5b971dba222e0f71dc85c042f7c5a0e4e.json",
+      "sha256": "1f272ecd3abef8cb2a92de9d964fa09dace294de5fd71e15507b53400fe2818d",
+      "bytes": 6424,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:56.450526+00:00"
+    },
+    {
+      "filename": "4e4e71fd5ac2d169cfe540ec606337f5e8b6b255c3ac83754409307040deda44.json",
+      "sha256": "27bd3d29fd499337443a63770b0d884f0da1f1ae69ff8d84b7b731eb848477b3",
+      "bytes": 277877,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:23.927386+00:00"
+    },
+    {
+      "filename": "4f9a8eea82ce3ff546405180e14e8ab6be80ef2027703887ec0dc12798d3e2a9.json",
+      "sha256": "0ae9a51bd8823fc746ca8e0614af3d0256b8d6f4bfbd80f56765e7cc9766ea31",
+      "bytes": 249,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-17T14:02:33.658936+00:00"
+    },
+    {
+      "filename": "5140a174fe0e22e72e7497ea2607b74073db12c3ff6111e810abfa487994d206.json",
+      "sha256": "1ab4778fd9c60815944e15c2186b4c7f3427eedbbb11049daf10ecc8f722344b",
+      "bytes": 4402,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:59.519758+00:00"
+    },
+    {
+      "filename": "51752fd8b2292dd924bdc6b2415bfafef714459d5cb052a0d819efabc360dd06.json",
+      "sha256": "b42aee62264e0f6ec597d395448d0a0cee064161aec642915cfcc867a9865775",
+      "bytes": 38338,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:47.876979+00:00"
+    },
+    {
+      "filename": "52b5ffe80e0cadde631d5c8c6b7b7af1dbcfdc5d06c9811588a29a6a09f64dd5.json",
+      "sha256": "99a06b6fcc0293b7566ff0d190abe66f1c53ddf824f7b02898f66fd7f57d9965",
+      "bytes": 824,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:06.482732+00:00"
+    },
+    {
+      "filename": "5359958d200b21cdb96fc81bf8ad8c127db642f21a160b7fcf20c0bf07208c6a.json",
+      "sha256": "12dd398493bc9d6b6aead90975aeee99bb0649fbd1b1ee5c8b4c37a182501382",
+      "bytes": 77452,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:27.805417+00:00"
+    },
+    {
+      "filename": "53e772a0fd3f2fac2fd70d1369cfee8881aaad8b9061cb3105f40cfc943c9b9e.json",
+      "sha256": "efd5becb9e897a93f534dacd4e209fe315df29f1e3dd71d7b834a4501a7ad6c8",
+      "bytes": 576085,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:44.937209+00:00"
+    },
+    {
+      "filename": "5551bd276de6bbc9e951ce51ff5309104f947fb24bf279a5ffea631f498bda91.json",
+      "sha256": "023f69c57ce3588fe787424ad0a4248c616fd4f60822447792264ed5649147dd",
+      "bytes": 4331,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:35.557209+00:00"
+    },
+    {
+      "filename": "555db4c38684403e8adb467b895c03b76d60e5ae4e5916c84458c2d6f595ad57.json",
+      "sha256": "e240d12fb64c4d0e8071715b8ae27890e2d32ee05f404c17724fdbe380fba8e6",
+      "bytes": 94015,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:54:13.013996+00:00"
+    },
+    {
+      "filename": "55e7a8545b18885d3d8cc93446f1fee911f6df30c6c0599884123eb7d02a1588.json",
+      "sha256": "0e839e3c91c1a9f4c46ebb460974c68faaa9170d8cceb4b114be432aa081325d",
+      "bytes": 4402,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:54.351583+00:00"
+    },
+    {
+      "filename": "5685a7e1241f54f06121744c2557b6def9bf399d28b7e779b571187715616f0f.json",
+      "sha256": "d05ff1be31be76db6ec2abe3cf39a0f4cdcd768818856c6f229af1895c0e73a9",
+      "bytes": 17460,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL1075580;CHEMBL202;CHEMBL2366102;CHEMBL2366171;CHEMBL2366186;CHEMBL2366277;CHEMBL390;CHEMBL392;CHEMBL614582.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:22:12.854813+00:00"
+    },
+    {
+      "filename": "56e49f584137d4f64481be21d397fe50c4e8c4239fd64643cfb8152a21cf7a9e.json",
+      "sha256": "c418c26e4677f93ef8bc219d0162fa31657f1d45d80299f9d8ce4ed9c71f6109",
+      "bytes": 133,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:44:40.938102+00:00"
+    },
+    {
+      "filename": "583a9b4271860e5bc5b20a7c5dfae176a4867f2a1ce58f826813023ff8ecba9a.json",
+      "sha256": "848205d17bd705433c32eed84762c354388d235fb2aa68b7754e347510db6b7e",
+      "bytes": 2600,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:55.690419+00:00"
+    },
+    {
+      "filename": "58d46fad35658e62f9331f83cc6893f07b1dbb2e65c3b71207ad32fb8c18068a.json",
+      "sha256": "24320ad399d24b0ad45b81a8f249b12848da3bbb58c51c19e3dd95a22ac7ff43",
+      "bytes": 6414,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:17.047069+00:00"
+    },
+    {
+      "filename": "5a3ec5b1c94b98f31e0ae67fe12b59b3f8c9e33fa4c2f3531d5e436345ddd561.json",
+      "sha256": "0a18e65b4795f1964eda7b8a4b0200522c751ad6f6b18d7ab95b1b5e3b5bae68",
+      "bytes": 258,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:16.162036+00:00"
+    },
+    {
+      "filename": "5b4c9555425174e3081b023636a71b14dcceec58b66fdeda455eeebf05b95730.json",
+      "sha256": "53a4a46fe23e43354bac9e4e86a752f40d75bf773169cca118e5e6f2c3762bed",
+      "bytes": 6376,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:41.949002+00:00"
+    },
+    {
+      "filename": "5b9e617c75b5c31c203a25ca3f0c0e62502c3d4fc7035280fd81f7b2a95c4ddf.json",
+      "sha256": "beb7c1a02c2f13091d1b570fab3b26f040e0baffa966a4f2fd90134b602e086d",
+      "bytes": 743,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:25:17.030054+00:00"
+    },
+    {
+      "filename": "5c0da04cbed88c3f9506ee7b5bc881420eb0a7dc71f86dc2312bf2b6d38c60d1.json",
+      "sha256": "3c26c0971eae378b758b91b863c070d8f5b25a14e2d543190d470ddb8c7d120e",
+      "bytes": 134453,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:51.775527+00:00"
+    },
+    {
+      "filename": "5cef9dc6b6160d1123e9f04e64fb6385a1a4baffa30267ed3ee2d3e47c75ed57.json",
+      "sha256": "c9c9a4607323d3da58a9990581bd96dbb89644e632b458e767d655928d552604",
+      "bytes": 4408,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:18.054467+00:00"
+    },
+    {
+      "filename": "5ddd0141a6b728ca55509d3d86b2a045dec8fb67fb4cc89a29231874da8f1607.json",
+      "sha256": "985ef097ac5a5308637318996fd50c0de254b3f048aa17c336cb74d7f6c82478",
+      "bytes": 206,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:20.810463+00:00"
+    },
+    {
+      "filename": "5e4a90242f6ec6afbfee1c3b5f8f32b48a5d857f7e1a32660a0b5428c9e62d89.json",
+      "sha256": "27c80b0bd4d127179e89ead1cfba0696f0dede5622e9d78bb5647358513a054e",
+      "bytes": 1353,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:05.205111+00:00"
+    },
+    {
+      "filename": "5fa4746b9bf7bff9a5e01575da77b6adc64967423fee05fe82774674814d3858.json",
+      "sha256": "b577fed524d4636eb9828bf110b5ec8f0dd9cddc97e4247d63ad84d554196164",
+      "bytes": 420,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:54.202143+00:00"
+    },
+    {
+      "filename": "60913620a7b7dc9d905e646fdff62f8621a0ee1cc7ea0c9e65a90a571dd0eb17.json",
+      "sha256": "201a9b57095592c2a1160e50cdb298cb6e23a88315b1539a4de4fbd589eacbb4",
+      "bytes": 132260,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:51:07.839511+00:00"
+    },
+    {
+      "filename": "612dbe4762bd7f644b7948908bd22d2dc97ccd37b8921b01a6e3e27e409f40dd.json",
+      "sha256": "b66c44d51a3218b193c1ab4c3d0171b1a239d2c4d063ff59feaa121cded41cd0",
+      "bytes": 180404,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:44.264896+00:00"
+    },
+    {
+      "filename": "61fce735fd49dcd6b893875364444053b32f32ae4ad3d87604c198a252af251c.json",
+      "sha256": "83651c63f57920d995693018b7c08359d4b492ef94cc48c057d3ede666ccadcd",
+      "bytes": 431,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:55.951776+00:00"
+    },
+    {
+      "filename": "6268bab73efd50f886d143496d83efce49be240a9795c33feb92319652ac7986.json",
+      "sha256": "4bd7532caa3cec70122d4709b53568ac8d7e40fcdeaa6e7eb0b308673a265ff2",
+      "bytes": 5657,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:05.298963+00:00"
+    },
+    {
+      "filename": "62b2696cbebfb9dfeb444202eb2ea12c9d716fe7fe4fcc7d6a647cf2d0d99d26.json",
+      "sha256": "200fa43d7e0f35efa802081d742038920f3d6f26a9139f0b7bdafe98d145734c",
+      "bytes": 823,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:11.759386+00:00"
+    },
+    {
+      "filename": "63adf504a446a51d27e4da5ef572290cb95c2df542e00bc719eb5846d89eee32.json",
+      "sha256": "96ff6390cbc7abce858de81f1510b8d1ccdc39ce1128c37163b473732a3467c0",
+      "bytes": 309655,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:19.274831+00:00"
+    },
+    {
+      "filename": "63c268cd848bc3fc0ca31c7e0bf2faccfe134fa88c000859019fce10d46140cc.json",
+      "sha256": "eb0ac2af21440adf4c845a803b4e73fe6934f213302c576c5fac2b36d8da3dc1",
+      "bytes": 13847,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:08.789838+00:00"
+    },
+    {
+      "filename": "63fadaff371e70f1b05c8be0b38fbd3cec074e0e528a8cea643fea7b465c7363.json",
+      "sha256": "e3cc09f780bafc91f04ca0c3627d78e729ab28cc8fac4a2044cd5217c5c3c791",
+      "bytes": 34697,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL1966;CHEMBL202;CHEMBL3706572;CHEMBL385;CHEMBL394;CHEMBL396;CHEMBL612263;CHEMBL612794;CHEMBL614096;CHEMBL614177;CHEMBL614245;CHEMBL614335;CHEMBL614519;CHEMBL615022.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:14.728626+00:00"
+    },
+    {
+      "filename": "64a3517a3a915dc9dc3c8495b5adc3caab96ff66d4ce82da959e179c7cd52fe1.json",
+      "sha256": "37b8cfdcef090f1f2fe68a2bff61faf17651c0c2272a6931841d5801261270c9",
+      "bytes": 347,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:25:18.270242+00:00"
+    },
+    {
+      "filename": "650abe563a79cf4e66452415f903da91c2382f3eaec0c744f534040968218bad.json",
+      "sha256": "8ec0c05bda7ffc8d95a1814de2e27c12671d41d8447ec1725ad0c940ef3cf689",
+      "bytes": 426,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:44:39.425071+00:00"
+    },
+    {
+      "filename": "6530fa8e1bda5731fd8250b12143689a0ed524087900a5c0136ae768898c0596.json",
+      "sha256": "997cd72588ef926193aeb245e084ab37187fd7a9e8549e914b128cab46df7c7e",
+      "bytes": 180745,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:53:35.919603+00:00"
+    },
+    {
+      "filename": "6590da5fc3c0698e790de09be0ffbe04561eb7d59c3f7f67f4df26bfa56f0a8d.json",
+      "sha256": "2a9a0c1e7ffd8246db1708a3fe1c596023495542f493ce9103e6822902a07d5b",
+      "bytes": 259,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:25:18.997689+00:00"
+    },
+    {
+      "filename": "6604d077fe6d3d42ebd9090984f7faa0f3a84cd467b3cfd1ec74e11e91ed4cd6.json",
+      "sha256": "916f3a314cfc7f53e49aa0c30a64bf0fe21ac03ed1c7a4350aa581aaa2aa2627",
+      "bytes": 389,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-17T14:02:35.706833+00:00"
+    },
+    {
+      "filename": "661eba1f66d19da3135fe31d5df8dfeab8779d9eea29212db004daeea2309c32.json",
+      "sha256": "0470990834357ef522bfda7fb2167ddc5a573732a27f4a403acae8f7a2f2c6dc",
+      "bytes": 50813,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL3763008;CHEMBL4630734;CHEMBL4739707;CHEMBL613107.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:49.399817+00:00"
+    },
+    {
+      "filename": "662886e91a8d1e0b4c490d503fd642dd2409ccc704370b7e14dd021799cda937.json",
+      "sha256": "5b4cc80717604b1c0a26de04e9c2c3bb6482207c041d9891f057815314bf9117",
+      "bytes": 196,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 404,
+      "fetched_at": "2026-12-22T14:29:58.170205+00:00"
+    },
+    {
+      "filename": "666f98841881dc98cc282a50839479607ce4033fd7392971c1a27cbbf3ed0d22.json",
+      "sha256": "15376ca742570926e630831c737bedfd7b8ad8428a0b8314e274c867bd7fa49c",
+      "bytes": 6282,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL1201572.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:43.949126+00:00"
+    },
+    {
+      "filename": "66a3a30b85f7a27bc310d434577eddbdffd49681f5dfdf6b996ebb21546f696e.json",
+      "sha256": "4f7aadbc2ce4d5abda43771ded222c9d99a6b17e0184c7fc4e8226f3e18fbcb7",
+      "bytes": 4402,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:10.633541+00:00"
+    },
+    {
+      "filename": "66a79d608800d0eee9b0289bd6a5db5dc4bf4b180ea6938645c829b7f8d4e148.json",
+      "sha256": "bbc7e50e1414dc2ae55265ca3899026ebadd55cd19ab0112aaaf9856438612b2",
+      "bytes": 243,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule/search.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:25:53.871493+00:00"
+    },
+    {
+      "filename": "67178d9473e9adcc2f17b7399a38d2969e27f868185c8882910ef1eeac45b256.json",
+      "sha256": "17a953264b019804190d7abc8319b721f8f35636ea89bcd8543478d612bfe5ba",
+      "bytes": 400,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:25:19.849443+00:00"
+    },
+    {
+      "filename": "6741732b96445a2a41080a1a0460da5b9233738331f6f6608803c1572f13dc37.json",
+      "sha256": "ad66334e10ab0ad1c50b90ab421331210a1f8895246e2d8edb8e78f7bc63a420",
+      "bytes": 258,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:43.096249+00:00"
+    },
+    {
+      "filename": "677ba4ac2d4428d17a75ad09274796480d342fb6a187b6468048cf6d30ce1538.json",
+      "sha256": "b1ba1943d7ab6712b4c9cacdd7f9443ee0c23185571014e5cecf4c6e633781e6",
+      "bytes": 6500,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:53.381814+00:00"
+    },
+    {
+      "filename": "677d1d2a8fcd181068161d0b2551a8e0b406288f38a5f98420a365db611c35dd.json",
+      "sha256": "1ba846d458f0686f14cee376e2179a21b180392961d2c178c572935d462459d5",
+      "bytes": 4403,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:40.747311+00:00"
+    },
+    {
+      "filename": "6952fb8d7f3d72c786c3238ea51a66fdb1a37efec230f273480ab43e11ac8764.json",
+      "sha256": "cdc26eeb563a6b87c2202c2ed4432d024cfc64b09a613313b9ab944b0c3b0ac5",
+      "bytes": 2044,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:25.118778+00:00"
+    },
+    {
+      "filename": "6c13cd59823a8caf7a8bd82d178f25d956faa844d15707dc37b3e4fa0bb3bbf4.json",
+      "sha256": "8f7c584ec7093b069c65c575ac5f770e20ed3a51bc1390b0bf8ffa9094d9447d",
+      "bytes": 982509,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:43.445506+00:00"
+    },
+    {
+      "filename": "6c3e2dd2edda2e0d0e9b7a91e12122fa70c245b21aa922d177455cac2a49ced8.json",
+      "sha256": "41a2fb8342155a5fa1b6bd359cc73d7e640987f70df8f3656805eddea8b08635",
+      "bytes": 432,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:33.651083+00:00"
+    },
+    {
+      "filename": "6ce5be92d35f5b1afcad58c0d7d0a2784d8f623ee69c8f8ba8d4305a970daaeb.json",
+      "sha256": "d0dd8b3d108fa988d2a8d8e80b3000b0256b07f4a01f7e1731e514f19a37b201",
+      "bytes": 250432,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:25.658428+00:00"
+    },
+    {
+      "filename": "6d553676cc20371660dd6109d9e3c68ec60b3e9625e3ddf73f8d38e3f9f7a03e.json",
+      "sha256": "417afa5152f5bbef9b74197e173b6dba644099eb4e0ad958b52c260cd610af8b",
+      "bytes": 153583,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:54:15.869183+00:00"
+    },
+    {
+      "filename": "6dcb566ebd29783b1bafaba1047d984af6434da70a73d4dd61ca4c8f23fc52c5.json",
+      "sha256": "01e1a1a1d235873a224d245f46870f76cf78f585cbb6a0f9b3ab5bd7f2d06c73",
+      "bytes": 46627,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:38.934510+00:00"
+    },
+    {
+      "filename": "6e0c7e87bbf8156af89ed826a2789e4802282cee5b57c33fd036849f2ae7881e.json",
+      "sha256": "ba67bc98c0b990e41d72d8ddb88e8f1fd707cf15106110168fb53b7b097a008d",
+      "bytes": 237,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:13.857036+00:00"
+    },
+    {
+      "filename": "6e581b8d4acd15aa8164772d9309f1ae0bb2b23a134844daf53dd186bf2e27a1.json",
+      "sha256": "a7caed5d3ac62c6c409b7e552c29548174fcfbc25788b0d0e460a6b0c786029b",
+      "bytes": 105455,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-17T14:02:36.222067+00:00"
+    },
+    {
+      "filename": "6e8620c049d4ede55bb65daf589dfcad615b3ec9abf0293813beb49c157bb328.json",
+      "sha256": "1a7c0ce31eb57b683df7b8d6c7647d68523e8a728b46fa5f391cc55b740b707a",
+      "bytes": 171530,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL206;CHEMBL208;CHEMBL2093866;CHEMBL242;CHEMBL387;CHEMBL614361.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:05.735975+00:00"
+    },
+    {
+      "filename": "7017dacc7d0da916158e23bbca7256ad6c356eaae5d66433819a0095d40d3237.json",
+      "sha256": "693fbc5be50b2a66f110ca6e527b3cf120838c62efe92722bbc4a1de9dff6d0a",
+      "bytes": 133,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:54:13.366523+00:00"
+    },
+    {
+      "filename": "70d5675a841d40265d3a0a4e1dce92b81b989271981d6139b7115b12f7deffba.json",
+      "sha256": "7c09be970bb3abf6c008ebccf82504f37fadaa7088e95c215543f04df3e2c90a",
+      "bytes": 206,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-17T14:02:38.269018+00:00"
+    },
+    {
+      "filename": "71843984c0f305254b321ba48bbcdfa508796309c32c8141aac06d7b57a2a8f2.json",
+      "sha256": "d70648946092d67ead976710c3745bebec252c943c081b968f1bf6fc460e2d58",
+      "bytes": 60039,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL3833061.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:46.960260+00:00"
+    },
+    {
+      "filename": "74d25dba36e4e82982aeead385a04a7ff09442b12e7067cbf1c1f00c2046de22.json",
+      "sha256": "67d80c240cbb8d2efaeeade1d670ba11f88c7343adb89d5ad1653dc616fa60bb",
+      "bytes": 4400,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:36:48.523925+00:00"
+    },
+    {
+      "filename": "758676d7ebe70bee8df996415090e4ef8c848e038aef133a3be8b8410220a2a1.json",
+      "sha256": "a1d4c5a2e6faff38bafff8b643fc2f2507a01a7c24a1d102f6e2e2a8b8431057",
+      "bytes": 229461,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL2094257;CHEMBL2363066.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:31.532589+00:00"
+    },
+    {
+      "filename": "759bf40a99814cd5a9ec638b9758b519f5cc332a5ad03bd32e529f57b0c210bb.json",
+      "sha256": "6a5b25b057df6b6c2ce00a5603ee3c2dcc880fe5653f1c0eb54ed635ecb2cfe6",
+      "bytes": 953700,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:50.878390+00:00"
+    },
+    {
+      "filename": "75cfcb4f2b42b89fbe44b6210555169171fcfae1286879bec9ba6b6dae39fd2c.json",
+      "sha256": "688cdf15c7a22c9bd05b4a03f2b170faf3102d0bef4b8e9409be5d15e3ed24d3",
+      "bytes": 436,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:40.991319+00:00"
+    },
+    {
+      "filename": "761b2fd3e71f7516b5f8bf00c1b55cedc05c9f8ea843a0e33e4e285817e07169.json",
+      "sha256": "70ee0e3f020d2dced01e95a37cdca3183b812dd76e743da3e634981d6a69908e",
+      "bytes": 604,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:08.278496+00:00"
+    },
+    {
+      "filename": "76424d7969349fd2d086bac46fb0e31aacbaa57f8e35ef778c8723afafc7ec09.json",
+      "sha256": "3c0b7106a179f18984011071714bee40eec48e0bb32434c266663ae034129b47",
+      "bytes": 522,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:15.324179+00:00"
+    },
+    {
+      "filename": "7650e84013bd01bb516011add038af5abfead7f4b9bc768d205ea2435987b189.json",
+      "sha256": "bb28343d45ca2aa1c1bb8a545a43c587fec30122fafdb9b43d3caa95327e7740",
+      "bytes": 9877,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:56.060892+00:00"
+    },
+    {
+      "filename": "765e4eaab5780d70848203182f271d52f8739a925832e4374be330b0b6887762.json",
+      "sha256": "eef5aa21982a364faefaa13f87b4be6a0f864a16c8de174091cf8a13688e4172",
+      "bytes": 61530,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:00.070861+00:00"
+    },
+    {
+      "filename": "76751cf1a086815c395cc89f4e64c82bbbe49b42985d30a7d74b28d76c8df1ce.json",
+      "sha256": "0c246756d7cb0c207f4d1b4cecdabd50e602192bbed8c4c71322244a942c561e",
+      "bytes": 4817,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:47:02.119331+00:00"
+    },
+    {
+      "filename": "76f12e68e49d4243b7fc3537e524469d186d23f10e65d2c9407e3f999eda4f96.json",
+      "sha256": "caaac40dd51e196ebd3b7873fdbaa1394847df2478a702a7df930735468bff95",
+      "bytes": 432,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:39.211109+00:00"
+    },
+    {
+      "filename": "79172fea08d4f28a8bef39c797b7f7fd1548322da76912fb39c822a4bf48e76b.json",
+      "sha256": "a9dc743fbfe09c20dda1300380d07b0de1515527e57b1a985b05246d47d33d99",
+      "bytes": 4404,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:47.183488+00:00"
+    },
+    {
+      "filename": "7a01e0292c80ee46c3962547b56f2ddf874d658682dc3dc940e7fe215abdba71.json",
+      "sha256": "71590641833b517ebe19d515b49933408b2f5da6c4c36fdf30263a8775790b31",
+      "bytes": 51140,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:51:05.015624+00:00"
+    },
+    {
+      "filename": "7b15618fd1c605b307478a053b98f7c8a91d43f017be079ba5b1c187f7492053.json",
+      "sha256": "51e6d177ac25d21d3ef276fd60ee9d35ab16d619dd33316be4d150c5dd94aa2d",
+      "bytes": 4405,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:10.681648+00:00"
+    },
+    {
+      "filename": "7b52231445b2dee89e4727f939fb9cb2b1cbfde9952662015767c7f5db100dfa.json",
+      "sha256": "9e474521d88340ff599a169100963c73af1a511e8046e05cef4f92060c7a0c14",
+      "bytes": 263159,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:36:49.431287+00:00"
+    },
+    {
+      "filename": "7b9eece4ffe163f2dd61a40f0bb0ee5283f168e09ee83b9c2c59a2779f8acb74.json",
+      "sha256": "7eae05b1a4b32c35d2a618459f73d098373d03be30ecbb23bff8d4b8f82fda0a",
+      "bytes": 433,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:06.891538+00:00"
+    },
+    {
+      "filename": "7bd2ecacdb3799264ba35dca3fe94168b7f45f05cf7d0d8345da9a698469a247.json",
+      "sha256": "58fd3602f8a6be938ddf9beedb6fd5841edc1e92897e38198d88727ff399e3f2",
+      "bytes": 341,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:42.283101+00:00"
+    },
+    {
+      "filename": "7c7370f680fae61fad5605f77a635828e05dae71fab0deafd1a82d78fc79bf20.json",
+      "sha256": "9adf0479d6bb95271b3439e29f7e48b026ca31b3f547adc3c9d57c8823b89c80",
+      "bytes": 67262,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:57.444127+00:00"
+    },
+    {
+      "filename": "7ca767db2bacb376530a83b6d2df159bd2287cb8c37cb5ce1fb9b281e4342b05.json",
+      "sha256": "74a6491c5a0d043a7934880dae62b653f013f87c197622fb53bc2888425f0cf2",
+      "bytes": 196,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 404,
+      "fetched_at": "2026-12-22T14:31:35.845179+00:00"
+    },
+    {
+      "filename": "7ccfa5a90784288f967a6034bddc0b0d64a85297755fdf7add607752258ab75a.json",
+      "sha256": "b022a10b22c70955e6d5c80c5c485764b3f7c95aa867ddb937854dda1c84cda7",
+      "bytes": 70724,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:49.655078+00:00"
+    },
+    {
+      "filename": "7ff214ceb01ed5bb995586e3f186796025e0fdd6e375ec2e8f6c1982ad1f49cc.json",
+      "sha256": "43b2a3ec3178eeae35e4d4d494a3a33496c71da279e5e57491f00b797501b02e",
+      "bytes": 133,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:54.255978+00:00"
+    },
+    {
+      "filename": "7ff9760d2130162bc7f49a6b9ca9fe075e5bee974010431fcd654c7127484c83.json",
+      "sha256": "1364d3f2530d17c52ca505a638d5fa1a35dacea4dd19d29e086f5142907a080a",
+      "bytes": 14922,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:52.255732+00:00"
+    },
+    {
+      "filename": "8102c0b8619cf81f778b6d9ed8933baf42ffee700d063fd2b7802c14198b14dd.json",
+      "sha256": "729f0c084452fed346a59399bc2536883979028477d19dd203b23d18fa4789eb",
+      "bytes": 517,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:51:01.738611+00:00"
+    },
+    {
+      "filename": "817c9f4c9daa9bab2c939c207946179b88331e5a36e0a542e9dd3d4faefeb30b.json",
+      "sha256": "7a27ce029f91a4956a2087c465936cf675133c79b3da6913e40b349c93bee7ec",
+      "bytes": 736,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:25:19.355920+00:00"
+    },
+    {
+      "filename": "828c6646b9838fd3ae6f6ae768525421b955253b406a6dafd58b161f0c1d2977.json",
+      "sha256": "11f0db135148ed49baf939efeb52dbb3df831b06e15f53b10c27b19f6f5a4022",
+      "bytes": 894,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:57.830442+00:00"
+    },
+    {
+      "filename": "843585c841322adabc2d411c4cbe74b0dac9ff1592bd3275b4e8299ec93fd928.json",
+      "sha256": "191b036a2815b8886a92279ae2d88923232ce77c961660a59db67739f6515fdf",
+      "bytes": 7425,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:20:33.960093+00:00"
+    },
+    {
+      "filename": "8500065eb5fcd39fc0fe693d23086d019bc5ba67334b6b9bbb185ba2051965fb.json",
+      "sha256": "fb4864e152bd7ab43e23adda2fc80aabec2d168ccae150884c19447e96594634",
+      "bytes": 6035,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:55.407484+00:00"
+    },
+    {
+      "filename": "858e9d39c9eca77deed6e476eca396e2764aac411b794631f4bb0787118958fe.json",
+      "sha256": "9f74b58d8525e7f5c4076074fbf070b80e3d487fac8c51d71be3e557c16fa855",
+      "bytes": 60457,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:37.665198+00:00"
+    },
+    {
+      "filename": "86b42db93d8d3d1407792f324fc268424b2e80854f194db74dff4826909681d6.json",
+      "sha256": "633484ab741e4714ff3a306aa3216106a0670d52038bb236c80cc85494a39725",
+      "bytes": 246598,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:51:00.921161+00:00"
+    },
+    {
+      "filename": "885666a10bfe2e4327daeac59cd46ebc60321e398f8c89be021b481e4967e23b.json",
+      "sha256": "886e8fdeb62321a6abcff28e4d758cc20d50cc0966a9af422509bf27990534d2",
+      "bytes": 256,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:37.808810+00:00"
+    },
+    {
+      "filename": "898915d448a0e9d65fb6822616a02a1d43a9d462bfabdfe9c9b0c5d466b67998.json",
+      "sha256": "7f3bd2d969a33f3cfdb23f7c1e61c0986f18581ec52fd805e51f08462ff490b1",
+      "bytes": 221822,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:41.539212+00:00"
+    },
+    {
+      "filename": "8ca84e5514f131581b7e604b55000d8fda7ebe4a56cdb75b6f3bb01265a56712.json",
+      "sha256": "9fae37f66f21f95a4e6461995c20c56b6e774a4ec5722b22683292df4825dcc7",
+      "bytes": 110196,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:41.683374+00:00"
+    },
+    {
+      "filename": "8d1157befed7eea6e3aebc2d5ff5dcd5186a9f7096a7f0099a5af97f873d7aa2.json",
+      "sha256": "5b070a86bebfaae2424067110544c89aa935a9596834790eb1e7210cfd96d580",
+      "bytes": 293,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:06.094774+00:00"
+    },
+    {
+      "filename": "8d3d1ee25076e269955da04048e0052cabc7f0e23b5aea153ad0e2e109705066.json",
+      "sha256": "fb3e7198e837557fded5980d9b1f81071e07afedc9811a69716aac2a44e28dc9",
+      "bytes": 157228,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:42.347987+00:00"
+    },
+    {
+      "filename": "8d6f0c006e344fa44e71ef753304bfeae84dfc87b495b5ceaf48e4d8a0713da2.json",
+      "sha256": "5fff95de0ee1a37911cbc303cc2942f6cf7b1bbcdcc970e2c65ff3a0c8421280",
+      "bytes": 60091,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:22:12.215954+00:00"
+    },
+    {
+      "filename": "8d82ca5dbdda92bab3b204eb244225ae0c1420b25dcabf4a82da934512fd4c33.json",
+      "sha256": "95f3bb4d39b790b232244a1e22a4efe3b4481c24fd8d34abdc1829a756c96ddc",
+      "bytes": 5563,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL1201864.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:08.166790+00:00"
+    },
+    {
+      "filename": "8ded57077eb9e7f6c71eba0e28b321d4bea25ec1da8af98119be561295e48672.json",
+      "sha256": "7e9b2bd6d0d6eb1b8cb167467986b012483231855b0e48f0dd8aa9a82f9538f3",
+      "bytes": 263542,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:54.743929+00:00"
+    },
+    {
+      "filename": "8f31f296d0395b0f6015ef5758ce7fb661ffde01105e7046989bc7807c9e29ca.json",
+      "sha256": "eba5ad8648b46193c50f1ec1616da20812c34fa3a94fa45248453de2affc0a4a",
+      "bytes": 1003,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:23:15.265769+00:00"
+    },
+    {
+      "filename": "8f5ecc0e42eaa3ce9cebfc17b6de9d758d287e73dbc44b9add5a352505f3fcdf.json",
+      "sha256": "5ff5deff4d2ddd4d758eec5cea880a4fee440de2944dc411ef2ed0eb07a96715",
+      "bytes": 31238,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL1825.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:59.556601+00:00"
+    },
+    {
+      "filename": "90a863f42e4a62395ef9c111e6caffcf2ff75c1419faaa479be3dae946e8a6ea.json",
+      "sha256": "8ae9e042722ced6144fff9d6fd045bd11220875819c4f6945b766d011e421be0",
+      "bytes": 11179,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:16.170767+00:00"
+    },
+    {
+      "filename": "91ac6cf8b01d0c815072186f90cae2dfa438ca032ab48a1661a0d64cc7e3cc65.json",
+      "sha256": "4b71cb0f36fbd1a66419f1e707d3c7190b42135912b0fbbdcf1ece50cab0cd05",
+      "bytes": 4363,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:19.030038+00:00"
+    },
+    {
+      "filename": "93ba4caf16ff314f140199f0107d6a28c7175329f05e604850e60a1dc8f5c668.json",
+      "sha256": "ae7e2e656c2289ca89f8a6d0b614c3eeb380c49711adc5d34f5efafe1d562a27",
+      "bytes": 238795,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:16.749926+00:00"
+    },
+    {
+      "filename": "947085a42cb4c5f8da0edf8c41617bfe5f6fcb9a844d11112ac6d9e331b74a7e.json",
+      "sha256": "593b9e13bf0ed37dedcffdbe7fa3e3e70d525d4b0f882b1b8fa2745157d62060",
+      "bytes": 254,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:38.883552+00:00"
+    },
+    {
+      "filename": "964c85043956d379b5b2c6d697ba1c6d43d8a3dc1a07ee118914677577c091ec.json",
+      "sha256": "01f088ffb4a5da649a042c631b063810d3d9e7088e712c425d4e1b2ad163ff90",
+      "bytes": 1231,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:07.253640+00:00"
+    },
+    {
+      "filename": "96b3cb93a89c430217d480ab421bf2f355a2ba3d90c66acfb525004f62ae0a0a.json",
+      "sha256": "a2182eb8a1aac6532f552a13fb294cc5a27c93a2f0ca779cb0cfc2a76385be92",
+      "bytes": 433,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:46.482775+00:00"
+    },
+    {
+      "filename": "97b2f7249ad5b9b7300ba6e64c53bcd27c5c39759eeb57abc7ba00193751a6e3.json",
+      "sha256": "bb19b7e077991784ef3b475fb6483913ac879eca73dc3fd50f0ef8484011235a",
+      "bytes": 6868,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL600.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:14.475319+00:00"
+    },
+    {
+      "filename": "97cc229d44b00dda7a5df36b4797677452c80239dbd3ec4784f0d89b456509c3.json",
+      "sha256": "63e1dc4732e74b91635cdd7e74b6c3826bfd211c8ae7e1ab8e3fa10f99658a25",
+      "bytes": 294,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:15.729447+00:00"
+    },
+    {
+      "filename": "98db083d6f353f83a9c70cda43a55438240975cbcf6c2104ff081583dea5111c.json",
+      "sha256": "de5acb10d3c4a0aed0aeb6ef1d50b97cd2b65b9d8e2a8dd7fbb8bce1c78dc3a6",
+      "bytes": 389064,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:46.609858+00:00"
+    },
+    {
+      "filename": "99bfa77af6fa18fea2b7a74a8c768c76945dac05aba0810c9d0b544757c33ffb.json",
+      "sha256": "d07b4f6f1766f45227ff8bc30fcf4fe9f8fb22bb0f8919df02f0a0e7678383c0",
+      "bytes": 7353,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:24.447259+00:00"
+    },
+    {
+      "filename": "9a1efceb9c2e05c4048eaa45715f78055754360e6b06674f143263ab59f8a3ae.json",
+      "sha256": "a3c89459e29c952e40e0107bc1c535c85abb4bac1a178708c2053309f15b2ded",
+      "bytes": 1059,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:40.934078+00:00"
+    },
+    {
+      "filename": "9a3b2cb0e1f65a8db8c2ab110dc938d4b2f154c76fd7f499b00c862ca7b625af.json",
+      "sha256": "4ace465770744a1f70534143c3d4efbdd4d166176d34439c2d31244e83dffcc2",
+      "bytes": 896,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:42.574420+00:00"
+    },
+    {
+      "filename": "9b33bf67807d04fe61f683c3d9c7ef52bc95ae3dcd6d7be53bd3b0741f973cad.json",
+      "sha256": "b123ae6aa815e9005df62d59b6eff0d7578489ef05da2091a6b223bf73b19f89",
+      "bytes": 51584,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:55.124139+00:00"
+    },
+    {
+      "filename": "9c558b23aada7f9b18f9851b49058fec1c1c80603b4912cd885d0eaeabf8e319.json",
+      "sha256": "dcb2817c47905d0af1f302654df60e7d31e49d363d4770079b2a88e8abd3de26",
+      "bytes": 4402,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:26.539597+00:00"
+    },
+    {
+      "filename": "9cc7e0f331dad8e287df4cc974b557faa27ff9937cbc2d738c9831d01e28a91d.json",
+      "sha256": "445858744e7e8730fee45a7581e2f20c364c0d2ed21db80544e8feab0683cf3b",
+      "bytes": 133,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:09.682370+00:00"
+    },
+    {
+      "filename": "9ecf532980b47b0044eade9e1389ce1a079a641450b8d2dbebe86df4aa748d90.json",
+      "sha256": "c76cbf1c15b2b1020ee2cb52ff183225e1253b4dd2020444bcad2dce45aeb1f2",
+      "bytes": 1323,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:53:35.377110+00:00"
+    },
+    {
+      "filename": "9f56fe7ce78e8071fcec32eba50264e1b3ecbbc562abe129e006564ec48d3dbf.json",
+      "sha256": "dba14b3412154e4543255a2d91e7e6566b0a47f34b65b8bbc4aff35cd5219577",
+      "bytes": 432,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:45.157226+00:00"
+    },
+    {
+      "filename": "a096cddfc4ba7702ea245f00aa8be94ac402b7a6bc6f91fba33f124a16cd904f.json",
+      "sha256": "23f0e4cfc09c99c8313ea1a726233ea93feec2e00fa66e5eacf6a76efe5762b7",
+      "bytes": 5967,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:41.487026+00:00"
+    },
+    {
+      "filename": "a0e9b7ab7db59467e626fc8ccdbbaadfbbafcaf234ed0425a1abb4640e01b686.json",
+      "sha256": "1f053028e5e3e988d05eee08477976e32a39df6d721ab427db3343017360e7bb",
+      "bytes": 820,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:25:17.881410+00:00"
+    },
+    {
+      "filename": "a137d1d4e77db3f993b201a0f50792183630d2495c44dce3c5af9b4751211a7a.json",
+      "sha256": "b959d270d42f0430489859eeaf19a88846e7a0b5ac165aec7493b384b65c1e60",
+      "bytes": 14769,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:20.308345+00:00"
+    },
+    {
+      "filename": "a1c86f27f8b2f55024fd3b40aaa85c08d8dcb7078a72f6562f029616f18e6cb3.json",
+      "sha256": "9cca4424e80ff9e403d2fe29f00560ae1341fbf943dafa7b527deee89c603fd5",
+      "bytes": 196,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 404,
+      "fetched_at": "2026-12-22T14:32:58.398891+00:00"
+    },
+    {
+      "filename": "a306e7e3b1691abd962ed9d4308b2bc6a12b7eb84c7b355308283ab134185efd.json",
+      "sha256": "5a2d49dfc60c27184e49b0b83451bf216613238518372a9f0a1a772895811a28",
+      "bytes": 313,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:39.864306+00:00"
+    },
+    {
+      "filename": "a30e4728d48a31f475cfe116c7095ef82e8a861db324c0b6ca3691f2ae19f6e8.json",
+      "sha256": "340e469a3dcf324a90f2a26d0eda9a0387c82eda354f9c53d1a900ee7103cb26",
+      "bytes": 116793,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:34.288079+00:00"
+    },
+    {
+      "filename": "a3fff7e55e259010d9ad5e9b450bb86accc3f05811439b05398cae3b25d1e79f.json",
+      "sha256": "596140f71ec548ab94c15f09f5512be9d7fad5b7c975373a5fbabb91beb2d7ca",
+      "bytes": 204,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:49.899835+00:00"
+    },
+    {
+      "filename": "a560d25116e551ef0c2f970390f72b049216161721cd79d7f41138f1c5fe6f60.json",
+      "sha256": "16411239ee8afa4d21db061730550de7fa4f6115fdad7b725d91202564b1025e",
+      "bytes": 431,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:22.043012+00:00"
+    },
+    {
+      "filename": "a6928073baf50ce77d83bdd1a9aa43270e67efd9aef10a77ec3eab1e98da0bc1.json",
+      "sha256": "a03550d8021c38f5868e4c02593635f93568cbe470fbc1994c462402e71d20fb",
+      "bytes": 6543,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:50.013545+00:00"
+    },
+    {
+      "filename": "a7d7d6df8a0be332ac107bce894df98387e1a0fe2ac09e874ecb98eb1173baf7.json",
+      "sha256": "83a91415c53d4300727b762833920559c19ba60257b93e074e1879a320b102a2",
+      "bytes": 196,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 404,
+      "fetched_at": "2026-12-22T14:32:57.813792+00:00"
+    },
+    {
+      "filename": "ad2fde42b065ff5800fe1691c84637e77d32bd277243bc14231f0098c9bc46cf.json",
+      "sha256": "f10e6e0a3aceffb1754b0c50178944cf826ae8a3d01ed089d6032630509565cc",
+      "bytes": 208,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:53.130214+00:00"
+    },
+    {
+      "filename": "ad47c7f552a7da83f230767d1587ccca15fc2f68af1568929af3a1ce4f9385a1.json",
+      "sha256": "be55fd84585ebd280e18be32725827353942000b780f850327f11b761a16a7c1",
+      "bytes": 651,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:44.625586+00:00"
+    },
+    {
+      "filename": "ad9b05ea74fb6771d1f63d9634746acc1ece48228766cbfbb0a6a16f43b2b6ae.json",
+      "sha256": "9c0ded1a33f62e71e8efc8fc4718b1c8460ee0d23e03566b3d62d1b4667efc6e",
+      "bytes": 67675,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:48.672446+00:00"
+    },
+    {
+      "filename": "ae173f0c5ee84d262a146a3706450c2e4a4586de0ad83edcc50028f1d4b7fc0a.json",
+      "sha256": "f7161bb99e1919abc47f1aa0911c55402a699e0c1047381a3198af38e59c52bc",
+      "bytes": 5792,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:16.572741+00:00"
+    },
+    {
+      "filename": "ae34ee17d295e1d23a6ec982193fbbb5d12da1617129227b20a9d36c479ae71e.json",
+      "sha256": "f7017fc77dbe4dc15052b6abee732a396ee6acbbd10b10f7dc4d338c882b1f3b",
+      "bytes": 5869,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:22.558832+00:00"
+    },
+    {
+      "filename": "af13af6603ea95af3d6eebda00b751b730e39173b774e209754ab20cb3d3a26b.json",
+      "sha256": "6c67ac9cafb6a9d011fe693b201ea450d551ab7debb78e3d2544d0c33072c8ac",
+      "bytes": 4404,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:53:39.779309+00:00"
+    },
+    {
+      "filename": "af26eef026fc4fa383fa870663b04a786f130e744793f1ffc582b5f9f7410ec7.json",
+      "sha256": "a765f627a2a7f43c9321a706677d2c4c3ec8e6ae3bb2e60ac43656977ebf7b37",
+      "bytes": 161715,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL206;CHEMBL2093866;CHEMBL3257;CHEMBL387;CHEMBL4931;CHEMBL614649.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:50.072780+00:00"
+    },
+    {
+      "filename": "b11768707f51b029fb63e5bb9775b5c33ba75864e4eef2ad60d6ebd0e9c2495b.json",
+      "sha256": "29434c6fa58d7e08b1160baa1297df6ddfc28942c76766bc936ea90a8839a2f3",
+      "bytes": 571,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:54.160808+00:00"
+    },
+    {
+      "filename": "b325d3ab679f9202c78ea01fdf1a569198fe14ce8ec8969f7509e2c36b721d82.json",
+      "sha256": "e3d1f55836632467025f28a68a058e553a6a6d1cf1153776bb8d83413f079504",
+      "bytes": 48346,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:53:38.162205+00:00"
+    },
+    {
+      "filename": "b40c2e4056cd27e34961ac3a7bdb9ab7e6bd4c535b26245d763fb12220d92347.json",
+      "sha256": "9e378856fcb4fa2d7464717e757931e7b49843bb7923fc7c8fb488e0de724fde",
+      "bytes": 432,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:53:37.219903+00:00"
+    },
+    {
+      "filename": "b46074ccf2a865bd543413921c593c8966b9d82c05222d442ff35429d1f0a5e7.json",
+      "sha256": "1b65ea2834b1094f4bd3ac1de674b4ded69666b07b5591e3f606ff9670ec0e61",
+      "bytes": 480,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:54.972540+00:00"
+    },
+    {
+      "filename": "b4c0536597fb2f5eddddfcc7248d13c4811143ab9bd7c995f40a624d90bcd584.json",
+      "sha256": "b56664d2340c8ba5d9fbf84524814a59c524c68b68f9d775733fb446b46809d1",
+      "bytes": 119275,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:08.120530+00:00"
+    },
+    {
+      "filename": "b5138dfd5bed18dc483a56b5e2b2fca7f67460e43dded74b95764fda26eee2c0.json",
+      "sha256": "acafd3caa85f2364e98ce3319eb9501170f08a2da9a63ba93ee573065d30cf6b",
+      "bytes": 419,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:51.089971+00:00"
+    },
+    {
+      "filename": "b690ee15636490b05c4bcb6e317900f846d9449222fab99a63f1abf9ff3923d9.json",
+      "sha256": "3b92b71659aecd72118d675b9816b836d7c60a0d9961f43d3f033dcdb807bc34",
+      "bytes": 434,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:51:03.497543+00:00"
+    },
+    {
+      "filename": "b77a0daf5c00f4b137bfc66f3671ac974c54e018d1550d86bdd20f233e858565.json",
+      "sha256": "4bebbe7f2b4b00a54dfc9f646d58cfac434272760603bcdd56a88cd49de7147e",
+      "bytes": 14204,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:51:02.557888+00:00"
+    },
+    {
+      "filename": "b7d7bb9a4f5459b7e48809126d0f6431ee1096a20039ac9214273daa2dfb84f5.json",
+      "sha256": "2befec21f3a3e374ab86211dfe591751d80e174e37ff14fd6f1a0c6464c9e61b",
+      "bytes": 2589,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:32.279735+00:00"
+    },
+    {
+      "filename": "b832f4d1da445f9529496ddeee1f33f72cc302366f7e4a44add50a07541c12a1.json",
+      "sha256": "0af3c2039b2b2b74e0017ebb466761d4b71d804d1d4e3c925b9c59129ba89879",
+      "bytes": 560,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:51.513058+00:00"
+    },
+    {
+      "filename": "b838fc464542373b0cb05d9989c11786a35064199ecff51279b68af67079d9c2.json",
+      "sha256": "ca25936010d16cb81b2de29f437af6ca110e471e2134ea8381c0f8a26b32063b",
+      "bytes": 133,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:08.632248+00:00"
+    },
+    {
+      "filename": "b8724b7e70521744f82f23b0906e5f2fc63c289afdc482fb669d9c3dad90cbd7.json",
+      "sha256": "7b000674826ba470332c96a0134c9627b0145a67f06769db0d250bb6a77c5636",
+      "bytes": 431,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:43.772143+00:00"
+    },
+    {
+      "filename": "ba6521ad288e9e663f6421e676d81b60c4611b9d013e5250dabeed2a60877508.json",
+      "sha256": "09a0f02440525a9b40b4da734f5a46db7c5cd919f27ec7fbda6ba91558ab5e72",
+      "bytes": 150306,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:37.297168+00:00"
+    },
+    {
+      "filename": "bbb9e75786847798052aee5bc522512780fd969db6113d3565dc6e3f9e709374.json",
+      "sha256": "0386b6fe5f5079729348da6c249f00283a30fee5aec6522939c68ef982f745cb",
+      "bytes": 4406,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:56.864867+00:00"
+    },
+    {
+      "filename": "bbffe2a5b8c42279f84526efadbba76138b9239b582508c4308e19c994f931eb.json",
+      "sha256": "86c89d095c2190a167924e6a627d11379bb4a6557e2a961c3ad9ad32ac0a3871",
+      "bytes": 5226,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:49.704559+00:00"
+    },
+    {
+      "filename": "bdb579f726600b05bfda387a5c84eff7f3056e83d9a3008939cdfc338b1c5fe3.json",
+      "sha256": "8fb43c81a5bd95663368974ba9be5b8986ad1a36d7526dc53974837b6aca0e15",
+      "bytes": 480,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:46.147772+00:00"
+    },
+    {
+      "filename": "beb903ab2185bb58a56778782ece31134354936f1638fc8ffdc54be12b0af68b.json",
+      "sha256": "5aec523f4936e650568fbebb7150a38c5886fdf09bdf4eca61b6fa064ddcc561",
+      "bytes": 57236,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:42.693407+00:00"
+    },
+    {
+      "filename": "bfddc8d1501aec0e65062665c5387808b7db7cf3e445e87e137ac0f43758ba8f.json",
+      "sha256": "eb39a19fdae542f29e1120613bff77f5b91344cb0d4d72174cae454b442d181a",
+      "bytes": 166691,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:11.592913+00:00"
+    },
+    {
+      "filename": "c00439137c7a8ecdb6dd2ab08bc5d101b05d98541b8598a3881053fcc036b76f.json",
+      "sha256": "c571a6e807bb0d8cfc69006335ce0702e27657df8f4a8f535ec83c42ec544cb2",
+      "bytes": 133,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:46.070854+00:00"
+    },
+    {
+      "filename": "c01347abf3086bfef400f4fc435b4d1d09518251e335991cbe831aa2cc82d7de.json",
+      "sha256": "19324b4461f2f623454ff66b5dd6571726c5addb5a1fa52a0fe9c057be9fc13b",
+      "bytes": 18071,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:51.284700+00:00"
+    },
+    {
+      "filename": "c0f26544e3ee8fd8d5c984276489c6b4c31e60842056396b8d60f70a5515a240.json",
+      "sha256": "a7221cd5f047b32aa1fd69685d1b8ee89f623fe365678dc99007129f3e240bd0",
+      "bytes": 845,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:50.310157+00:00"
+    },
+    {
+      "filename": "c1a76e622b12c4cf637ca6d1996444cc325c69c222e7b8e55202761135bf3f90.json",
+      "sha256": "22d4e633b21226015f7859ab2e9a669b9c6c7071757990e11e70b5e48f50fb50",
+      "bytes": 196,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 404,
+      "fetched_at": "2026-12-22T14:29:54.133326+00:00"
+    },
+    {
+      "filename": "c238004670e35c1a33810da92420c6b9c733b37355029f025f51bd76aabe1eb7.json",
+      "sha256": "ee09d47bbe5f085d3ac70142f4a27e550ae91867075d97fabb22d1fe3a7d51ab",
+      "bytes": 3609,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL1855.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:17.874564+00:00"
+    },
+    {
+      "filename": "c301ac21601f453a0eda2c124c9ecc23c3294903cb55f2899a7240cb7f2e3bdf.json",
+      "sha256": "8d3251514aff0efe1e8b8523cf2996643e98b277fa2b504efed259ef49246435",
+      "bytes": 87965,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:55.065651+00:00"
+    },
+    {
+      "filename": "c3f7adb52865e18cd9d492a5fbbad8a4b117ca91c7973167032d1b9fa43b58e9.json",
+      "sha256": "6e6e39b666b93e78e5a8c4cc60e78a815893ae643a60894c809281f198c14984",
+      "bytes": 61143,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:49.181529+00:00"
+    },
+    {
+      "filename": "c5957cdf2a8bbf7d83afcb38ed211252e4343d08ef6160fc51c692ea5f746f95.json",
+      "sha256": "d21a44d0e010ba1782a30e77ba22359536df3368b05a406f69de6dc863a14e00",
+      "bytes": 24949,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-17T14:02:34.171498+00:00"
+    },
+    {
+      "filename": "c59a8b7667ac3c6cd6f8d52f5fbcaf55160794e8b65652f5a549780ece26df69.json",
+      "sha256": "1e56240291480c374a3a077c789aca150305d8babbf78c2d6db3e6774eaddc8b",
+      "bytes": 2497,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:24.757480+00:00"
+    },
+    {
+      "filename": "c5fa7e1bd65d727912ccbf1e84404c9c554ac628f2da46aef32ebd511e45a33b.json",
+      "sha256": "e93b974a4e6da824e2f04316ba9f9527c0d5de88c5cb6f360c43a7ebfc85bc3c",
+      "bytes": 4626,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:20:37.649851+00:00"
+    },
+    {
+      "filename": "c65c4e0dec69ccffefe2444d3adf326d34f8d15a0b07f56ce1bfdff3ac0e2bb2.json",
+      "sha256": "b074d2a9edbe2c43ea173e40740d7446c8941b14882f1583a084c44be80ee7e1",
+      "bytes": 9640,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:17.036302+00:00"
+    },
+    {
+      "filename": "c6649de18896764929c4ec622f24cfc6b61e5f76268ef49c51b463d09b831b89.json",
+      "sha256": "4717f44d3f53ecf04206ce55945b73e510f087a4a74c6aeaeda85bbadab36cce",
+      "bytes": 906,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:30.474414+00:00"
+    },
+    {
+      "filename": "c6b9b5b9a114910bfc0e64b3030ed2e2521661830c0ac4b06f38753e5c1f3eea.json",
+      "sha256": "23088303465b207a3f1dd74458e7b464f94f516c93d49314a5e1c0e7ed4e1844",
+      "bytes": 4424,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:42.015390+00:00"
+    },
+    {
+      "filename": "c6c8284e4ed9d9d9c12ef786946b912a8614ea77f6ec49e834c848abfae4ff8c.json",
+      "sha256": "96b041b65fa7b859688b502f7e1e1d860ecef66ee66cae905d3a686d60bfb5e9",
+      "bytes": 302,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:42.165380+00:00"
+    },
+    {
+      "filename": "c73ea181738c7cf12845b579b7332992aef89bb116cbe9fbe7e21f8cfdfc8f7c.json",
+      "sha256": "eaff11808aceb411e6499da13b1437d529f65f0b6adf174ccadf65e43070afa4",
+      "bytes": 44822,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:28.910575+00:00"
+    },
+    {
+      "filename": "c7c58004e4dfd1f8d3e14526413c32482b8ea5e50e2cd7ce5fcfbb717174f1aa.json",
+      "sha256": "4f36789834e3237b03e88d3224d57f3c9b644ae9ead7b14ceb61447d7e40a83c",
+      "bytes": 9243,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:35.256026+00:00"
+    },
+    {
+      "filename": "c8e3a07fc8dbc746fb0606d7bed00277f8e21c063503ab7fb88c4164713968de.json",
+      "sha256": "93ec9a945d3bb3d72eb6115f46dd3e580ba9c43f0c4c74e3843d73681a2eae03",
+      "bytes": 833,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:05.806028+00:00"
+    },
+    {
+      "filename": "c9707c90e446b2454160e54a8ca92c51d0d755ba34ede693af94ac2dffd1b94f.json",
+      "sha256": "2fd48ffea509a79de09319488edebd9a83c5d69f04c8ea2f388bab35c3c7efad",
+      "bytes": 317197,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:34.901432+00:00"
+    },
+    {
+      "filename": "ca43196128009e723656eafc2d8d9c22ca203dc2d3d59016baa3f6a6db9268e5.json",
+      "sha256": "e34cc1144c19e667aa9d93cc026c8e172d4661a128470285a8fc358527fde797",
+      "bytes": 252988,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:55.839724+00:00"
+    },
+    {
+      "filename": "cae3a1850c3fd7c625f25fade396268ce96934c6c5afc29349ecd869df172ff6.json",
+      "sha256": "713cdc31d268b576dda432330f9c1164b033bcf3c701396c932349a49ced1213",
+      "bytes": 79703,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:00.554696+00:00"
+    },
+    {
+      "filename": "cb86c71172ecef8e3985ed7b84cd930addfead8542db7883631d039961766089.json",
+      "sha256": "e691bf61809f6cf8a0474e5cf49c5ac4406bef2b431c23712f215db7e227e5b8",
+      "bytes": 8566,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:22:06.392861+00:00"
+    },
+    {
+      "filename": "cc1040f19f3a41e382af0c17f5fedbd4ba8bedbefff983ba9f0c34cac53e11bd.json",
+      "sha256": "be754bee2bc665d8ee15a39d3160517f8e19a93fbdc827d96a3f42193918a1bf",
+      "bytes": 843,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:17.403393+00:00"
+    },
+    {
+      "filename": "cc12865d576303794b7a1457ed337f100f732a1122bd1a3feb770bc76db78767.json",
+      "sha256": "73310b5053801c76b43d3853a0aea36215b534a7471a877896ba6c0e4868d113",
+      "bytes": 209899,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:40.208373+00:00"
+    },
+    {
+      "filename": "ccf67c7e0ebc78b6e7d3b53945f2cda27f308c967e7f4e9483fd268148cdb4a7.json",
+      "sha256": "f336511cf89af32fb6aaa4f7f333dbd46ef928672eed8759d052d65d47269640",
+      "bytes": 518,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-17T14:02:38.781026+00:00"
+    },
+    {
+      "filename": "cd1acf8ff074cb3e8d554f3f5e0ac534ec51ae95c69ceb71dc01635efe7832e8.json",
+      "sha256": "ddad278bc0e1b2f41a3108b15156e570d38384bee22c13487e70932e571a3440",
+      "bytes": 4531,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL415324.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:49.339859+00:00"
+    },
+    {
+      "filename": "cfd7300bf15a28532c82dd6784de2f0e18c7ec519e51f5ed2278669a6d04186b.json",
+      "sha256": "f3760790fdf2fe93d716d2f44e5fe21fa38a48160ac9e68d75b755c85889917b",
+      "bytes": 26009,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL1743128;CHEMBL4296457;CHEMBL5879;CHEMBL6020.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:50.780145+00:00"
+    },
+    {
+      "filename": "d06caba2737de1bcf27298e5c82b399b85cbc044831f398b9caa7a9780d9a988.json",
+      "sha256": "58f25e39ea7a5ba96227318323290113b92eaf59240be8d6dbff1a47c7f226d3",
+      "bytes": 4405,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:48.570061+00:00"
+    },
+    {
+      "filename": "d1e11514575ee6d2c002de45a9bf16a90b3e873f11251f8b163d8a5598b87bb7.json",
+      "sha256": "3fa4784f65c37bda851339641018e80023829ee5b5924f82d1758216ae571ff6",
+      "bytes": 287450,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL1841;CHEMBL1862;CHEMBL2073;CHEMBL2096618;CHEMBL2111414;CHEMBL258;CHEMBL267;CHEMBL3587;CHEMBL3834;CHEMBL4014;CHEMBL4223;CHEMBL4454;CHEMBL4599;CHEMBL4852;CHEMBL5251.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:04.237876+00:00"
+    },
+    {
+      "filename": "d2829be5da74e1524a23bc5a7df8135504392772d5c199a07dff528f4c895c81.json",
+      "sha256": "e5900c01d8c919efdb16108329ba36876b0a048bd59a8a614b99fb214f987ba7",
+      "bytes": 205,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:51.177082+00:00"
+    },
+    {
+      "filename": "d300ec35521cc99cdc6d4f48db164032cfbbf2a09a467ea734be1356691d3429.json",
+      "sha256": "3bbf1f5d9b35408e483a4d16110559077d02cd7edb89f566fe699dfdb8c6773f",
+      "bytes": 482,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-17T14:02:37.038230+00:00"
+    },
+    {
+      "filename": "d334ec248c8ac803da30e6916ecc5368c09f738f3e868db7f79fafca6b6556bc.json",
+      "sha256": "66e377c3b2da1b6fd61817f0a4047f97db1718f88076fc787bcd2ec013658e3e",
+      "bytes": 196,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 404,
+      "fetched_at": "2026-12-22T14:29:57.559389+00:00"
+    },
+    {
+      "filename": "d33729453145bb441b6a12e342ba56de697679697af7071c2285fa8fd5fb1ac9.json",
+      "sha256": "0cb0a6d675fc10fc100c1e71ec85429a7213de2810da5818374b478d681defd3",
+      "bytes": 238,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:48.914493+00:00"
+    },
+    {
+      "filename": "d34bcadfd6ad273a7ec460971404e697c330a89070b134d0dabdd49849fe0ea3.json",
+      "sha256": "fe7ae6659032f97372dfab1c617d0a237c06191e074365049ae754e3a679de55",
+      "bytes": 347,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:44.297598+00:00"
+    },
+    {
+      "filename": "d484eb74e5bc494ecf68907403b3282b5b42c19a75c0b969ec7a318939f672e3.json",
+      "sha256": "82a8dbef522877330fad9f1ba539c8096aaeeff7dbcbe3fda2943fa26fc816d5",
+      "bytes": 132087,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:22.960883+00:00"
+    },
+    {
+      "filename": "d4e945eec34be3dd5a5e17273a9f48e33829ee08cf0efb75f908194a3b5e19dd.json",
+      "sha256": "90f2377ca78c0c314abf130098738960b78ad694455b74d7f6483ca0bd144b34",
+      "bytes": 74328,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:45.835207+00:00"
+    },
+    {
+      "filename": "d561b73aec1586b3d225e4c4b5128b39ac301015cbe986cade1bffc65173db87.json",
+      "sha256": "19ad0cebf702286b4164d0bc4e29f962b6b80dd01d1a8a41e2637fcc6134a959",
+      "bytes": 4402,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:52.702936+00:00"
+    },
+    {
+      "filename": "d577c001ddff320e368e57e4cb92172a94f016a651ffcefc72a6d7d8e292d150.json",
+      "sha256": "8a2e92a2687a67724226ff6467af3c89747286d47fc0a5b9a9273e32228fa7eb",
+      "bytes": 14962,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL1855;CHEMBL240.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:20.274657+00:00"
+    },
+    {
+      "filename": "d58c3cc1d6be915bfab493b9289d82496f263c250858ea2e5f53e51d0fb0a211.json",
+      "sha256": "df3dc50cddb55210c30b10904e2728c7ffee2e25a7236ee633b803ff80d39c6f",
+      "bytes": 6330,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL1201581.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:22:02.101433+00:00"
+    },
+    {
+      "filename": "d740d4a96c7f681cddc745f6cab899900436754e849667e2597dd1d8ac3bc456.json",
+      "sha256": "26d08c63625125db9111de84334dfa6ba5656f43a2713c30d349ad4261e26780",
+      "bytes": 674,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-17T14:02:37.857510+00:00"
+    },
+    {
+      "filename": "d874d5180a4e3e52f05a9fcc789cd317e20dd0a773919a55aeadc0f3a51c4562.json",
+      "sha256": "cc06adc6faefd82cc2a02c1282504ef4fed2cd7582fb1c105bd131ef6da3f92a",
+      "bytes": 133,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:39.242545+00:00"
+    },
+    {
+      "filename": "dab6a874abdc6f1fb86429438feaa2ec1b38a83f676d7b8e4d4fb5e8e7059ee6.json",
+      "sha256": "6ed490c8e6c19edd93b3b32e7891d550358adc0e1c202214af5ece3f44a276b9",
+      "bytes": 237,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:06.528188+00:00"
+    },
+    {
+      "filename": "dc16b7783360f1e7bc3eaf86f18b1fb003f77590037bf3dedc4f26714fbdaa46.json",
+      "sha256": "38c25b2ce42388855bc04d0e54999d0bdfac9d3d0ed65bb98076f016a57c6f1c",
+      "bytes": 8504,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL402.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:27.372138+00:00"
+    },
+    {
+      "filename": "dce6ba102c2b35593a9e59af4640ca4cd0b78908fb03e3a419b03f3fd3da86a4.json",
+      "sha256": "f954d04558153343c4bd81bfd3a72e304606b6a7b2cb08798b85345e49bfd895",
+      "bytes": 12211,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL230.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:52.011419+00:00"
+    },
+    {
+      "filename": "dcf302e37f6e4b019a6d5f8749f0f5840349958cbd96252513c2418622d1ce36.json",
+      "sha256": "32c04aad4d735d992c91942e56efc815658442fa7aa69630b8009e8778aec81a",
+      "bytes": 425,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:54:12.446814+00:00"
+    },
+    {
+      "filename": "dd01e8d8a846c0fde8a7e289f31d7e10ae9fdc840b36e92dcc7f88deefa2775e.json",
+      "sha256": "2dd237ee578d6e04321ebb131d61263df1bd3a048c9f548d05227213fad22f39",
+      "bytes": 249,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:50.065326+00:00"
+    },
+    {
+      "filename": "dd1fea959bb617705ac88877b5906a57f213ae9a5aa30c20f620d48ab8f02439.json",
+      "sha256": "30245e8ace491a0f2488b4ad400da09e2d23a4df44b19af47440504875451a41",
+      "bytes": 134526,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:44.699872+00:00"
+    },
+    {
+      "filename": "ddf735d653692e74e27e777a80e00595ce081da9a4f8aa553ab2037776e47638.json",
+      "sha256": "bd472341d11a2315d6146864739dac50043b34ae65bf79256d7eefeea7fd64ab",
+      "bytes": 6561,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:45.002868+00:00"
+    },
+    {
+      "filename": "df4525e19a0cd5e6e60543ecbfa2d97b41eb91ce924f8df5875a2a3327c0e631.json",
+      "sha256": "eaf07a1f8a1acadf19eb5db96ab23dde1aff32e3d596b9cbc82909d140282fea",
+      "bytes": 69020,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:13.865054+00:00"
+    },
+    {
+      "filename": "e0f0b3f3a92200eb22353c32317f870d46e9a8196d758c84f8eda58033728087.json",
+      "sha256": "5e29ccb27058064f6581aebaa5a2f872475a406096055a03290fad80819eef12",
+      "bytes": 88664,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:56.528304+00:00"
+    },
+    {
+      "filename": "e175dc7db4127439fc0cfc5a56420cddecb5f6c7a3180bab9ebd071db577cedf.json",
+      "sha256": "1c48030e8be6fe2d5967ad5c64ee0e1c5e7264d73ecef30271b4903c82e7535f",
+      "bytes": 843,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:17.329387+00:00"
+    },
+    {
+      "filename": "e18fc03f7971ffc4d7fb5d6b9bcf789f95be9fc1ed4b8955fb17a61e814dd631.json",
+      "sha256": "7a0290ee5ea57c8f090e114fca63aa07f44c0f6a6fef77615d9fa0e455554ee4",
+      "bytes": 428,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:36:47.130378+00:00"
+    },
+    {
+      "filename": "e1edbeab89c69d7f6aa6a2ed493406247a43048f17709dbd1b6950e987cf1a05.json",
+      "sha256": "18f4bed2173b44ee9eda47f3b3d3a91dfbc243613897e89de2c3c26c72b175cb",
+      "bytes": 5700,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:20:40.119779+00:00"
+    },
+    {
+      "filename": "e277bb789870129bcf381c170e4aede644905acc6c13fc7f10aff74daf7ec1d2.json",
+      "sha256": "2596d259ceb6d15d909c89a740ccf38862e8ce55c2febe4df2a4122287926678",
+      "bytes": 936,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:45.345855+00:00"
+    },
+    {
+      "filename": "e34d4375bbf7f9915e6b6949324aa959a6634a54b00955d80cb6e8100cac131d.json",
+      "sha256": "71543ced930466fb0cdd993f8ba8c6c599426055ba3e90afb5c352b5cfa9a9b2",
+      "bytes": 2619,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:55.674555+00:00"
+    },
+    {
+      "filename": "e350c3e358a560047d9a453df7d99953bc6160155d50ad8b2eec81d38116fd9b.json",
+      "sha256": "e4abafff9e8178c49ff247610fa5e800784beb5036288600e8c2d732067dfdc9",
+      "bytes": 133,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:50.702035+00:00"
+    },
+    {
+      "filename": "e38d1a927414a45c3763ee0f6894443a6477109509b140a073f2b1e2b21e8895.json",
+      "sha256": "60ec8cd620dcf80976465174cf8c0c2a4251c6f6974ffe537e259c97888ce20e",
+      "bytes": 15671,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL202.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:22:08.051010+00:00"
+    },
+    {
+      "filename": "e3d249332cf34730ce9902daa79edb97ea35a450cf72e82dde2230d000ea7b28.json",
+      "sha256": "055b07d0aaa4a67e900d3c87ca3d7a10893bd9cf408a2965a93bc2153de3a7f6",
+      "bytes": 6846,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:16.746022+00:00"
+    },
+    {
+      "filename": "e3e21949c7bbdd0afbf34f3bac994fa14a897e63fbd904866d0fa89dc3a9704d.json",
+      "sha256": "09b94c8f65b3119e691cc801c3ecbaa18b2fb95d9415dcf600e5afa80ac03360",
+      "bytes": 16494,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL1966.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:12.578921+00:00"
+    },
+    {
+      "filename": "e44b24504a9e812a5c5d5a1efa1a7be9d70ec033fa7c53b7971d2fae63c6ce35.json",
+      "sha256": "f491d9754f86e2ad888172b31eab1300a509a5a117b065b5bd649b40324a3c8b",
+      "bytes": 13974,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:18.521848+00:00"
+    },
+    {
+      "filename": "e49d6f2809786b8f3375072a5248d47beb0d6b2e82e33ecf3adccc410efedfb8.json",
+      "sha256": "98a7a00e25f578de35a2152b5e2cd6a11f2b8ce525b615599297b97e7d2f634c",
+      "bytes": 196,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 404,
+      "fetched_at": "2026-12-22T14:31:57.866024+00:00"
+    },
+    {
+      "filename": "e4b0505bd7dcac8136ac73b909055be37e7a13d4db1ba066a8612bc6ff025df9.json",
+      "sha256": "302811e8f79c2b89d1c64ce6ae3273ffd1fe700be3d1f69d1f9a5ebe4cd21475",
+      "bytes": 896,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:26.280720+00:00"
+    },
+    {
+      "filename": "e4d52d958558c986ad4766ecef5613e904c0b8a3d909d3371b3c993382505d70.json",
+      "sha256": "d7923904991a92908989b83d4330099cef8107b148e6031759a4a499fa7254ab",
+      "bytes": 4520,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:20:51.250796+00:00"
+    },
+    {
+      "filename": "e53c31d78714eed17e4ff4a44c24684a38d9acf57af5c085798102a9a410ba87.json",
+      "sha256": "0f9ff60c97e47e0d82cc5ada5e3b0bba13cc7770ef14895b717e0243d038132a",
+      "bytes": 31991,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:38.500102+00:00"
+    },
+    {
+      "filename": "e5b43575e8c3e9b190e2e50e80b799804f8f4a88236779e72c22bba59d0640cb.json",
+      "sha256": "ce3b6c06619f486880312faee403e5ee496a58b86247c883cb1d21c64531b3b4",
+      "bytes": 432,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:50:56.724232+00:00"
+    },
+    {
+      "filename": "e5ed5630e6ebdb4396deda08c1dc284a036cb7703ad95b992aaea48733abe34f.json",
+      "sha256": "b769b3073662ffc26acbc88a364bfce1c125d85ca414dea546742e8ff94866cb",
+      "bytes": 6966,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/molecule.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:26:05.499402+00:00"
+    },
+    {
+      "filename": "e77f475ab0a6579cd44ece1870ee2583ae12493de866acea1f29177abcaf6a35.json",
+      "sha256": "02d550e227dcfac4cf0c060b6e9fb45ea564ebfa2bad615442f428e8174b2b9d",
+      "bytes": 2666,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:18.595330+00:00"
+    },
+    {
+      "filename": "e7a364b9bf5580a9c65edf23ef6b33d88fb54d84be2bddb68b3153a462d93830.json",
+      "sha256": "0f40a1679dc14b9af1f5f7a1d9e373a2fdd40b49d505f2c4a152ba017467f7eb",
+      "bytes": 257,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:50.924421+00:00"
+    },
+    {
+      "filename": "e8e558ac28e0c185461a377b03a16545fc3936ecde76d068d188909d061105f8.json",
+      "sha256": "c87e8fc73abea90cb633cce326dfffbd93677dc2d2d5a0dd3661f326a907bcc1",
+      "bytes": 196,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 404,
+      "fetched_at": "2026-12-22T14:29:54.513602+00:00"
+    },
+    {
+      "filename": "e8ed623300ff672ce17f4f7626545d377380848850a4f5221a4b5aee108072fb.json",
+      "sha256": "75d12a1fd04ae2696f9698d58a24f81b7ced4d31e92eb7b19a734aebf97c256a",
+      "bytes": 133,
+      "source": "https://clinicaltrials.gov/api/v2/studies",
+      "host": "clinicaltrials.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:17.579013+00:00"
+    },
+    {
+      "filename": "ec47ce43e082e6be7d697951e4373f1b8b2818359610e231f54f7bd8afb31747.json",
+      "sha256": "829c4d8a6104d9f80365d7220dd12e5727a64000b6c3d13f747263918910633c",
+      "bytes": 104012,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL1862;CHEMBL267;CHEMBL3234;CHEMBL3905.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:56.363285+00:00"
+    },
+    {
+      "filename": "ed09c121323b9fb01c46e5c9d567c724b457746b08e517fcdecfe2d0a5412ae3.json",
+      "sha256": "66f5b5c5a97c2f7a3cad729551fae4b2bfd88cbbe244efbfd8122a5a1d2fab29",
+      "bytes": 2614,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:13.064234+00:00"
+    },
+    {
+      "filename": "eee8e6aa09fe106e9b87a67ec12e6017d824132920e65443f75c043cc4e507d5.json",
+      "sha256": "413331d38baa9e8c5608df511ddccc562bfc7ef75ced7da0cf755e427c70c7c4",
+      "bytes": 4407,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:51:06.860079+00:00"
+    },
+    {
+      "filename": "f05a49e1b2fb14b94b76ff2919760c2ebcf3d5a853eeb98465ad348334540f3b.json",
+      "sha256": "17c5b0f497ccfa3eb6655bbc0965ef680083d7f7ebdd427f0cd5648db3bb3359",
+      "bytes": 238,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:48.449369+00:00"
+    },
+    {
+      "filename": "f18b2aa607a382f2a792fd4344b5651677d74598621533706fb376edc8cacec9.json",
+      "sha256": "51424f20428c109ed8497b4e82bb045c69b04ffb49bd36b3569fb109537064ed",
+      "bytes": 31216,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:07.785684+00:00"
+    },
+    {
+      "filename": "f2cc0259742456c369cb4f13fb232a3a48513f17b09964b63ddebce1e3b0c4e8.json",
+      "sha256": "f0f8c5753d75b34d45cd21d3007c6817e5ad79aceb610b26f5f7fd5f76785f9c",
+      "bytes": 479,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:48:53.739672+00:00"
+    },
+    {
+      "filename": "f31a1d7979bae5c2b332a246d4355baab2755114a0a82f6ecbe51b83741d0e77.json",
+      "sha256": "fae7fc69e893e65a710394739a632b6ecbfd29a397da7f450bbf0b50426d1606",
+      "bytes": 237,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:43.245378+00:00"
+    },
+    {
+      "filename": "f3b636be00c9825a640e7200ddb650e02f240f912f8e4af37fdc209ca3e27f24.json",
+      "sha256": "327c73f918d415a284dc2e1dc2ee1737b8ce5dc138e2d821169b3b6db7751c7d",
+      "bytes": 17810,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL2094253.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:23:17.580004+00:00"
+    },
+    {
+      "filename": "f68ec9e9df5bcf16256f31d5993ae4238bd8093de37959b8f9310748144963a7.json",
+      "sha256": "e9159b9506a3883a428fa65525df8f27f1c990ef548dee428c6bd6b5fe274ba3",
+      "bytes": 70667,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/target/set/CHEMBL1293229;CHEMBL1961792;CHEMBL1966;CHEMBL2047;CHEMBL4879430;CHEMBL5002.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:52.660374+00:00"
+    },
+    {
+      "filename": "f711440b3856c68a08f1dbef384d0738c23190ff625bf3ffeffd4fe8d83611c1.json",
+      "sha256": "89ad061fbd059e40e2167425691564440634ac08d16c622dc76d101e8cb3e7cf",
+      "bytes": 479,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:18.210578+00:00"
+    },
+    {
+      "filename": "f7161a9a858e197211c93831f41cbea357ebcd1d31b30bd3d65824d81eb8d884.json",
+      "sha256": "18185f9e9dec6a096a6607d2d332e5432f3b55b7bb6481411caf520e4fa66f75",
+      "bytes": 4403,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:36.451520+00:00"
+    },
+    {
+      "filename": "f7247659cb53dfeab9e22016e0fc1c2ed143174f8625d1ce7126dc1ec6bb1364.json",
+      "sha256": "822fb5f59b6669f0844db4ede3ff2f6c92c91cb6d707ff57e0807eec89628555",
+      "bytes": 196,
+      "source": "https://api.fda.gov/drug/label.json",
+      "host": "api.fda.gov",
+      "status_code": 404,
+      "fetched_at": "2026-12-22T14:31:35.352425+00:00"
+    },
+    {
+      "filename": "f7b26b00a38c979f6951ecaeb532ac78a5119a74499b38bd2edbe89aa5e9ba7d.json",
+      "sha256": "1cc73cc93a8e7135dfaa90a9df908f16c7dcf3570f63f6b15624d221024838d4",
+      "bytes": 128065,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T13:44:42.139732+00:00"
+    },
+    {
+      "filename": "fb09c5b07fcee049273e3bfffed2d8cbfc670a4b61a1165fcf14fccda7bb36f9.json",
+      "sha256": "4739ce5a7d6d53982949692f7edc515670fd871cfc7d9668fcdbe6e0e4085f39",
+      "bytes": 238,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/mechanism.json",
+      "host": "www.ebi.ac.uk",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:21:35.992536+00:00"
+    },
+    {
+      "filename": "fb3d5b5e9612117d1842810365ace6d42d10bc6604440fc8ea00a3a593a2abfa.json",
+      "sha256": "65802c27e97a9ad875a511f922b26e618c980c5277239535d19c62e6ca4e06dc",
+      "bytes": 250,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:32:51.742922+00:00"
+    },
+    {
+      "filename": "fb478cbde2c772f3ca94c7c318ddca49619cf03770194e1b946b6b924e366bae.json",
+      "sha256": "350477c0714399a2a2e1b9e9bdbfc21716c27251bf77ef78d9b3597f88fbc921",
+      "bytes": 479,
+      "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "host": "eutils.ncbi.nlm.nih.gov",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:10.049622+00:00"
+    },
+    {
+      "filename": "fd455a256af0b9aad881e2b9916a2449cecff408f64dd9aaf2d545a49724b1bf.json",
+      "sha256": "3d5e5da5dd30f71db367848317f69d10c937039ba2559622a7db7d9d455eb3e2",
+      "bytes": 43930,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-17T14:02:35.196695+00:00"
+    },
+    {
+      "filename": "fe8a2b8ea95939f40028d69fff61398872256acf133c0c44a6b8f2837bc492a7.json",
+      "sha256": "ff4410c5d65729d1f942b27961cc769d7588a26ab419b12d62433fabde5f8bea",
+      "bytes": 256,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T12:49:15.343485+00:00"
+    },
+    {
+      "filename": "ffda2dd995c7eca22081a40a27105573de526a7d39d9fce1df697dcabf7b2054.json",
+      "sha256": "25d37e426684528552390c845d90bd7c245f7429c652d4b470dd35547768ffa6",
+      "bytes": 680,
+      "source": "https://api.platform.opentargets.org/api/v4/graphql",
+      "host": "api.platform.opentargets.org",
+      "status_code": 200,
+      "fetched_at": "2026-12-22T14:31:33.013911+00:00"
+    }
+  ]
+}
