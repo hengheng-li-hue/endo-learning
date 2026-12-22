@@ -1,4 +1,23 @@
-"""EndoSafe-Agent Eval Harness 包（端到端评测契约、消融臂、双层引用验真、Rubric 裁判与误差归因）。"""
+"""EndoSafe-Agent Eval Harness 包（端到端评测契约、4 档消融臂、2-Tier 外部引用验真、Rubric 裁判与误差归因）。"""
+from .arms import (
+    ALL_ARMS,
+    BARE_SYSTEM_PROMPT,
+    PUBMED_RAG_SYSTEM_PROMPT,
+    TOOL_NO_GUARDRAIL_SYSTEM_PROMPT,
+    load_eval_records,
+    run_eval_arm,
+    run_eval_batch,
+    save_eval_records,
+)
+from .citation_verifier import (
+    build_entity_match_terms,
+    extract_report_citations,
+    summarize_citation_checks,
+    verify_fda_set_id_external,
+    verify_nct_external,
+    verify_pmid_external,
+    verify_report_citations,
+)
 from .schema import (
     ArmMetrics,
     BenchCase,
@@ -13,14 +32,29 @@ from .schema import (
 )
 
 __all__ = [
+    "ALL_ARMS",
     "ArmMetrics",
+    "BARE_SYSTEM_PROMPT",
     "BenchCase",
     "CitationVerificationDetail",
     "ErrorTaxonomyCode",
     "EvalArm",
     "EvalRunRecord",
     "MetricCI",
+    "PUBMED_RAG_SYSTEM_PROMPT",
     "RubricScore",
+    "TOOL_NO_GUARDRAIL_SYSTEM_PROMPT",
+    "build_entity_match_terms",
+    "extract_report_citations",
     "load_benchmark_cases",
+    "load_eval_records",
+    "run_eval_arm",
+    "run_eval_batch",
     "save_benchmark_cases",
+    "save_eval_records",
+    "summarize_citation_checks",
+    "verify_fda_set_id_external",
+    "verify_nct_external",
+    "verify_pmid_external",
+    "verify_report_citations",
 ]
