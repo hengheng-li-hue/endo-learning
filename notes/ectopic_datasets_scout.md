@@ -64,5 +64,37 @@ HECA 主图谱（313,527 细胞）仅涵盖**在位内膜（eutopic endometrium�
 
 1. **第 3 周（纯本机轻量工程周，不开 Colab）**：先基于本周落盘的在位分泌期 DEG + `woi_protective_genes.csv` 跑通 `src/drug_repurposing.py`（Sirota 反转打分 + FS3 保生育惩罚 v0.1）与 `src/clients/` 四大生物数据库客户端（Open Targets / ChEMBL / PubMed / ClinicalTrials.gov）。
 2. **双隔室升级阶段（Colab 51G + 5 TB Drive）**：
-   - 优先从 **JAX Portal (`GSE179640`, Tan 2022)** 下载现成 `.h5ad` 存入 Drive `/content/drive/MyDrive/endo-learning/data/raw/ectopic/`，快速提取「异位病灶 vs 在位/正常腹膜」上调特征；
-   - 再补充组装 **`GSE213216` (Fonseca 2023)** 的巧囊/腹膜病灶与正常腹膜/正常卵巢对照组，形成「**打击异位病灶（正向加分）+ 保护在位着床窗与卵巢（负向惩罚）**」的双隔室闭环。
+   - 优先从 **NCBI GEO (`GSE179640`, Tan 2022)** 下载仅 `758.5 MB` 的 `GSE179640_RAW.tar` + `series_matrix` 存入 Drive `/content/drive/MyDrive/endo-learning/data/raw/ectopic/`，在 Colab 51G 快速组装配对 `.h5ad` 并提取「异位病灶 vs 在位/正常腹膜」上调特征；
+   - 再补充下载 **`GSE213216` (Fonseca 2023)** 的 `GSE213216_RAW.tar`（`15.68 GB`），获取巧囊/腹膜病灶与正常腹膜/正常卵巢对照组，形成「**打击异位病灶（正向加分）+ 保护在位着床窗与卵巢（负向惩罚）**」的双隔室闭环。
+
+---
+
+## 四、W06 周一前实测直链验收（2027-01-03 踩点结果，Colab 51G 直接开跑）
+
+> **踩点关键避坑**：实测发现 **`https://singlecell.jax.org/datasets/endometriosis-2022` 当前存在 TLS/SSL 证书主机名不匹配故障**（`SSLCertVerificationError`），且 `Tan 2022` 与 `Fonseca 2023` 均未托管于 CZ CELLxGENE Discover（已通过 `/curation/v1/collections` API 实测确认）。因此 **W06 周一统一走 NCBI GEO 官方 HTTPS 直链**，零鉴权、稳定高速。
+
+| 数据集 | 资产类型 | 实测可用直链（HTTP 200） | 实测大小 / 备注 |
+| :--- | :--- | :--- | :--- |
+| **Tan 2022 (`GSE179640`)** | 原始 10x 计数包 | `https://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179640/suppl/GSE179640_RAW.tar` | **`758.5 MB`**（Last-Modified `2024-02-14`，Colab 秒下！） |
+| **Tan 2022 (`GSE179640`)** | 样本临床元数据 | `https://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179640/matrix/GSE179640_series_matrix.txt.gz` | HTTP 200（解析 `patient / tissue / lesion_type / cycle`） |
+| **Tan 2022 (`GSE179640`)** | 类器官 Hashing 映射 | `https://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179640/suppl/GSE179640_organoid_cellhashing_mapping.xls.gz` | HTTP 200（筛选活检组织时用于识别/剔除类器官） |
+| **Tan 2022 (`GSE179640`)** | 官方分析代码 | `https://github.com/TheJacksonLaboratory/endometriosis-scrnaseq` | HTTP 200（参考细胞亚群 Marker 注释口径） |
+| **Fonseca 2023 (`GSE213216`)** | 原始 10x 计数包 | `https://ftp.ncbi.nlm.nih.gov/geo/series/GSE213nnn/GSE213216/suppl/GSE213216_RAW.tar` | **`16,056.1 MB`（~15.68 GB）**（直入 5 TB Drive `/data/raw/ectopic/`） |
+| **Fonseca 2023 (`GSE213216`)** | 样本临床元数据 | `https://ftp.ncbi.nlm.nih.gov/geo/series/GSE213nnn/GSE213216/matrix/GSE213216_series_matrix.txt.gz` | HTTP 200（精准区分 Endometrioma / Peritoneal / Eutopic / Normal Ovary / Normal Peritoneum） |
+| **Fonseca 2023 (`GSE213216`)** | 官方仓库与文档页 | `https://github.com/lawrenson-lab/AtlasEndometriosis` · `https://lawrenson-lab.github.io/AtlasEndometriosis` | 均 HTTP 200 |
+| **W07 预告：正常人卵巢图谱** | CZ CELLxGENE `.h5ad` | Collection `6686ada5-43a8-40b6-9a05-6894503606db`（*Sci Adv* 2024, `doi:10.1126/sciadv.adm7506`, 3 套）与 `2902f08c-f83c-470e-a541-e463e25e5058`（Fan *Nat Commun* 2019, `doi:10.1038/s41467-019-11036-9`） | 已在 CELLxGENE Discover API 实测在线，W07 直接一键拉 `.h5ad` 建卵巢保护基线 |
+
+### W06 周一 Colab 51G 开工一键下载指令预留
+```bash
+mkdir -p /content/drive/MyDrive/endo-learning/data/raw/ectopic/{tan2022,fonseca2023}
+# 1) 先下 Tan 2022（758.5 MB，1 分钟内搞定，周一上午即刻出异位 vs 在位原型）
+curl -fL -C - -o /content/drive/MyDrive/endo-learning/data/raw/ectopic/tan2022/GSE179640_RAW.tar \
+  https://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179640/suppl/GSE179640_RAW.tar
+curl -fL -o /content/drive/MyDrive/endo-learning/data/raw/ectopic/tan2022/GSE179640_series_matrix.txt.gz \
+  https://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179640/matrix/GSE179640_series_matrix.txt.gz
+# 2) 再下 Fonseca 2023（15.68 GB，断点续传直存 5 TB Drive）
+curl -fL -C - -o /content/drive/MyDrive/endo-learning/data/raw/ectopic/fonseca2023/GSE213216_RAW.tar \
+  https://ftp.ncbi.nlm.nih.gov/geo/series/GSE213nnn/GSE213216/suppl/GSE213216_RAW.tar
+curl -fL -o /content/drive/MyDrive/endo-learning/data/raw/ectopic/fonseca2023/GSE213216_series_matrix.txt.gz \
+  https://ftp.ncbi.nlm.nih.gov/geo/series/GSE213nnn/GSE213216/matrix/GSE213216_series_matrix.txt.gz
+```

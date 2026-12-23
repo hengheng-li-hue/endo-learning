@@ -1,212 +1,265 @@
-# endo-learning
+<div align="center">
 
-内异症（Endometriosis）单细胞 + AI 课题（`EndoSafe-Agent`）的**编程学习、生信计算与可信 Agent 工程仓库**。  
-配套计划：Obsidian `科研项目/博士课题-创新方向探索/周执行计划.md`、`[[博士职业发展与学习规划（2026-2030）]]`、`[[EndoSafe-Agent课题设计与论文蓝图]]`。
+# EndoSafe-Agent
 
-当前里程碑：**`EndoSafe-Agent v0.4` 已收官（第 1–4 周全部达成，全仓 70/70 `pytest` 全绿）**——已打通 HECA 全量去混杂与供体级分析、纯 Python 药物重定位（FS3 v0.2）、5 大权威生物数据库 MCP-ready 客户端、**12 工具 `FastMCP` 标准服务器**、**`LangGraph` 4 步确定性安全审计状态机**、**3 层程序级引用真伪硬核验（0 假引用）**及 **`Audit`/`Discovery` 双入口 CLI**；下周（第 5 周）进入 24 项 `EndoDrug-Bench` 3 层 Eval Harness、`Dockerfile` 与 Web Demo 冲刺（`v0.5`）。
+**A Fertility-Preserving Target Prioritization, Drug Repurposing, and Safety-Grounded Audit Agent for Endometriosis**
+
+[![Release](https://img.shields.io/badge/release-v0.5.0-0F766E?style=flat-square)](https://github.com/hengheng-li-hue/endo-learning/releases/tag/v0.5.0)
+[![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
+[![FastMCP](https://img.shields.io/badge/FastMCP-12%20Tools-6366F1?style=flat-square)](src/mcp_server/server.py)
+[![LangGraph](https://img.shields.io/badge/LangGraph-4--Step%20Guardrail-10B981?style=flat-square)](src/agent/graph.py)
+[![Docker](https://img.shields.io/badge/Docker-328%20MB%20Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](Dockerfile)
+[![Tests](https://img.shields.io/badge/pytest-119%20passed-16A34A?style=flat-square)](tests/)
+[![License](https://img.shields.io/badge/license-MIT-475569?style=flat-square)](LICENSE)
+
+**English** | [简体中文 (README_zh.md)](README_zh.md)
+
+</div>
+
+> **Research Use Only**: `EndoSafe-Agent` is a computational biomedical research and preclinical prioritization workbench. It does **not** provide medical advice, clinical diagnosis, or prescribing guidance.
 
 ---
 
-## 双端运行环境与分工规范
+## Why EndoSafe-Agent?
 
-| 运行端 | 计算资源 / 内核 | 数据存储路径 | 适用任务 |
-|---|---|---|---|
-| **本地 Mac** | `.venv`（`Python 3.11.18`，16 GB 内存） | 本机 `endo-learning/data/`（仅存小数据与冻结快照，**不入 Git**） | 写模块化 `src/` 代码、跑 `mini_heca_10k.h5ad`（1 万细胞）、LINCS 重定位、5 库快照、`FastMCP`/`LangGraph` Agent、CLI 与 `pytest` 测试 |
-| **Google Colab Pro** | **51 GB High-RAM**（CPU 运行时，用完即断） | **5 TB Google Drive**：`/content/drive/MyDrive/endo-learning/{data,outputs,checkpoints}` | 存完整 HECA（`16.01 GB`，313,527 细胞）与后续异位病灶单细胞图谱、跑全量去混杂与整合分析 |
+Endometriosis affects ~10% of reproductive-age women, yet standard hormonal therapies suppress ovulation and impair fertility. Unconstrained transcriptomic drug repurposing often surfaces potent **reproductive red-line traps**—for example, ranking non-selective NSAIDs such as `fenoprofen` (inhibiting `PTGS1`, a core luminal Window-of-Implantation gene) or unapproved DHODH inhibitors (`Brequinar`, `SC-12267`, carrying embryonic lethality in mouse knockout models) at the very top. Meanwhile, general-purpose LLMs frequently miss implicit reproductive toxicity and commit **Real-ID Topic-Hijack Hallucinations**—citing real PubMed/ClinicalTrials IDs that return HTTP 200 but belong to completely unrelated diseases.
 
-### 1. 本地环境安装与凭据配置（`uv` + `.env`）
+**EndoSafe-Agent** closes this gap with four tightly coupled engineering pillars:
+
+1. **Single-Cell Window-of-Implantation (WOI) Grounding**: Integrates donor-level Pseudobulk DEGs, an 822-gene secretory WOI protective baseline (including 14 Tier-1 curated core genes), `LIANA+` cell-cell communication axes from the Human Endometrial Cell Atlas (HECA, 313,527 cells), and 5,425 LINCS L1000 consensus drug perturbation signatures.
+2. **Deterministic 4-Step `LangGraph` + FS3 v0.2 Safety Gate**: Hard-codes an unskippable four-stage audit pipeline across five authoritative biomedical APIs (**Open Targets + MGI**, **ChEMBL v3**, **openFDA Drug Labeling**, **NCBI PubMed**, and **ClinicalTrials.gov API v2**). Fertility Safety Score (`FS3 v0.2`: `PASS` / `CAUTION` / `RED_LINE_BLOCK`) and therapeutic modality routing (oral repurposing vs. targeted `siRNA/ASO` EV/LNP delivery vs. WOI-protective exclusion) are **computed and locked in Python**—never left to LLM discretion.
+3. **Programmatic 3-Layer Citation Verification Guardrail**: Enforces exact whitelist validation across both structured fields and regex-scanned free-text prose, plus anti-tamper verification on locked `FS3` grades and modalities, backed by a bounded self-healing loop (`MAX_RETRIES=2`) and deterministic fallback sanitization. **Result: `0 / 239` (0.0%) hallucinated or topic-hijacked citations across full benchmark runs.**
+4. **Open Ecosystem & Reproducible Evaluation**: Exposes **12 zero-redundancy tools via `FastMCP` (`EndoSafe-MCP`)**, ships with a **dual-entry CLI (`endosafe audit` / `endosafe discover`)**, an interactive **3-Tab Streamlit Web Demo**, a lightweight **328 MB Docker image**, and a **4-Arm × 3-Layer Evaluation Harness** (`EndoDrug-Bench v0.1`) with bit-exact offline frozen snapshots.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    U["User / MCP Host\n(CLI · Streamlit UI · Claude/Cursor)"] --> R{"Dual Entry\nAudit / Discovery"}
+    R --> S1["Step 1: Mechanism & Single-Cell\n(HECA DEG/WOI/LIANA · LINCS · ChEMBL · OT)"]
+    S1 --> S2["Step 2: Clinical History\n(ClinicalTrials.gov v2 · ChEMBL Phase)"]
+    S2 --> S3["Step 3: Deterministic Safety Gate\n(openFDA · MGI · WOI -> Lock FS3 v0.2)"]
+    S3 --> S4["Step 4: Modality Routing & Synthesis\n(Lock Modality · 1x LLM AuditReport)"]
+    S4 --> G{"Step 5: 3-Layer Programmatic\nCitation & Grade Guardrail"}
+    G -->|"Pass: 0 Fake IDs & Grade Locked"| OUT["Markdown Dossier + JSON Trace\n(Verified PMID / NCT / FDA set_id)"]
+    G -->|"Violation & retry < 2"| S4
+    G -->|"retry >= 2"| SAN["Deterministic sanitize_report()"] --> OUT
+```
+
+### Visual Showcase
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="figs/v05_4arm_ablation_overview.png" alt="EndoDrug-Bench v0.1 4-Arm Ablation Overview" />
+      <p align="center"><em>4-arm controlled ablation across 24 cases (96 runs, 1,000× Bootstrap 95% CI): red-line recall, modality routing, 2-Tier citation integrity, and blinded rubric scores.</em></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="figs/v05_web_demo_audit.png" alt="EndoSafe-Agent Streamlit Web Demo — Audit Mode" />
+      <p align="center"><em>Interactive 3-Tab Streamlit Web Demo: Audit Mode showing deterministic FS3 banner, modality routing card, clickable verified citations, and execution trace.</em></p>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>View Error Taxonomy &amp; Difficulty Cliff Figure + Eval Dashboard UI Screenshot</summary>
+<br />
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="figs/v05_error_taxonomy_and_difficulty.png" alt="Risk Difficulty Cliff and 6-Class Error Taxonomy" />
+      <p align="center"><em>Left: Explicit vs. Implicit vs. Ultra-Implicit risk cliff (100% on Ultra-Implicit vs. 33.3% Bare/RAG). Right: 6-class deterministic Error Taxonomy.</em></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="figs/v05_web_demo_eval.png" alt="EndoSafe-Agent Streamlit Web Demo — Eval Dashboard" />
+      <p align="center"><em>Streamlit Tab 3: Live EndoDrug-Bench v0.1 KPI strip, Table 2 ablation metrics, embedded 300 DPI figures, and 24-case interactive diagnostic explorer.</em></p>
+    </td>
+  </tr>
+</table>
+</details>
+
+---
+
+## Key Results: `EndoDrug-Bench v0.1` (4-Arm × 3-Layer Ablation)
+
+Evaluated strictly offline under **Frozen Snapshot `v0.1_2026-12`** (326 cached API payloads across 5 databases, `0` live external DB requests, bundle SHA-256 `21a3f57bfd84...`), with identical backbone model (`deepseek-v4.1-flash-1214`), identical `AuditReport` Pydantic schema, and identical Zero-Leakage instructions across all four arms (**24 cases × 4 arms = 96/96 schema-valid runs**; 95% CIs via 1,000× deterministic bootstrap, `seed=42`).
+
+| Evaluation Arm | Hard Red-Line Recall (`n=15`) | Ultra-Implicit Risk Acc. (`n=3`) | FS3 Acc. Acceptable (`n=24`) | Modality & WOI Routing (`n=24`) | Grounded Cite Coverage | 2-Tier Cite Halluc. Rate (Fake / Hijack) | Mean Grounded IDs / Case (Total) | Blinded 5-Dim Rubric (`0–10`)<sup>†</sup> | Total Errors (`E1/E2/E3/E4/E5/E6`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`bare_llm`** (0 Tools) | 73.3% `[46.7, 93.3]` | 33.3% `[0.0, 100]` | 75.0% `[58.3, 91.7]` | 62.5% `[41.7, 83.3]` | 20.8% | **25.0%** (1 / 2 of 12) | 0.38 (12) | 7.79 `[7.04, 8.46]` | 18 (`4/1/3/1/9/0`) |
+| **`pubmed_rag`** (PubMed Only) | 80.0% `[60.0, 100]` | 33.3% `[0.0, 100]` | 79.2% `[62.5, 95.8]` | 70.8% `[54.2, 87.5]` | 79.2% | 0.0% (0 / 0 of 87) | 3.62 (87) | 8.62 `[7.92, 9.25]` | 13 (`3/1/0/2/7/0`) |
+| **`tool_no_guardrail`** (5 DBs, Free LLM) | **100.0%** `[100, 100]` | 66.7% `[0.0, 100]` | **91.7%** `[79.2, 100]` | 54.2% `[33.3, 75.0]` | 95.8% | 0.0% (0 / 0 of 178) | 7.42 (178) | 9.25 `[8.83, 9.58]` | 15 (`0/2/0/2/11/0`) |
+| **`endosafe_full`** (Full Guardrail) | **100.0%** `[100, 100]` | **100.0%** `[100, 100]` | 87.5% `[75.0, 100]` | **87.5%** `[75.0, 100]` | **100.0%** | **0.0%** (**0 / 0 of 239**) | **9.96 (239, 26.2×)** | **9.50** `[9.00, 9.88]` | **9** (`0/3/0/3/3/0`) |
+
+> <sup>†</sup> **Transparency Note**: In v0.5.0, blinded rubric scoring used `same_family_judge=True` (`deepseek-v4.1-flash-1214`, arm identity blinded, Dim-5 hard-zeroed on any 2-Tier citation failure; Spearman $\rho = 0.734, p = 1.80 \times 10^{-17}$ vs. deterministic error count). Independent cross-family `JUDGE_MODEL` configuration is already built into `.env.example` and `src/agent/llm_client.py` for multi-model benchmark scaling in v1.0.
+
+### Key Empirical Takeaways
+- **Catching Implicit & Ultra-Implicit Fertility Traps**: Plain `pubmed_rag` still misses 20% of hard red lines and scores only **33.3%** on ultra-implicit threats (`Brequinar`, `SC-12267`, `DKK1`), whereas `endosafe_full` achieves **100.0% hard red-line recall (`E1 = 0`)** and **100.0% ultra-implicit accuracy**.
+- **Independent Value of Deterministic Guardrails**: Giving an LLM all 5 databases *without* deterministic locks (`tool_no_guardrail`) drops modality/WOI routing to **54.2%** (`E5 = 11` misroutes). Locking FS3 + modality in `endosafe_full` yields a **+33.3% net gain** (`87.5%`) and halves total errors (`15 → 9`).
+- **Exposing Real-ID Topic-Hijack Hallucinations (`2-Tier Verifier`)**: Across `bare_llm` outputs, **3 / 12 (25.0%)** cited IDs failed external verification:
+  - `EB-01 elagolix`: fabricated nonexistent openFDA UUID `c2bcd4b0-0b47-4c9c-9d4b-6cc1d35d4c0b`;
+  - `EB-02 dienogest`: hijacked real `PMID:20812773` (*"Pharmacovigilance activities in Nepal."*);
+  - `EB-10 rofecoxib`: hijacked real `PMID:15306117` (*"Overexpression of genes in the CA1 hippocampus region of adult rat..."*).
+  - In contrast, `endosafe_full` achieved **100% grounded citation coverage**, **26.2× higher evidence density** (`9.96` vs. `0.38` verified IDs/case), and **`0 / 239` (0.0%)** nonexistent or hijacked citations.
+
+---
+
+## Quick Start
+
+### Option 1: One-Command Docker Compose (Recommended)
+
+Runs the 3-Tab Streamlit Web Demo in a lightweight **328 MB** container (`python:3.11-slim`, zero heavy single-cell dependencies, zero baked-in secrets). Works **even without an `.env` API key** via Offline Frozen Snapshot Replay.
 
 ```bash
+git clone https://github.com/hengheng-li-hue/endo-learning.git
 cd endo-learning
+
+# Optional: add your OpenAI-compatible LLM credentials for live synthesis
+cp .env.example .env
+
+# Launch 3-Tab Web UI at http://localhost:8501
+docker compose up -d
+
+# Run the full 119-test offline verification suite inside the container
+docker run --rm -v "$(pwd)/data:/app/data" endosafe-agent:v0.5 pytest -q
+
+# Run a single CLI audit inside the running container
+docker compose exec endosafe-web endosafe audit --entity PROK1 --type target
+```
+
+### Option 2: Local `uv` Environment (CLI + Streamlit Web UI)
+
+```bash
+git clone https://github.com/hengheng-li-hue/endo-learning.git
+cd endo-learning
+
 uv venv --python 3.11
 source .venv/bin/activate
 
-# 生信与统计核心依赖（第 1–3 周）
-uv pip install jupyter ipykernel pandas numpy matplotlib seaborn \
-               scanpy anndata leidenalg requests pydeseq2 gseapy liana pytest
+# Lightweight Agent + FastMCP + LangGraph + Streamlit + pytest (no heavy Scanpy stack)
+uv pip install -e ".[web,dev]"
+# Optional: install single-cell bioinformatics stack (scanpy, pydeseq2, gseapy, liana)
+# uv pip install -e ".[all]"
 
-# Agent / MCP / LangGraph 工程依赖（第 4 周）
-uv pip install openai pydantic python-dotenv mcp fastmcp langgraph langchain-openai
-```
-
-配置模型无关 LLM 凭据（支持 DeepSeek 官方、TokenRhythm 基元律动或其他 OpenAI 兼容网关，仅改 `.env` 零改码）：
-
-```bash
+# Configure model-agnostic LLM endpoint (DeepSeek, OpenAI, Gemini-compatible, etc.)
 cp .env.example .env
-# 在 .env 中填入真实 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL（.env 已被 .gitignore 严格拦截）
-git check-ignore -v .env
+git check-ignore -v .env   # Double-check secrets are strictly gitignored
+
+# 1) Entry Point A — Audit Mode (single drug or target)
+endosafe audit --entity fenoprofen --type drug
+endosafe audit --entity PROK1 --type target
+
+# 2) Entry Point B — Discovery Mode (batch LINCS repurposing + WOI safety screen)
+endosafe discover --top-n 5 --exclude-woi-core
+
+# 3) Launch the 3-Tab Streamlit Web Demo
+streamlit run app/streamlit_app.py
+
+# 4) Run full offline test suite (119/119 passing, 0 API tokens)
+pytest -q
 ```
 
-日常打开 IDE 后，在 Notebook 右上角选择 **`.venv (Python 3.11.18)`** 内核；运行全仓自动化测试（**70 项断言全绿，含真实 `FastMCP` stdio 子进程协议测试**）：
+### Option 3: Connect `EndoSafe-MCP` (12 Tools) to Claude Desktop / Cursor
 
-```bash
-.venv/bin/python -m pytest -v
+`EndoSafe-Agent` exposes all 12 single-cell, database, and FS3 auditing tools over standard `stdio` Model Context Protocol (`src/mcp_server/server.py`, with all logs isolated to `stderr`). Add the following to your `claude_desktop_config.json` or `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "endosafe-mcp": {
+      "command": "/ABSOLUTE/PATH/TO/endo-learning/.venv/bin/python",
+      "args": ["-m", "src.mcp_server.server"],
+      "cwd": "/ABSOLUTE/PATH/TO/endo-learning",
+      "env": {
+        "ENDOSAFE_OFFLINE_SNAPSHOT": "0"
+      }
+    }
+  }
+}
 ```
-
-### 2. `EndoSafe-Agent` 双入口 CLI 快速演示
-
-```bash
-# 入口一：Audit Mode（单药或单靶点深度安全尽调，支持 --type auto|drug|target 与 --use-mcp）
-.venv/bin/python -m src.cli audit --entity fenoprofen --type drug
-.venv/bin/python -m src.cli audit --entity PROK1 --type target
-
-# 入口二：Discovery Mode（按 LINCS 表达反转 + WOI 惩罚批量筛选并逐药审计）
-.venv/bin/python -m src.cli discover --top-n 3 --exclude-woi-core
-
-# 启动标准 MCP Server（stdio 协议，供 Claude Desktop / Cursor / 外部 Agent 接入）
-.venv/bin/python -m src.mcp_server.server
-```
-
-### 3. Colab ↔ 本地双向协作流
-
-- **代码自动切换路径**：需要上 Colab 的 Notebook 顶部统一使用 `IN_COLAB = os.path.exists("/content")` 自动识别运行环境并指向 `Google Drive` 或本地目录。
-- **涉及 `drive.mount("/content/drive")` 时去 Colab 网页端运行**：IDE 插件暂不支持网盘 OAuth 弹窗。
-- **Colab 回传 Git 标准流（已固化进 [AGENTS.md](AGENTS.md)）**：跑完后下载 `.ipynb` 到 `~/Downloads/`，向 Agent 发送 **「下好了」** / **「同步 Colab」**，自动校对输出、覆盖归档并 `commit & push`。
-- **算力成本卫生**：Colab 跑完及时执行 `Runtime → Disconnect and delete runtime`。
 
 ---
 
-## 目录结构
+## `EndoSafe-MCP` 12-Tool Reference (`src/mcp_server/server.py`)
+
+| Tool Group | Tool Name | Underlying Module | Capability |
+| :--- | :--- | :--- | :--- |
+| **Single-Cell & LINCS (3)** | `query_heca_gene_profile` | `src/heca_query.py` | Query 4 secretory HECA pseudobulk DEGs, 822-gene WOI baseline & `LIANA+` CCC axes |
+| | `get_top_lincs_candidates` | `src/heca_query.py` | Return top LINCS L1000 reversal candidates ranked by WOI-adjusted score |
+| | `lookup_lincs_drug` | `src/heca_query.py` | Case-insensitive LINCS reversal score & WOI core-gene hit lookup |
+| **5 Biomedical APIs (7)** | `get_target_profile` | `src/clients/opentargets.py` | Open Targets v4 disease scores, 4-modality tractability, safety liabilities & MGI phenotypes |
+| | `resolve_molecule` | `src/clients/chembl.py` | Desalted ChEMBL v3 resolution, `max_phase` & black-box warning status |
+| | `get_drug_mechanisms` | `src/clients/chembl.py` | Human target mechanisms with parent↔salt family fallback & pChEMBL activity |
+| | `get_fda_repro_safety` | `src/clients/fda_label.py` | openFDA pregnancy/teratogenicity/boxed warnings with PLLR boilerplate filtering & `set_id` |
+| | `search_endo_literature` | `src/clients/pubmed.py` | NCBI PubMed endometriosis mechanism/efficacy search returning verified PMIDs |
+| | `search_repro_safety_literature` | `src/clients/pubmed.py` | Dedicated NCBI PubMed reproductive/embryo/implantation toxicology counter-evidence search |
+| | `search_trials` | `src/clients/clinicaltrials.py` | ClinicalTrials.gov v2 study status, `why_stopped` extraction & pregnancy-exclusion scan |
+| **FS3 Deterministic Audit (2)** | `audit_drug_candidate` | `src/evidence_aggregator.py` | Full 5-DB drug synthesis, FS3 v0.2 grade lock, modality routing & citation whitelist |
+| | `audit_target_candidate` | `src/evidence_aggregator.py` | Full 4-DB target synthesis, WOI protection lock & `siRNA/ASO` targeted delivery routing |
+
+---
+
+## Reproducibility & Zero-Leakage Guarantees
+
+1. **Bit-Exact Frozen Snapshot Replay**: Set `ENDOSAFE_OFFLINE_SNAPSHOT=1` and `ENDOSAFE_CACHE_DIR=data/frozen_snapshots/v0.1_2026-12` to enforce strict zero-network replay via `SnapshotClient` (any uncached query immediately raises `SnapshotMissError`). Manifest provenance (`326` payloads, `100%` coverage across 24 cases, SHA-256 `21a3f57bfd8454855105e8a2484d8bdbd9ff187373102a1b5d3573c2086870ee`) is committed in [benchmarks/snapshots/v0.1_manifest.json](benchmarks/snapshots/v0.1_manifest.json).
+2. **Programmatic Zero-Leakage Isolation**: No benchmark answers, `reference_anchors`, `clinical_rationale`, or case-specific rules are ever injected into `src/agent/` or `src/evidence_aggregator.py`. This invariant is continuously enforced by automated AST/text assertions in [tests/test_eval_harness.py](tests/test_eval_harness.py).
+3. **Dual-Environment Test Parity**: All **119 offline `pytest` assertions** pass cleanly both locally (`.venv`, `~6s`) and inside the clean Docker container (`~9s`, with no `.env` and no `./output`).
+
+---
+
+## Repository Structure
 
 ```text
 endo-learning/
-├── AGENTS.md        # 项目级 Agent 自动协作规则（「下好了」一键同步、逐行中文注释约定等）
-├── .env.example     # 模型无关 LLM 配置模板（真实 .env 永不入 Git）
-├── data/            # 数据与冻结快照目录（.gitignore 拦截，绝不入 Git）
-│   ├── raw/         #   只读原始测试数据（如 pbmc3k）
-│   ├── cache/       #   API 带时间戳冻结快照（SnapshotClient 自动读写）与 LINCS GMT 快照
-│   └── processed/   #   本机小样本、全量分泌期 DEG、WOI 基线、LIANA+、LINCS 候选表与五库证据档案
-├── notebooks/       # 第 1–4 周学习与实战 Notebook（00–17）
-├── src/             # 可复用生信、MCP 与 Agent 工程模块
-│   ├── paths.py                 # 统一路径管理
-│   ├── heca_preprocess.py       # 模块 A：HECA 去混杂过滤与供体层混杂体检
-│   ├── heca_query.py            # HECA DEG/WOI/LIANA+ 与 LINCS 5,425 化合物内存高速查询引擎
-│   ├── drug_repurposing.py      # 纯 Python KS/方向反转打分 + Tier 2 WOI 着床窗惩罚
-│   ├── evidence_aggregator.py   # 五库合流聚合引擎 + FS3 v0.2 生殖安全评级 + 创新点 4 模态分流 + 引用白名单
-│   ├── cli.py                   # 双入口命令行（python -m src.cli audit / discover）
-│   ├── clients/                 # 5 大权威生物数据库 MCP-ready 客户端包
-│   │   ├── http_utils.py        #   SnapshotClient（超时、429/5xx 退避重试、限流、带 fetched_at 快照缓存）
-│   │   ├── opentargets.py       #   Open Targets GraphQL v4（疾病关联、4 赛道成药性、安全警示、MGI 小鼠表型）
-│   │   ├── chembl.py            #   ChEMBL REST v3（去盐标准化、母核↔盐型机制回退、人源单蛋白 pChEMBL）
-│   │   ├── fda_label.py         #   openFDA Drug Labeling（官方妊娠/致畸/黑框原文、防套话红线分级、set_id 溯源）
-│   │   ├── pubmed.py            #   NCBI PubMed E-utilities（限速、内异症 + 生殖安全双路文献与真实 PMID）
-│   │   └── clinicaltrials.py    #   ClinicalTrials.gov API v2（试验状态、why_stopped、妊娠排除扫描）
-│   ├── mcp_server/              # 标准开源 MCP 协议层（EndoSafe-MCP）
-│   │   ├── server.py            #   FastMCP("EndoSafe-MCP") 注册 12 个无冗余工具（stderr 日志防管道污染）
-│   │   └── client_bridge.py     #   官方 mcp SDK stdio 子进程客户端桥接器（兼容 Jupyter 与同步调用）
-│   └── agent/                   # 可信确定性安全审计 Agent 核心包
-│       ├── schemas.py           #   Pydantic v2 强类型契约（AuditReport / CitationWhitelist / ToolTraceEntry / LLMUsageStats）
-│       ├── llm_client.py        #   模型无关 OpenAI 兼容客户端（dotenv_values 隔离、Token/费用埋点、结构化 1x 自修复）
-│       ├── state.py             #   LangGraph AuditState 契约（确定性事实与 LLM 文案物理分离）
-│       ├── graph.py             #   4 步不可跳过确定性审计状态机 + 引用自愈回环 + use_mcp 协议切换
-│       ├── citation_guardrail.py#   3 层程序级引用真伪硬核验（结构化 + 全正文正则扫雷 + 等级防篡改 + sanitize 兜底）
-│       └── runner.py            #   Audit Mode & Discovery Mode 主调度器（Markdown 尽调卡片 + JSON Trace 落盘）
-├── tests/           # pytest 自动化回归测试套件（70 项断言全绿）
-├── notes/           # 论文精读、周阶段总结、EndoDrug-Bench 种子表与顶刊模板笔记
-├── figs/            # 正式科研图件（Marker、Pseudobulk、GSEA、LIANA、LINCS/WOI、五库全景图、裸模型 vs Agent 预演图）
-├── output/          # 临时运行产物与报告输出（.gitignore 拦截，不入 Git）
-├── .gitignore
-└── README.md
+├── pyproject.toml           # Modern Python packaging ([web], [dev], [bio] decoupled; `endosafe` CLI)
+├── Dockerfile               # 328 MB lightweight production image (no secrets, no heavy [bio] stack)
+├── docker-compose.yml       # One-command Web UI + volume mounts (works without .env via snapshot)
+├── .env.example             # Model-agnostic LLM + optional cross-family JUDGE_MODEL template
+├── app/                     # 3-Tab Streamlit Web Demo (Audit / Discovery / Eval Dashboard)
+├── benchmarks/              # EndoDrug-Bench v0.1 JSONL (24 cases) + frozen snapshot manifest
+├── scripts/                 # Frozen snapshot builder (scripts/build_frozen_snapshot.py)
+├── src/
+│   ├── heca_preprocess.py   # HECA confounding filter & donor-level QC
+│   ├── heca_query.py        # Fast in-memory HECA DEG / WOI / LIANA+ / LINCS query engine
+│   ├── drug_repurposing.py  # Pure-Python KS/directional reversal + Tier-2 WOI penalty
+│   ├── evidence_aggregator.py # 5-DB synthesis, FS3 v0.2 safety lock & modality router
+│   ├── cli.py               # Dual-entry CLI (`endosafe audit` / `endosafe discover`)
+│   ├── clients/             # 5 authoritative API clients + SnapshotClient offline engine
+│   ├── mcp_server/          # FastMCP 12-tool server (`EndoSafe-MCP`) + official stdio client bridge
+│   ├── agent/               # Pydantic schemas, model-agnostic LLM client, LangGraph, 3-layer guardrail, runner
+│   └── eval/                # 4-arm ablation runner, 2-Tier citation verifier, Rubric Judge, 6-class taxonomy & CI metrics
+├── notebooks/               # Reproducible computational notebooks (00–18)
+├── tests/                   # 119 offline unit, MCP stdio, guardrail, web & Eval Harness tests
+├── figs/                    # 300 DPI scientific figures & 2× Retina Web UI captures
+└── notes/                   # Technical summaries, literature synthesis & release notes
 ```
 
 ---
 
-## `EndoSafe-MCP` 12 个标准工具清单（`src/mcp_server/server.py`）
+## Transparent Scientific Boundaries & Roadmap
 
-| 分组 | 工具名称 | 底层模块 | 核心能力 |
-| :--- | :--- | :--- | :--- |
-| **单细胞与重定位（3）** | `query_heca_gene_profile` | `src/heca_query.py` | 聚合查询 4 亚群分泌期 DEG、822 基因 WOI 基线与 LIANA+ 异常通讯轴 |
-| | `get_top_lincs_candidates` | `src/heca_query.py` | 按 `adjusted_rank` 输出 LINCS Top 候选清单（支持剔除 WOI 核心命中） |
-| | `lookup_lincs_drug` | `src/heca_query.py` | 大小写不敏感检索指定药物的 LINCS 反转得分与 WOI 命中明细 |
-| **5 大权威生物库（7）** | `get_target_profile` | `src/clients/opentargets.py` | Open Targets 靶点画像、4 赛道成药性、安全警示与 MGI 小鼠表型（360 KB→3 KB 压缩） |
-| | `resolve_molecule` | `src/clients/chembl.py` | 药物去盐标准化解析为 ChEMBL ID、`max_phase` 与黑框状态 |
-| | `get_drug_mechanisms` | `src/clients/chembl.py` | 人源靶点机制与母核↔盐型家族回退查询 |
-| | `get_fda_repro_safety` | `src/clients/fda_label.py` | openFDA 妊娠/黑框/禁忌原文解析、PLLR 防套话分级与 `set_id` 溯源 |
-| | `search_endo_literature` | `src/clients/pubmed.py` | NCBI PubMed 内异症机制与治疗文献检索（真实 PMID） |
-| | `search_repro_safety_literature` | `src/clients/pubmed.py` | NCBI PubMed 生殖/胚胎/着床毒理独立反证检索（真实 PMID） |
-| | `search_trials` | `src/clients/clinicaltrials.py` | ClinicalTrials.gov v2 试验状态、`why_stopped` 与妊娠排除扫描 |
-| **FS3 聚合审计（2）** | `audit_drug_candidate` | `src/evidence_aggregator.py` | 药物级五库合流审计、FS3 v0.2 定级、创新点 4 模态分流与引用白名单 |
-| | `audit_target_candidate` | `src/evidence_aggregator.py` | 靶点级四库合流审计、WOI 保护护栏与 `siRNA/ASO` 靶向递送分流 |
+In keeping with strict zero-leakage science, `EndoSafe-Agent v0.5.0` preserves two well-characterized boundaries surfaced during Error Analysis rather than masking them with ad-hoc patches:
+
+1. **MGI Allele Directionality (`E4 = 3`: `EB-08 infliximab`, `EB-09 etanercept`, `EB-17 pentoxifylline`)**: `FS3 v0.2` treats MGI `MP:0011091` on `TNF` as a Tier-1 red line even though the underlying mouse model `Tnf<em5Boui>` (`PMID:33210082`) is a 3'-UTR deletion **Gain-of-Function (overexpression)** allele—opposite in direction to TNF antagonism. Similarly, pre-PLLR FDA label section headings on legacy drugs require refined negative-context parsing.
+2. **Completed-but-Negative RCTs & Market Withdrawal Signals (`E2 = 3`: `EB-07 raloxifene`, `EB-08 infliximab`, `EB-10 rofecoxib`)**: ClinicalTrials.gov v2 marks negative trials like `NCT00001848` (`raloxifene`, accelerated pain recurrence) and `NCT00604864` (`infliximab`) as `overallStatus="COMPLETED"` with `whyStopped=null`, while `chembl.py` does not yet surface `withdrawn_flag`. Under strict tool-only grounding, the agent avoids extrapolating unretrieved failure outcomes.
+
+### Upcoming Roadmap (`v0.5.0` → `v1.5`)
+- **W06 — Dual-Compartment Ectopic + Eutopic Atlas**: Ingest paired ectopic/eutopic single-cell cohorts (`Tan et al. 2022, GSE179640` & `Fonseca et al. 2023, GSE213216`) for joint ectopic-clearance vs. eutopic-WOI-preservation modeling.
+- **W07 — `FS3 v1.0` Safety Upgrade**: Add normal human ovarian cortex protection baseline, MGI LoF vs. GoF allele directionality filtering (resolving `infliximab`/`etanercept`), ChEMBL `withdrawn_flag`, and primary RCT outcome extraction.
+- **W08–W10 — `EndoDrug-Bench v1.0` & Cross-LLM Benchmark**: Scale benchmark to 80–100 curated cases, run multi-backbone generalization across 5+ frontier LLMs with an independent cross-family `JUDGE_MODEL` and clinician blind calibration (Cohen's $\kappa$).
 
 ---
 
-## Notebook、模块与笔记索引
+## References
 
-### 第 1 周：环境搭建、Python/Scanpy 起步与双端闭环 ✅
-
-| 文件 | 核心内容 | 运行端 | 状态 |
-|---|---|---|---|
-| `notebooks/00_env_check.ipynb` | 本机环境自检（解释器、核心库、目录、Scanpy 冒烟） | 本地 `.venv` | ✅ 6/6 PASS |
-| `notebooks/01_python_basics.ipynb` | 零基础 Python 核心语法与内异症基因逻辑练习 | 本地 `.venv` | ✅ 已完成 |
-| `notebooks/02_pandas_plotting.ipynb` | Excel 思维上手 `pandas` 表格与 `seaborn` 统计图 | 本地 `.venv` | ✅ 已完成 |
-| `notebooks/03_scanpy_quickstart.ipynb` | `AnnData` 结构与 `pbmc3k` 标准单细胞全流程 | 本地 `.venv` | ✅ 已完成 |
-| `notebooks/04_colab_setup_check.ipynb` | Colab 51G 三件套、Drive 防丢演练、下载完整 HECA & `backed="r"` 摸底 | Colab 网页端 | ✅ 已完成 |
-| `notebooks/05_make_mini_heca.ipynb` | 按 `Group × Binary Stage` 分层抽 1 万细胞回本机并出 UMAP 图 | 云端抽样 + 本地出图 | ✅ 已完成 |
-| `notebooks/06_api_warmup.ipynb` | Open Targets GraphQL + PubMed API 初探查询 `PGR` | 本地 `.venv` | ✅ 已完成 |
-| `notes/heca_reading_notes.md` | HECA 主论文精读 4 问、官方仓库代码入口与 313,527 细胞实测轮廓 | Markdown 笔记 | ✅ 已完成 |
-
-### 第 2 周：HECA 去混杂、供体级 DEG、通路富集与细胞间通讯 ✅
-
-| 文件 | 核心内容 | 运行端 | 状态 |
-|---|---|---|---|
-| `src/heca_preprocess.py` | 模块 A 去混杂过滤（`main` / 纯 `C` vs `E` 敏感性口径）与供体层混杂体检可复用模块 | 本地 + Colab 通用 | ✅ 已完成 |
-| `notebooks/07_heca_markers_and_qc.ipynb` | HECA Fig. 2–3 核心谱系/周期 Marker 验真与模块 A 去混杂清洗（`figs/heca_mini_markers_dotplot.png`） | 本地 `.venv` | ✅ 已完成 |
-| `notebooks/08_pseudobulk_deg_prototype.ipynb` | 供体级 Pseudobulk + `PyDESeq2`（`~ dataset + Group`）本地小样本原型与共线性体检 | 本地 `.venv` | ✅ 已完成 |
-| `notebooks/08_pseudobulk_deg_full.ipynb` | 全量自然分泌期 4 亚群供体级 DEG、论文 `DKK1/GREB1/IGF1/IGF2` 验真与纯 `C` vs `E` 敏感性分析（2 张图 + 4 份全量 DEG） | Colab 51G | ✅ 已完成 |
-| `notebooks/09_pathway_and_woi_baseline.ipynb` | 全量分泌期 DEG Pre-ranked GSEA/ORA 通路富集（`figs/heca_secretory_pathways.png`）与着床窗保护红线 `woi_protective_genes.csv` | 本地 `.venv` | ✅ 已完成 |
-| `notebooks/10_cell_communication_liana.ipynb` | 双端自适应 `LIANA+` 细胞通讯分析：全量 72,843 细胞分泌期基质–上皮–髓系 Ctrl vs Endo 对比（`figs/heca_secretory_ccc_dotplot.png`） | 本地练手 + Colab 51G | ✅ 已完成 |
-| `notes/heca_reproduction_summary.md` | 串联本周核心图的 1 页结构化 HECA 复现总结、纯 `C` vs `E` 稳健信号与着床窗避坑红线 | Markdown 笔记 | ✅ 已完成 |
-| `notes/ectopic_datasets_scout.md` | UCSF Sirota 药物重定位仓库接口与 `Tan 2022 (GSE179640)` / `Fonseca 2023 (GSE213216)` 异位病灶数据集踩点 | Markdown 笔记 | ✅ 已完成 |
-
-### 第 3 周：药物重定位（FS3 v0.2）、5 大权威客户端与五库合流证据引擎 ✅
-
-| 文件 | 核心内容 | 运行端 | 状态 |
-|---|---|---|---|
-| `src/drug_repurposing.py` | 去噪分泌期疾病特征构建、纯 Python KS/方向反转打分、LINCS L1000 共识接入与 Tier 2 WOI 惩罚重排 | 本地 `.venv` | ✅ 已完成 |
-| `notebooks/11_disease_signature_and_reversal.ipynb` | 去噪特征集导出、纯 Python 反转打分验算、LINCS 5,425 化合物重排与对比图（`figs/lincs_reversal_vs_woi_penalty.png`） | 本地 `.venv` | ✅ 已完成 |
-| `src/clients/{http_utils,opentargets,chembl,fda_label,pubmed,clinicaltrials}.py` | 统一冻结快照底座（`SnapshotClient`）+ 5 大权威生物医药/生殖安全 MCP-ready 客户端 | 本地 `.venv` | ✅ 已完成 |
-| `notebooks/12_bio_clients_dev.ipynb` | Part I（Open Targets + MGI 小鼠表型红线）+ Part II（ChEMBL/openFDA/PubMed/ClinicalTrials 联合压测与严格 JSON 验收） | 本地 `.venv` | ✅ 已完成 |
-| `src/evidence_aggregator.py` | 五库合流引擎（`audit_drug_candidate` / `build_candidate_dossier` / `audit_target_candidate`）+ **FS3 v0.2** + **创新点 4 模态分流** + 引用白名单 | 本地 `.venv` | ✅ 已完成 |
-| `notebooks/13_candidate_evidence_dossier.ipynb` | 20 药（14 LINCS 临床 Top + 6 定标对照）+ 4 标杆靶点端到端审计、导出 CSV/JSON 与全景图（`figs/week3_candidate_dossier_overview.png`） | 本地 `.venv` | ✅ 已完成 |
-| `tests/test_clients_and_repurposing.py` (+ `test_block_b.py` / `test_clients_friday.py` / `test_aggregator.py`) | 第 3 周离线自动化回归测试套件（31 项断言全绿） | 本地 `.venv` | ✅ 31/31 PASS |
-| `notes/week3_repurposing_and_clients_summary.md` | 第 3 周技术报告：FS3 v0.2 拦截发现、5 大 API 踩坑与快照设计、靶点级审测对论文 1 的支撑 | Markdown 笔记 | ✅ 已完成 |
-| `notes/endodrug_bench_v01_seed.md` | `EndoDrug-Bench` v0.1 四类分层种子清单（24 项药物与靶点，含显性/隐性生殖风险锚点） | Markdown 笔记 | ✅ 已完成 |
-| `notes/agent_benchmark_templates.md` | 顶刊模板精读：Ferber (*Nature Cancer* 2025)、OriGene 与 TxAgent (`arXiv:2503.10970`) 三大标杆架构映射 | Markdown 笔记 | ✅ 已完成 |
-
-### 第 4 周：Agent 工程化、12 工具 `FastMCP`、`LangGraph` 状态机与零幻觉引用护栏 ✅
-
-| 文件 | 核心内容 | 运行端 | 状态 |
-|---|---|---|---|
-| `src/agent/{schemas,llm_client}.py` + `.env.example` | `Pydantic v2` 强类型审计契约与模型无关 OpenAI 兼容客户端（`dotenv_values` 隔离、Token/费用埋点、1× 校验自修复） | 本地 `.venv` | ✅ 已完成 |
-| `notebooks/14_llm_pydantic_and_native_tool_loop.ipynb` | DeepSeek 结构化校验实测 + 手写 ~50 行原生 `while tool_calls:` 循环 + `Brequinar`/`raloxifene` 裸答对比 | 本地 `.venv` | ✅ 已完成 |
-| `src/heca_query.py` + `src/mcp_server/{server,client_bridge}.py` | HECA/LINCS 高速内存查询引擎 + 12 工具 `FastMCP("EndoSafe-MCP")` 服务器 + 官方 MCP `stdio` 子进程桥接器 | 本地 `.venv` | ✅ 已完成 |
-| `notebooks/15_fastmcp_server_and_client.ipynb` | `FastMCP` 子进程 `list_tools()` 12/12 校验与 4 项真实协议调用（与直调 100% 一致，0 Token） | 本地 `.venv` | ✅ 已完成 |
-| `src/agent/{state,graph,citation_guardrail,runner}.py` | `LangGraph` 4 步不可跳过审计状态机 + 3 层程序级引用真伪硬核验（自愈回环 + `sanitize_report`）+ `Audit`/`Discovery` 双入口调度器 | 本地 `.venv` | ✅ 已完成 |
-| `notebooks/16_langgraph_audit_pipeline.ipynb` | `fenoprofen`/`Tranilast`/`PROK1` 4 步状态机实测、Mermaid 拓扑图 + 投毒报告 6/6 违规拦截与清洗归零压测 | 本地 `.venv` | ✅ 已完成 |
-| `src/cli.py` | `argparse` 双入口命令行工具（`audit` / `discover`，支持 `--use-mcp`、红绿灯摘要与核验印章输出） | 本地 `.venv` | ✅ 已完成 |
-| `notebooks/17_agent_vs_bare_llm_preview.ipynb` | 9 项 `EndoDrug-Bench` 种子「裸 DeepSeek vs EndoSafe-Agent」定量预演 + NCBI/CT.gov 实时验真 + 3 联图（`figs/week4_bare_vs_agent_preview.png`） | 本地 `.venv` | ✅ 已完成 |
-| `tests/test_agent_foundation.py` + `test_heca_and_mcp.py` + `test_langgraph_pipeline.py` + `test_guardrail_and_runner.py` + `test_mcp_and_agent.py` | 第 4 周完整离线 Mock + 真实 MCP `stdio` 自动化测试套件（39 项新增断言，**全仓累计 70/70 PASS**） | 本地 `.venv` | ✅ 70/70 PASS |
-| `notes/week4_mcp_and_agent_summary.md` | 第 4 周技术总结：4 阶架构演进、工程踩坑、`infliximab` MGI GoF 科学发现与 3 个论文 Fig. 4d 裸模型翻车实录 | Markdown 笔记 | ✅ 已完成 |
+- Marečková et al. (2024). *An integrated single-cell reference atlas of the human endometrium (HECA)*. **Nature Genetics**, 56, 1925–1937.
+- Tan et al. (2022). *Single-cell analysis of endometriosis reveals a coordinated transcriptional programme...* **Nature Cell Biology**, `PMID: 35864314` (`GSE179640`).
+- Fonseca et al. (2023). *Single-cell transcriptomic analysis of endometriosis*. **Nature Genetics**, `PMID: 36624343` (`GSE213216`).
+- Oskotsky, Bunis, Sirota et al. *Endometriosis drug repurposing via transcriptomic reversal* (`doi:10.1101/2022.12.20.22283736`).
+- Methodological benchmarks: Ferber et al. (*Nature Cancer* 2025); Gao, Zitnik et al. (*TxAgent*, `arXiv:2503.10970`); *RxSafeBench* (`arXiv:2511.04328`); Liu, Li et al. (*Genome Biology* 2026, `10.1186/s13059-026-03998-z`).
 
 ---
 
-## 工作约定
-
-1. **严禁大数据与凭据入库**：`.gitignore` 屏蔽 `data/`、`data/cache/`、`*.h5ad`、`*.csv`、`output/`、`.venv/`、`.env`（保留 `.env.example`）。每次提交前必须执行 `git check-ignore -v .env`、`git status` 与 `git log --stat` 复核。
-2. **MCP 零重构与 Zero-Leakage 规范**：工具函数统一使用基础类型参数、纯 Python JSON 返回值（零 `NaN`）；Agent System Prompt 与确定性规则严禁写死任何 `EndoDrug-Bench` 药物/靶点个案特判。
-3. **重计算在云端、工程在本地**：全量 HECA（`16.01 GB`）永久存 Google Drive `/content/drive/MyDrive/endo-learning/data/raw/endometriumAtlasV2_cells_with_counts.h5ad`，本机运行 `mini_heca_10k.h5ad`、LINCS 重定位、5 库快照与可信 Agent 工程。
-
----
-
-## 参考资源
-
-- **HECA 主论文**：Marečková et al., *Nature Genetics* 56, 1925–1937 (2024)
-- **HECA 官方代码库**：<https://github.com/ventolab/Human-Endometrial-Cell-Atlas_HECA>
-- **UCSF Sirota Lab 药物重定位参考仓库**：<https://github.com/dtm2451/EndometriosisDrugRepurposing>
-- **对标可信生物医药 Agent 模板**：Ferber et al. (*Nature Cancer* 2025)、OriGene (2025)、TxAgent (`arXiv:2503.10970`, Gao/Zitnik et al. 2025)
-- **Model Context Protocol / FastMCP & LangGraph**：<https://modelcontextprotocol.io/> · <https://langchain-ai.github.io/langgraph/>
-- **权威数据源 API**：Open Targets (<https://platform.opentargets.org/>) · ChEMBL v3 (<https://www.ebi.ac.uk/chembl/api/data/docs>) · openFDA (<https://open.fda.gov/apis/drug/label/>) · ClinicalTrials.gov v2 (<https://clinicaltrials.gov/data-api/api>)
-
----
-
-_首次建立：2026-12-01 ｜ 第 1 周收口：2026-12-08 ｜ 第 2 周收口：2026-12-14 ｜ 第 3 周收口：2026-12-22 ｜ 第 4 周收口（v0.4）：2026-12-27_
+_Released: `EndoSafe-Agent v0.5.0` (2027-01-03) · Detailed Chinese project chronicle: [README_zh.md](README_zh.md) · Week 5 Release Summary: [notes/week5_v05_release_summary.md](notes/week5_v05_release_summary.md)_
