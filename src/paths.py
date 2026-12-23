@@ -7,9 +7,16 @@
 from pathlib import Path
 
 def project_root() -> Path:
-    """从当前工作目录向上找第一个含 .venv 的目录作为项目根。"""
+    """优先以源码仓库根目录（含 pyproject.toml / .venv / benchmarks）为锚点，兼容任意工作目录 CLI 与 Docker 容器。"""
+    pkg_root = Path(__file__).resolve().parent.parent
+    if (
+        (pkg_root / "pyproject.toml").is_file()
+        or (pkg_root / ".venv").is_dir()
+        or (pkg_root / "benchmarks").is_dir()
+    ):
+        return pkg_root
     for p in [Path.cwd(), *Path.cwd().parents]:
-        if (p / ".venv").is_dir():
+        if (p / "pyproject.toml").is_file() or (p / ".venv").is_dir():
             return p
     return Path.cwd()
 

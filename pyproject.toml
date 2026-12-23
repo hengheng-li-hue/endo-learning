@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "endosafe-agent"
+version = "0.5.0"
+description = "Fertility-preserving drug repurposing, target prioritization, and safety-grounded audit agent for endometriosis (FastMCP + LangGraph + 3-Layer Eval Harness)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Hengheng Li" }]
+keywords = [
+    "endometriosis",
+    "fertility-preserving",
+    "drug-repurposing",
+    "reproductive-toxicology",
+    "bioinformatics",
+    "ai-agent",
+    "fastmcp",
+    "langgraph",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+# 轻量核心依赖：仅包含 Agent / 5 大生物医药 API 客户端 / FastMCP / LangGraph / Eval Harness
+# （重型单细胞分析栈解耦至 [bio]，让 Docker 容器与在线演示镜像瘦身约 5 倍）
+dependencies = [
+    "openai>=1.60.0",
+    "pydantic>=2.10.0",
+    "python-dotenv>=1.0.1",
+    "requests>=2.32.0",
+    "pandas>=2.2.0",
+    "numpy>=2.0.0",
+    "scipy>=1.14.0",
+    "langgraph>=0.3.0",
+    "fastmcp>=2.0.0",
+    "mcp>=1.6.0",
+]
+
+[project.optional-dependencies]
+web = [
+    "streamlit>=1.50.0",
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "nbformat>=5.10.0",
+    "nbconvert>=7.16.0",
+    "ipykernel>=6.29.0",
+    "scikit-learn>=1.5.0",
+]
+bio = [
+    "scanpy>=1.10.0",
+    "anndata>=0.10.0",
+    "pydeseq2>=0.4.12",
+    "gseapy>=1.1.3",
+    "liana>=1.4.0",
+]
+all = [
+    "endosafe-agent[web,dev,bio]",
+]
+
+[project.scripts]
+endosafe = "src.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

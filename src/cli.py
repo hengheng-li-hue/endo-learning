@@ -26,7 +26,7 @@ _GRADE_ICON = {
 def build_parser() -> argparse.ArgumentParser:
     """构建标准 argparse 双子命令解析器（audit / discover）。"""
     parser = argparse.ArgumentParser(
-        prog="python -m src.cli",
+        prog="endosafe",
         description="EndoSafe-Agent｜育龄期子宫内膜异位症保生育药物重定位与靶点安全审计 CLI",
     )
     sub = parser.add_subparsers(dest="command", required=True)
