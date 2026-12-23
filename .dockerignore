@@ -1,0 +1,52 @@
+# ============================================================
+# EndoSafe-Agent .dockerignore
+# Double safety boundary: secrets, local envs, large bio data,
+# notebooks, and generated outputs NEVER enter Docker image layers.
+# ============================================================
+
+# Secrets & local credentials (CRITICAL)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# VCS & local Python virtual environments
+.git/
+.gitignore
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Large bioinformatics data & runtime caches (mounted via volumes at runtime)
+data/
+*.h5ad
+*.h5
+*.hdf5
+*.loom
+*.mtx
+*.mtx.gz
+*.zarr/
+*.rds
+*.RData
+
+# Runtime reports, eval outputs, notebooks, logs & OS metadata
+output/
+notebooks/
+notes/
+*.log
+.DS_Store
+._*
+.ipynb_checkpoints/
+tmp/
+temp/

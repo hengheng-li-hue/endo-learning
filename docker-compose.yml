@@ -1,0 +1,20 @@
+services:
+  endosafe-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: endosafe-agent:v0.5
+    container_name: endosafe-agent-web
+    ports:
+      - "8501:8501"
+    # Inject .env at runtime only (optional so reviewers without API keys can still run Offline Replay)
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - ENDOSAFE_OFFLINE_SNAPSHOT=1
+      - ENDOSAFE_CACHE_DIR=/app/data/frozen_snapshots/v0.1_2026-12
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+    restart: unless-stopped
